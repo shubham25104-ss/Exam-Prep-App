@@ -1,240 +1,2310 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Salesforce PD1 Mock Exam Studio</title>
+  <title>Salesforce PD1 Mock Exam &amp; Study Studio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
   <style>
-    :root {
-      --bg: #0b1020;
-      --surface: #121a30;
-      --surface-2: #182340;
-      --surface-3: #1e2c50;
-      --text: #eef2ff;
-      --muted: #9aa7cc;
-      --border: rgba(148, 163, 184, 0.18);
-      --accent: #38bdf8;
-      --accent-2: #818cf8;
-      --accent-soft: rgba(56, 189, 248, 0.14);
-      --success: #22c55e;
-      --success-soft: rgba(34, 197, 94, 0.14);
-      --danger: #ef4444;
-      --danger-soft: rgba(239, 68, 68, 0.14);
-      --warn: #f59e0b;
-      --warn-soft: rgba(245, 158, 11, 0.15);
-      --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
-      --radius: 14px;
-      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
-      --sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    }
-
-    [data-theme="light"] {
-      --bg: #f4f7fc;
-      --surface: #ffffff;
-      --surface-2: #f8fafc;
-      --surface-3: #eef2f8;
-      --text: #0f172a;
-      --muted: #475569;
-      --border: rgba(15, 23, 42, 0.12);
-      --accent: #0284c7;
-      --accent-2: #4f46e5;
-      --accent-soft: rgba(2, 132, 199, 0.1);
-      --success: #16a34a;
-      --success-soft: rgba(22, 163, 74, 0.1);
-      --danger: #dc2626;
-      --danger-soft: rgba(220, 38, 38, 0.1);
-      --warn: #d97706;
-      --warn-soft: rgba(217, 119, 6, 0.12);
-      --shadow: 0 10px 26px rgba(15, 23, 42, 0.08);
-    }
-
-    * { box-sizing: border-box; }
     body {
-      margin: 0;
-      font-family: var(--sans);
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.55;
+      font-family: 'Inter', system-ui, sans-serif;
     }
-
-    .app {
-      max-width: 960px;
-      margin: 0 auto;
-      padding: 20px 18px 56px;
-    }
-
-    header {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 18px 20px;
-      box-shadow: var(--shadow);
-      margin-bottom: 16px;
-    }
-
-    header h1 {
-      margin: 0;
-      font-size: 1.25rem;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .badge {
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 3px 9px;
-      border-radius: 999px;
-      background: var(--accent-soft);
-      color: var(--accent);
-      border: 1px solid rgba(56, 189, 248, 0.3);
-      text-transform: uppercase;
-    }
-
-    header p {
-      margin: 4px 0 0;
-      color: var(--muted);
-      font-size: 0.88rem;
-    }
-
-    .controls {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    button {
-      font-family: inherit;
-      color: var(--text);
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 8px 13px;
-      font-size: 0.88rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    button:hover:not(:disabled) {
-      background: var(--surface-3);
-      border-color: var(--accent);
-    }
-
-    button:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-    }
-
-    button.primary {
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      color: #fff;
-      border: none;
-    }
-
-    button.active {
-      background: var(--accent-soft);
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-
-    .panel {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 20px;
-      box-shadow: var(--shadow);
-      margin-bottom: 16px;
-    }
-
-    .toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding-bottom: 14px;
-      margin-bottom: 16px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .pill {
-      font-size: 0.78rem;
-      font-weight: 600;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      color: var(--muted);
-    }
-
-    .pill.accent {
-      background: var(--accent-soft);
-      color: var(--accent);
-      border-color: rgba(56, 189, 248, 0.28);
-    }
-
-    .pill.warn {
-      background: var(--warn-soft);
-      color: var(--warn);
-      border-color: rgba(245, 158, 11, 0.3);
-    }
-
-    .q-stem {
-      font-size: 1.04rem;
-      font-weight: 600;
-      margin: 8px 0 14px;
-    }
-
     code, pre {
-      font-family: var(--mono);
-      font-size: 0.85rem;
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: rgba(100, 116, 139, 0.45);
+      border-radius: 9999px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: transparent;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen transition-colors duration-200">
+  <div id="app" class="min-h-screen flex flex-col"></div>
+
+  <!-- Toast / Non-blocking Notification Banner -->
+  <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full px-4 sm:px-0 pointer-events-none"></div>
+
+  <script>
+    /**
+     * Salesforce PD1 Mock Exam & Study Studio
+     * Built around the user's uploaded PDF question bank and 3-phase study workflow:
+     *  - Phase 1: Batches of 5 questions with Exam Mode grading, PDF key audit notes, and official explanations
+     *  - Phase 2: 20-question Quick Sprint across core PD1 & Agentforce domains
+     *  - Phase 3: Full Prep & 60-question Exam Simulation with topic analytics and weak-spot review
+     */
+
+    const STORAGE_KEY = 'pd1_study_studio_state_v1';
+
+    // Curated, cleaned question bank derived directly from the user's PD1 Master PDF
+    // Each item includes verified correct answer(s), PDF answer-key audit notes where the PDF had errors/typos,
+    // topic tag, and clear study explanations.
+    const QUESTION_BANK = [
+      {
+        id: 'Q1',
+        pdfNum: 'Question 1',
+        topic: 'SOQL & SOSL',
+        multi: false,
+        code: `List<List<sObject>> searchList = [FIND 'ACME*' IN ALL FIELDS RETURNING Contact, Lead];`,
+        question: "Which statement generates a list of Leads and Contacts that have a field with the phrase 'ACME'?",
+        options: {
+          A: "List <sObject> searchList = [FIND 'ACME' IN ALL FIELDS RETURNING Contact, Lead];",
+          B: "Map <sObject> searchList = [FIND 'ACME' IN ALL FIELDS RETURNING Contact, Lead];",
+          C: "List<list <sObject>> searchList = [SELECT Name, ID FROM Contact, Lead WHERE Name like '%ACME%'];",
+          D: "List<list <sObject>> searchList = [FIND 'ACME*' IN ALL FIELDS RETURNING Contact, Lead];"
+        },
+        correct: ['D'],
+        pdfKey: 'D',
+        pdfAudit: null,
+        explanation:
+          "SOSL queries in Apex always return a List<List<sObject>> (one inner list per sObject type in RETURNING order). Using the wildcard 'ACME*' matches terms starting with ACME across searchable fields, and SOQL does not support querying multiple unrelated sObjects in a single FROM clause."
+      },
+      {
+        id: 'Q2',
+        pdfNum: 'Question 2',
+        topic: 'Testing & Deployment',
+        multi: false,
+        question: 'Which scenario is valid for execution by unit tests?',
+        options: {
+          A: 'Generate a Visualforce PDF with getContentAsPDF().',
+          B: 'Execute anonymous Apex as a different user.',
+          C: 'Set the created date of a record using a system method.',
+          D: 'Load data from a remote site with a callout.'
+        },
+        correct: ['C'],
+        pdfKey: 'C',
+        pdfAudit: null,
+        explanation:
+          "In Apex unit tests, Test.setCreatedDate(recordId, createdDatetime) allows setting the CreatedDate of a record. Live HTTP callouts without a mock throw a callout exception in tests, and getContentAsPDF() is restricted in test contexts."
+      },
+      {
+        id: 'Q3',
+        pdfNum: 'Question 3',
+        topic: 'Lightning Web Components',
+        multi: false,
+        question:
+          'A developer is tasked with building a custom Lightning web component to collect Contact information. The form will be shared among many different types of users in the org. There are security requirements that only certain fields should be edited and viewed by certain groups of users. What should the developer use in their Lightning Web Component to support the security requirements?',
+        options: {
+          A: 'aura-input-field',
+          B: 'ui-input-field',
+          C: 'lightning-input-field',
+          D: 'forca-input-field'
+        },
+        correct: ['C'],
+        pdfKey: 'C',
+        pdfAudit: null,
+        explanation:
+          "Used inside lightning-record-edit-form or lightning-record-view-form, lightning-input-field automatically respects field-level security (FLS), CRUD permissions, picklist values, and record type metadata."
+      },
+      {
+        id: 'Q4',
+        pdfNum: 'Question 4',
+        topic: 'Declarative & Data Modeling',
+        multi: true,
+        question:
+          'Universal Containers decides to use purely declarative development to build out a new Salesforce application. Which two options can be used to build out the business logic layer for this application?',
+        options: {
+          A: 'Record-Triggered Flow',
+          B: 'Batch Jobs',
+          C: 'Validation Rules',
+          D: 'Remote Actions'
+        },
+        correct: ['A', 'C'],
+        pdfKey: 'A, C',
+        pdfAudit: null,
+        explanation:
+          'Record-Triggered Flows and Validation Rules are declarative automation/logic tools configured in Setup. Batch Jobs (Apex Batchable) and Remote Actions (@RemoteAction Apex) are programmatic.'
+      },
+      {
+        id: 'Q5',
+        pdfNum: 'Question 5',
+        topic: 'Declarative & Data Modeling',
+        multi: false,
+        question:
+          'A developer created three Roll-Up Summary fields on the custom object Project__c: Total_Timesheets__c, Total_Approved_Timesheets__c, and Total_Rejected_Timesheets__c. The developer is asked to create a new field that shows the ratio between rejected and approved timesheets. Which should the developer use to implement this requirement with minimal maintenance overhead?',
+        options: {
+          A: 'Apex trigger',
+          B: 'Roll-up summary field',
+          C: 'Record-triggered flow',
+          D: 'Formula field'
+        },
+        correct: ['D'],
+        pdfKey: 'D',
+        pdfAudit: null,
+        explanation:
+          'A Formula field dynamically calculates ratios from existing fields on the same object without storing redundant data or requiring code/flow maintenance.'
+      },
+      {
+        id: 'Q6',
+        pdfNum: 'Question 6',
+        topic: 'Testing & Deployment',
+        multi: false,
+        question: 'What should a developer use to fix a Lightning web component bug in a sandbox?',
+        options: {
+          A: 'Force.com IDE',
+          B: 'Execute Anonymous',
+          C: 'Developer Console',
+          D: 'VS Code'
+        },
+        correct: ['D'],
+        pdfKey: 'C (PDF Key Error)',
+        pdfAudit: 'PDF key lists C (Developer Console), but Developer Console does not support editing Lightning Web Components—use VS Code with Salesforce Extensions.',
+        explanation:
+          'Lightning Web Components (HTML, JS, CSS, and *-meta.xml) are developed and edited locally in Visual Studio Code with the Salesforce Extension Pack, then deployed to the sandbox.'
+      },
+      {
+        id: 'Q7',
+        pdfNum: 'Question 7',
+        topic: 'Testing & Deployment',
+        multi: false,
+        question:
+          'Developers at Universal Containers (UC) use version control to share their code changes, but they notice that when they deploy their code to different environments they often have failures. They decide to set up Continuous Integration (CI). What should the UC development team use to automatically run tests as part of their CI process?',
+        options: {
+          A: 'Force.com Toolkit',
+          B: 'Salesforce CLI',
+          C: 'Visual Studio Code',
+          D: 'Developer Console'
+        },
+        correct: ['B'],
+        pdfKey: 'B',
+        pdfAudit: null,
+        explanation:
+          'Salesforce CLI (sf / sfdx) is scriptable and integrates cleanly with CI/CD pipelines (such as GitHub Actions, GitLab CI, or Jenkins) to deploy metadata and execute Apex tests automatically.'
+      },
+      {
+        id: 'Q8',
+        pdfNum: 'Question 8',
+        topic: 'Governor Limits & Exceptions',
+        multi: false,
+        question: 'Which exception type cannot be caught?',
+        options: {
+          A: 'A custom exception',
+          B: 'LimitException',
+          C: 'NoAccessException',
+          D: 'CalloutException'
+        },
+        correct: ['B'],
+        pdfKey: 'B',
+        pdfAudit: null,
+        explanation:
+          'System.LimitException is a governor limit violation and cannot be caught in a try-catch block in Apex. Custom exceptions, NoAccessException, and CalloutException can be caught.'
+      },
+      {
+        id: 'Q9',
+        pdfNum: 'Question 9',
+        topic: 'Lightning Web Components',
+        multi: true,
+        question:
+          'A developer created a child Lightning web component nested inside a parent Lightning web component. The parent component needs to pass a string value to the child component. In which two ways can this be accomplished?',
+        options: {
+          A: 'The parent component can invoke a public method (@api) in the child component.',
+          B: 'The parent component can use a public property (@api) to pass data to the child component.',
+          C: 'The parent component can use the Apex controller class to send data to the child component.',
+          D: 'The parent component can use a custom event to pass the data to the child component.'
+        },
+        correct: ['A', 'B'],
+        pdfKey: 'A, B',
+        pdfAudit: null,
+        explanation:
+          'Parent-to-child communication in LWC happens down the component hierarchy via @api public properties (attributes) or @api public methods. Custom events bubble UP from child to parent.'
+      },
+      {
+        id: 'Q10',
+        pdfNum: 'Question 10',
+        topic: 'Apex & Triggers',
+        multi: false,
+        question:
+          'A developer is asked to update code that requires them to validate input into a trigger. Which Apex Control Flow Statement should the developer use?',
+        options: {
+          A: 'Conditional (If-Else) Statement',
+          B: 'While Loop',
+          C: 'Switch Statement',
+          D: 'For Loop'
+        },
+        correct: ['A'],
+        pdfKey: 'A',
+        pdfAudit: null,
+        explanation:
+          'An If-Else conditional statement evaluates validation conditions on incoming records so you can branch logic or call addError() when invalid values are detected.'
+      },
+      {
+        id: 'Q12',
+        pdfNum: 'Question 12',
+        topic: 'Testing & Deployment',
+        multi: true,
+        question: 'Which two events need to happen when deploying Apex code to a production org?',
+        options: {
+          A: 'All Apex code must have at least 75% test coverage.',
+          B: 'All triggers must have at least 1% test coverage.',
+          C: 'All Visual flows must have at least 1% test coverage.'
+        },
+        correct: ['A', 'B'],
+        pdfKey: 'A, B (PDF OCR typo on B)',
+        pdfAudit: 'PDF OCR garbled option B; standard PD1 rule requires >=75% overall Apex test coverage and >0% (at least 1 line) coverage on every Apex trigger.',
+        explanation:
+          'Production deployments require at least 75% overall Apex code coverage across the org/deployment package, and every trigger must have at least 1% test coverage.'
+      },
+      {
+        id: 'Q13',
+        pdfNum: 'Question 13',
+        topic: 'Declarative & Data Modeling',
+        multi: false,
+        question:
+          'A company has a custom object, Sales_Help_Request__c, that has a Lookup relationship to Opportunity, and a number field Number_of_Hours__c. A developer needs Total_Hours__c on Opportunity summing Number_of_Hours__c for related Sales_Help_Request__c records. What should the developer use?',
+        options: {
+          A: 'A roll-up summary field on the Sales_Help_Request__c object',
+          B: 'A roll-up summary field on the Opportunity object',
+          C: 'A record-triggered flow on the Sales_Help_Request__c object',
+          D: 'A trigger on the Opportunity object'
+        },
+        correct: ['C'],
+        pdfKey: 'B (PDF Key Error)',
+        pdfAudit: 'PDF key lists B, but Sales_Help_Request__c has a Lookup relationship to Opportunity—standard Roll-Up Summary fields require a Master-Detail relationship, so a Record-Triggered Flow (or Apex trigger) is needed.',
+        explanation:
+          'Standard Roll-Up Summary fields only work across Master-Detail relationships. Because the relationship is a Lookup, a Record-Triggered Flow on Sales_Help_Request__c (handling create, update, delete, and undelete) is the declarative solution.'
+      },
+      {
+        id: 'Q15',
+        pdfNum: 'Question 15',
+        topic: 'SOQL & SOSL',
+        multi: true,
+        question:
+          'Universal Containers hires a developer to build a custom search page to help users find Accounts by searching on Name, Description, and a custom comments field. Which two considerations apply when deciding between SOQL and SOSL?',
+        options: {
+          A: 'SOSL is able to return more records.',
+          B: 'SOQL is able to return more records.',
+          C: 'SOSL is faster for text searches.',
+          D: 'SOQL is faster for text searches.'
+        },
+        correct: ['B', 'C'],
+        pdfKey: 'B, C',
+        pdfAudit: null,
+        explanation:
+          'SOSL uses a search index and is faster/better suited for full-text searches across multiple fields/objects (up to 2,000/2,500 records depending on context), whereas SOQL can query larger record volumes (up to 50,000 rows in synchronous Apex) using structured filters.'
+      },
+      {
+        id: 'Q17',
+        pdfNum: 'Question 17',
+        topic: 'Lightning Web Components',
+        multi: true,
+        code: `import fetchOps from '@salesforce/apex/OpportunitySearch.fetchOpportunities';\n@wire(fetchOps) opportunities;`,
+        question:
+          'When a Lightning web component is rendered, a list of opportunities should be retrieved via @wire(fetchOps). Which three requirements must the Apex method satisfy?',
+        options: {
+          A: 'The method must be annotated with @AuraEnabled.',
+          B: 'The method must be annotated with @InvocableMethod.',
+          C: 'The method must not mutate the result set retrieved from the database.',
+          D: 'The method must specify (cacheable=true).',
+          E: 'The method must specify (continuation=true).'
+        },
+        correct: ['A', 'C', 'D'],
+        pdfKey: 'A, C, D',
+        pdfAudit: null,
+        explanation:
+          'Apex methods wired to an LWC property or function must be @AuraEnabled(cacheable=true) and cannot perform DML or mutate state while being evaluated as a wired read method.'
+      },
+      {
+        id: 'Q18',
+        pdfNum: 'Question 18',
+        topic: 'Aura Components',
+        multi: true,
+        question: 'Which three resources in an Aura component bundle can contain JavaScript functions?',
+        options: {
+          A: 'Helper',
+          B: 'Style',
+          C: 'Design',
+          D: 'Renderer',
+          E: 'Controller'
+        },
+        correct: ['A', 'D', 'E'],
+        pdfKey: 'A, D, E',
+        pdfAudit: null,
+        explanation:
+          'In an Aura bundle, Controller (client-side action handlers), Helper (reusable client-side functions), and Renderer (custom DOM rendering overrides) are JavaScript files.'
+      },
+      {
+        id: 'Q19',
+        pdfNum: 'Question 19',
+        topic: 'Async Apex & Limits',
+        multi: true,
+        question: 'Where are two locations a developer can look to find information about the status of batch or future methods?',
+        options: {
+          A: 'Apex Flex Queue',
+          B: 'Apex Jobs',
+          C: 'Paused Flow Interviews component',
+          D: 'Developer Console'
+        },
+        correct: ['A', 'B'],
+        pdfKey: 'A, B',
+        pdfAudit: null,
+        explanation:
+          'Setup > Apex Jobs shows status and progress of batch, queueable, scheduled, and future jobs; Setup > Apex Flex Queue lets you reorder queued batch jobs before they execute.'
+      },
+      {
+        id: 'Q20',
+        pdfNum: 'Question 20',
+        topic: 'Lightning Web Components',
+        multi: false,
+        question:
+          'Which import statement brings an Apex method named updateAccounts from the AccountController class into a Lightning web component?',
+        options: {
+          A: "import updateAccounts from 'AccountController';",
+          B: "import updateAccounts from '@salesforce/apex/AccountController.updateAccounts';",
+          C: "import updateAccounts from '@salesforce/apex/AccountController';",
+          D: "import updateAccounts from 'AccountController.updateAccounts';"
+        },
+        correct: ['B'],
+        pdfKey: 'C (PDF Key Error)',
+        pdfAudit: 'PDF key lists C, which omits .updateAccounts; LWC Apex imports require @salesforce/apex/ClassName.methodName.',
+        explanation:
+          'The standard syntax to import an Apex method in LWC is: import methodName from "@salesforce/apex/Namespace.ClassName.methodName" (or ClassName.methodName in default namespace).'
+      },
+      {
+        id: 'Q24',
+        pdfNum: 'Question 24',
+        topic: 'Apex & Triggers',
+        multi: false,
+        question:
+          'A developer has an integer variable called maxAttempts that must preserve its value for the duration of an Apex transaction and share state across trigger executions in that transaction. How should it be declared?',
+        options: {
+          A: 'Declare maxAttempts as a static variable (e.g., static final or static in a helper/trigger class).',
+          B: 'Declare maxAttempts as an instance member variable inside the trigger body.'
+        },
+        correct: ['A'],
+        pdfKey: 'A',
+        pdfAudit: null,
+        explanation:
+          'Static variables in Apex persist their state across all trigger invocations and classes within the same transaction context.'
+      },
+      {
+        id: 'Q25',
+        pdfNum: 'Question 25',
+        topic: 'Testing & Deployment',
+        multi: false,
+        question:
+          'A developer needs to create a baseline set of test data (Accounts, Contacts, Products, Assets) once for an entire suite of Apex unit tests. Which approach efficiently generates the required data?',
+        options: {
+          A: 'Create a mock using the HttpCalloutMock interface.',
+          B: 'Use @TestSetup with a void method.',
+          C: 'Add @IsTest(SeeAllData=true) at the start of the test class.',
+          D: 'Create test data before Test.startTest() inside every unit test.'
+        },
+        correct: ['B'],
+        pdfKey: 'B',
+        pdfAudit: null,
+        explanation:
+          'A @TestSetup method runs once before all test methods in the class, inserts baseline records cleanly, and resets/rolls back changes between test methods so tests stay isolated and within limits.'
+      },
+      {
+        id: 'Q26',
+        pdfNum: 'Question 26',
+        topic: 'Agentforce & Einstein Trust Layer',
+        multi: false,
+        question: 'What is one limitation of Agentforce language support capabilities?',
+        options: {
+          A: 'Language support for toxicity is identical to all supported languages.',
+          B: 'Topic and action instructions are supported in multiple languages.',
+          C: 'Language and tone settings impact output when specified.',
+          D: 'Language support may differ by agent type.'
+        },
+        correct: ['D'],
+        pdfKey: 'D',
+        pdfAudit: null,
+        explanation:
+          'Supported languages in Agentforce can vary depending on the specific agent type, channel, or feature configuration.'
+      },
+      {
+        id: 'Q27',
+        pdfNum: 'Question 27',
+        topic: 'Lightning Web Components',
+        multi: false,
+        question:
+          'A child navigation LWC has a Next button. When clicked, the parent component must be notified so it can navigate to the next page. How should this be accomplished?',
+        options: {
+          A: 'Update a property directly on the parent.',
+          B: 'Dispatch a custom event (CustomEvent) from the child to the parent.',
+          C: 'Fire a platform notification.',
+          D: 'Call a method in the Apex controller from the child.'
+        },
+        correct: ['B'],
+        pdfKey: 'B',
+        pdfAudit: null,
+        explanation:
+          'Child-to-parent communication in LWC uses custom events created with new CustomEvent(...) and dispatched with this.dispatchEvent(...).'
+      },
+      {
+        id: 'Q29',
+        pdfNum: 'Question 29',
+        topic: 'SOQL & SOSL',
+        multi: false,
+        question:
+          'A custom object Order__c has a required, unique External ID field called Order_Number__c. Which statement inserts new records and updates existing ones in a List<Order__c> orders using that external ID?',
+        options: {
+          A: 'upsert orders;',
+          B: 'merge orders;',
+          C: 'merge orders Order_Number__c;',
+          D: 'upsert orders Order_Number__c;'
+        },
+        correct: ['D'],
+        pdfKey: 'D',
+        pdfAudit: null,
+        explanation:
+          'Using upsert listName External_Id_Field__c matches existing records by the specified External ID field to update them and inserts records without a match.'
+      },
+      {
+        id: 'Q30',
+        pdfNum: 'Question 30',
+        topic: 'Apex & Triggers',
+        multi: false,
+        question: 'Which annotation exposes an Apex class as a custom RESTful web service?',
+        options: {
+          A: '@AuraEnabled(cacheable=true)',
+          B: '@RemoteAction',
+          C: '@HttpInvocable',
+          D: "@RestResource(urlMapping='/myService/*')"
+        },
+        correct: ['D'],
+        pdfKey: 'A (PDF Key Error)',
+        pdfAudit: 'PDF key lists A, which is for LWC/Aura; exposing an Apex class as a REST endpoint requires @RestResource(urlMapping=...).',
+        explanation:
+          '@RestResource(urlMapping=...) marks an Apex class as a REST web service endpoint and pairs with @HttpGet, @HttpPost, @HttpPut, @HttpPatch, and @HttpDelete methods.'
+      },
+      {
+        id: 'Q34',
+        pdfNum: 'Question 34',
+        topic: 'Agentforce & Einstein Trust Layer',
+        multi: true,
+        question:
+          'A developer is using Agentforce Dev Assistant in VS Code, and inline autocomplete is not appearing. What are two possible causes?',
+        options: {
+          A: 'Auto Completions are toggled off in extension settings.',
+          B: 'Telemetry settings are misconfigured.',
+          C: 'VS Code has been idle for 1 hour.',
+          D: 'VS Code Inline Suggest is not enabled.'
+        },
+        correct: ['A', 'D'],
+        pdfKey: 'A, D',
+        pdfAudit: null,
+        explanation:
+          'Inline suggestions require both the extension/Agentforce auto-completion setting and VS Code editor inline suggest support to be enabled.'
+      },
+      {
+        id: 'Q35',
+        pdfNum: 'Question 35',
+        topic: 'Governor Limits & Exceptions',
+        multi: false,
+        question:
+          'A Lightning web component displays sales records. Sales Reps can see Commission__c, while Sales Assistants see all other fields except Commission__c. How should this be enforced in Apex without errors?',
+        options: {
+          A: 'Use Security.stripInaccessible() to strip inaccessible fields before returning data.',
+          B: 'Rely solely on Lightning Data Service for custom Apex list queries.',
+          C: 'Never check field visibility in Apex.',
+          D: 'Use Lightning Locker Service to enforce field-level security on Apex data.'
+        },
+        correct: ['A'],
+        pdfKey: 'A',
+        pdfAudit: null,
+        explanation:
+          'Security.stripInaccessible(AccessType.READABLE, records) removes fields the running user cannot read so the LWC renders cleanly without field-level security exceptions.'
+      },
+      {
+        id: 'Q38',
+        pdfNum: 'Question 38',
+        topic: 'Async Apex & Limits',
+        multi: true,
+        question: 'What are two valid use cases for executing Anonymous Apex code?',
+        options: {
+          A: 'To schedule an Apex class to run periodically (System.schedule)',
+          B: 'To delete 15,000 inactive Accounts in a single transaction after deployment',
+          C: 'To enqueue or execute a Batch Apex job (Database.executeBatch)',
+          D: 'To add unit test code coverage to an org'
+        },
+        correct: ['A', 'C'],
+        pdfKey: 'A, C',
+        pdfAudit: null,
+        explanation:
+          'Anonymous Apex is great for one-off administrative scripts like scheduling jobs or launching batch jobs. Deleting 15,000 records in one synchronous transaction would hit the 10,000 DML row limit, and test coverage comes from @isTest classes.'
+      },
+      {
+        id: 'Q40',
+        pdfNum: 'Question 40',
+        topic: 'Apex & Triggers',
+        multi: false,
+        question:
+          "While testing an Account trigger, a developer encounters 'Maximum trigger depth exceeded'. What is a likely cause?",
+        options: {
+          A: 'The trigger (or related automation) is recursively updating records and firing again repeatedly.',
+          B: 'The trigger file is too long and needs a helper class.',
+          C: 'Test coverage is below 75%.',
+          D: 'The developer lacks Customize Application permission.'
+        },
+        correct: ['A'],
+        pdfKey: 'A',
+        pdfAudit: null,
+        explanation:
+          'Recursion occurs when a trigger or flow updates a record in a way that re-triggers the same automation up to the 16-execution recursion cap.'
+      },
+      {
+        id: 'Q41',
+        pdfNum: 'Question 41',
+        topic: 'Governor Limits & Exceptions',
+        multi: false,
+        code: `public class MyClass {\n  public void myMethod() {\n    // implementation\n  }\n}`,
+        question: 'In which sharing context does myMethod execute when invoked?',
+        options: {
+          A: 'Sharing rules are inherited from the calling context.',
+          B: 'Sharing rules are always enforced for the running user.',
+          C: 'Sharing rules are never enforced for the running user.',
+          D: 'Sharing rules are enforced by the object owner.'
+        },
+        correct: ['A'],
+        pdfKey: 'A',
+        pdfAudit: null,
+        explanation:
+          'When a class does not specify with sharing or without sharing, it runs with inherited sharing—adopting the sharing context of the caller (or defaulting to without sharing if entered directly from an anonymous/system context without an enforcing caller).'
+      },
+      {
+        id: 'Q43',
+        pdfNum: 'Question 43',
+        topic: 'Testing & Deployment',
+        multi: false,
+        question:
+          'An Apex test fails in the Test Runner, but running similar logic in Execute Anonymous succeeds. Why?',
+        options: {
+          A: 'The test method relies on existing org data rather than creating its own test data.',
+          B: 'The test class has a syntax error.',
+          C: 'The test method invokes a @future method.',
+          D: 'The test method omits System.runAs().'
+        },
+        correct: ['A'],
+        pdfKey: 'A',
+        pdfAudit: null,
+        explanation:
+          'By default (isParallel / SeeAllData=false), Apex unit tests cannot see existing org records. If a test queries org data instead of creating test records in @TestSetup or the test method, queries return empty results.'
+      },
+      {
+        id: 'Q45',
+        pdfNum: 'Question 45',
+        topic: 'Governor Limits & Exceptions',
+        multi: false,
+        code: `try {\n  System.debug('Querying Accounts.');\n  theAccount = [SELECT Id FROM Account WHERE CreatedDate > TODAY];\n} catch (CustomException ex) {\n  System.debug('Custom Exception.');\n} catch (QueryException ex) {\n  System.debug('Query Exception.');\n} finally {\n  System.debug('Done.');\n}`,
+        question: 'What debug messages are logged if a QueryException occurs during execution?',
+        options: {
+          A: 'Querying Accounts. Custom Exception.',
+          B: 'Querying Accounts. Custom Exception. Done.',
+          C: 'Querying Accounts. Query Exception. Done.',
+          D: 'Querying Accounts. Query Exception.'
+        },
+        correct: ['C'],
+        pdfKey: 'C',
+        pdfAudit: null,
+        explanation:
+          'The code logs "Querying Accounts.", catches QueryException and logs "Query Exception.", and then executes the finally block to log "Done.".'
+      },
+      {
+        id: 'Q46',
+        pdfNum: 'Question 46',
+        topic: 'Visualforce & UI',
+        multi: false,
+        question: 'Which attribute on <apex:page> renders a Visualforce page as a PDF?',
+        options: {
+          A: '<apex:page contentType="application/pdf">',
+          B: '<apex:page renderAs="pdf">',
+          C: '<apex:page renderAs="application/pdf">',
+          D: '<apex:page contentType="pdf">'
+        },
+        correct: ['B'],
+        pdfKey: 'B',
+        pdfAudit: null,
+        explanation:
+          'In Visualforce, renderAs="pdf" renders the page output as a PDF document.'
+      },
+      {
+        id: 'Q47',
+        pdfNum: 'Question 47',
+        topic: 'Testing & Deployment',
+        multi: true,
+        question:
+          'A developer wants to bulk-test an Account trigger with 200 records having unique names using minimal Apex code. Which two steps should they take?',
+        options: {
+          A: 'Create a static resource (such as a CSV) containing the test data.',
+          B: 'Use @isTest(isParallel=true) on the test class.',
+          C: 'Call Test.loadData(Account.SObjectType, "ResourceName") in the test.',
+          D: 'Annotate the test class with @isTest(SeeAllData=true).'
+        },
+        correct: ['A', 'C'],
+        pdfKey: 'A, C',
+        pdfAudit: null,
+        explanation:
+          'Test.loadData() loads records from a CSV stored in a Static Resource without writing hundreds of lines of insert statements.'
+      },
+      {
+        id: 'Q52',
+        pdfNum: 'Question 52',
+        topic: 'Async Apex & Limits',
+        multi: true,
+        question:
+          'When code runs inside the execute() method of a class implementing Database.Batchable, which two statements are true about governor limits?',
+        options: {
+          A: 'Governor limits are completely disabled in execute().',
+          B: 'Async limits apply rather than synchronous limits.',
+          C: 'Governor limits are reset for each batch scope/iteration of execute().',
+          D: 'Governor limits can never be exceeded in batch Apex.'
+        },
+        correct: ['B', 'C'],
+        pdfKey: 'C, D (PDF Key Error)',
+        pdfAudit: 'PDF key lists C, D, but governor limits CAN still be exceeded in execute()—each execute() batch gets fresh asynchronous limits.',
+        explanation:
+          'Each execute() invocation runs in an asynchronous context and receives a fresh set of governor limits for that batch chunk, though exceeding those limits still throws an uncatchable LimitException.'
+      },
+      {
+        id: 'Q55',
+        pdfNum: 'Question 55',
+        topic: 'Governor Limits & Exceptions',
+        multi: false,
+        question:
+          'Which Apex class provides methods to inspect how much of a governor limit (such as DML statements or SOQL queries) has been consumed?',
+        options: {
+          A: 'Exception',
+          B: 'Messaging',
+          C: 'OrgLimits',
+          D: 'Limits'
+        },
+        correct: ['D'],
+        pdfKey: 'D',
+        pdfAudit: null,
+        explanation:
+          'The System.Limits class provides methods like Limits.getQueries(), Limits.getLimitQueries(), Limits.getDmlStatements(), and Limits.getHeapSize().'
+      },
+      {
+        id: 'Q61',
+        pdfNum: 'Question 61',
+        topic: 'Lightning Web Components',
+        multi: true,
+        question:
+          'A developer creates an LWC named statusComponent to place on an Account Lightning Record Page. Which two configurations are required?',
+        options: {
+          A: 'Add <masterLabel>Account</masterLabel> to statusComponent.js-meta.xml.',
+          B: 'Add <target>lightning__RecordPage</target> in statusComponent.js.',
+          C: 'Include a RecordPage target (lightning__RecordPage) in statusComponent.js-meta.xml.',
+          D: 'Set <isExposed>true</isExposed> in statusComponent.js-meta.xml.'
+        },
+        correct: ['C', 'D'],
+        pdfKey: 'C, D',
+        pdfAudit: null,
+        explanation:
+          'To expose an LWC in Lightning App Builder, set <isExposed>true</isExposed> and declare <target>lightning__RecordPage</target> inside <targets> in the *-meta.xml configuration file.'
+      },
+      {
+        id: 'Q62',
+        pdfNum: 'Question 62',
+        topic: 'Apex & Triggers',
+        multi: false,
+        code: `public interface Sortable { void sort(); }\npublic interface Drawable { void draw(); }`,
+        question: 'Which declaration properly implements both Sortable and Drawable in a class named DrawList?',
+        options: {
+          A: 'public class DrawList implements Sortable, implements Drawable { ... }',
+          B: 'public class DrawList implements Sortable, Drawable { ... }',
+          C: 'public class DrawList extends Sortable, extends Drawable { ... }',
+          D: 'public class DrawList extends Sortable, Drawable { ... }'
+        },
+        correct: ['B'],
+        pdfKey: 'B',
+        pdfAudit: null,
+        explanation:
+          'Classes implement interfaces using the implements keyword, and multiple interfaces are separated by commas: implements Sortable, Drawable.'
+      },
+      {
+        id: 'Q64',
+        pdfNum: 'Question 64',
+        topic: 'Lightning Web Components',
+        multi: true,
+        question: 'Which two statements are true about Lightning Web Component custom events?',
+        options: {
+          A: 'Payload data can be passed in a custom event using the detail property.',
+          B: 'By default, custom events propagate to both parent and child components.',
+          C: 'Payload data is passed using @wire properties.',
+          D: 'By default, custom events do not bubble (bubbles: false) and are only heard by the immediate parent listener.'
+        },
+        correct: ['A', 'D'],
+        pdfKey: 'A, D',
+        pdfAudit: null,
+        explanation:
+          'CustomEvent accepts a detail object for payload data, and by default bubbles is false and composed is false, meaning only the direct parent listening on the child tag handles it unless configured to bubble.'
+      },
+      {
+        id: 'Q65',
+        pdfNum: 'Question 65',
+        topic: 'Governor Limits & Exceptions',
+        multi: false,
+        code: `@AuraEnabled\npublic static void updateLeads() {\n  for (Lead thisLead : [SELECT Origin__c FROM Lead]) {\n    thisLead.LeadSource = thisLead.Origin__c;\n    update thisLead;\n  }\n}`,
+        question: 'In an org with over 2,000 Lead records, which governor limit is hit first in updateLeads()?',
+        options: {
+          A: 'Total number of DML rows processed',
+          B: 'Total number of DML statements issued (150 synchronous limit)',
+          C: 'Total number of SOQL rows retrieved',
+          D: 'Total number of SOQL queries issued'
+        },
+        correct: ['B'],
+        pdfKey: 'C (PDF Key Error)',
+        pdfAudit: 'PDF key lists C (50,000 SOQL rows), but update thisLead runs inside the loop—hitting the 150 DML statement governor limit on the 151st Lead.',
+        explanation:
+          'Executing a DML update statement inside a for loop issues one DML statement per record, hitting the synchronous limit of 150 DML statements after 150 records (well before 2,000+ rows).'
+      },
+      {
+        id: 'Q66',
+        pdfNum: 'Question 66',
+        topic: 'SOQL & SOSL',
+        multi: true,
+        question:
+          'Given a user-supplied String searchName from an input field, which two approaches safely prevent SOQL injection?',
+        options: {
+          A: "String q = 'SELECT Id FROM Account WHERE Name LIKE \\'%' + searchName + '%\\'; Database.query(q);",
+          B: "String q = 'SELECT Id FROM Account WHERE Name LIKE \\'%' + String.escapeSingleQuotes(searchName) + '%\\'; Database.query(q);",
+          C: "String pattern = '%' + searchName + '%'; List<Account> res = [SELECT Id FROM Account WHERE Name LIKE :pattern];",
+          D: "String q = 'SELECT Id FROM Account WHERE Name LIKE \\'%' + searchName.noQuotes() + '%\\'; Database.query(q);"
+        },
+        correct: ['B', 'C'],
+        pdfKey: 'B, C',
+        pdfAudit: null,
+        explanation:
+          'Bind variables (:pattern) in static SOQL and String.escapeSingleQuotes() in dynamic SOQL neutralize injected quote characters.'
+      },
+      {
+        id: 'Q69',
+        pdfNum: 'Question 69',
+        topic: 'SOQL & SOSL',
+        multi: false,
+        code: `Account myAccount = [SELECT Id, Name FROM Account];`,
+        question: 'What happens if the SOQL query returns more than one Account record?',
+        options: {
+          A: 'A System.QueryException is thrown and halts execution unless caught.',
+          B: 'myAccount automatically becomes a List<Account>.',
+          C: 'Only the first Account is assigned with no error.',
+          D: 'The query silently returns null.'
+        },
+        correct: ['A'],
+        pdfKey: 'A',
+        pdfAudit: null,
+        explanation:
+          'Assigning a SOQL query directly to a single sObject variable expects 0 or 1 row; returning 2 or more rows throws a QueryException.'
+      },
+      {
+        id: 'Q80',
+        pdfNum: 'Question 80',
+        topic: 'Declarative & Data Modeling',
+        multi: false,
+        question: 'Which field is an example of a polymorphic lookup field in Salesforce?',
+        options: {
+          A: 'The WhatId field on Event (or Task)',
+          B: 'The ParentId field on Account',
+          C: 'A standard lookup field on Contact',
+          D: 'LeadId and ContactId on CampaignMember'
+        },
+        correct: ['A'],
+        pdfKey: 'A',
+        pdfAudit: null,
+        explanation:
+          'Polymorphic fields like WhoId and WhatId on Activities (Task/Event) can reference multiple different sObject types.'
+      },
+      {
+        id: 'Q85',
+        pdfNum: 'Question 85',
+        topic: 'Testing & Deployment',
+        multi: false,
+        question:
+          'In an Apex test class without SeeAllData=true, how should a developer retrieve the standard Price Book ID for OpportunityLineItem tests?',
+        options: {
+          A: 'Call Test.getStandardPricebookId().',
+          B: 'Load the standard price book via Test.loadData().',
+          C: 'Enable SeeAllData=true and delete existing price books.',
+          D: 'Use @TestVisible on a query.'
+        },
+        correct: ['A'],
+        pdfKey: 'A',
+        pdfAudit: null,
+        explanation:
+          'Test.getStandardPricebookId() returns the standard Pricebook2 ID in unit tests without requiring SeeAllData=true.'
+      },
+      {
+        id: 'Q88',
+        pdfNum: 'Question 88',
+        topic: 'SOQL & SOSL',
+        multi: false,
+        question:
+          'Trainer__c has a lookup to Gym__c (child relationship name Trainers__r). Which SOQL query retrieves the Viridian City Gym and its related trainers?',
+        options: {
+          A: "SELECT Id, (SELECT Id FROM Trainers__c) FROM Gym__c WHERE Name = 'Viridian City Gym'",
+          B: "SELECT Id, (SELECT Id FROM Trainers__r) FROM Gym__c WHERE Name = 'Viridian City Gym'",
+          C: "SELECT Id FROM Trainer__c WHERE Gym__r.Name = 'Viridian City Gym'",
+          D: "SELECT Id, (SELECT Id FROM Trainer__c) FROM Gym__c WHERE Name = 'Viridian City Gym'"
+        },
+        correct: ['B'],
+        pdfKey: 'B',
+        pdfAudit: null,
+        explanation:
+          'Parent-to-child subqueries on custom relationships use the child relationship name ending in __r inside parentheses.'
+      },
+      {
+        id: 'Q94',
+        pdfNum: 'Question 94',
+        topic: 'Async Apex & Limits',
+        multi: true,
+        question: 'What are two ways a developer can check the status of a Queueable Apex job?',
+        options: {
+          A: 'Query the AsyncApexJob sObject',
+          B: 'View the Apex Jobs page in Setup',
+          C: 'View the Apex Flex Queue',
+          D: 'Check the Apex Test Execution log'
+        },
+        correct: ['A', 'B'],
+        pdfKey: 'A, B',
+        pdfAudit: null,
+        explanation:
+          'Queueable jobs are tracked in AsyncApexJob (using the returned job ID from System.enqueueJob) and appear on the Setup > Apex Jobs page.'
+      },
+      {
+        id: 'Q97',
+        pdfNum: 'Question 97',
+        topic: 'Apex & Triggers',
+        multi: false,
+        question: 'Which statement describes execution order when multiple triggers exist on the same object and event?',
+        options: {
+          A: 'They execute in the order they were last modified.',
+          B: 'Execution order across multiple triggers on the same object and event is not guaranteed.',
+          C: 'They execute alphabetically by trigger name.',
+          D: 'They execute in creation order.'
+        },
+        correct: ['B'],
+        pdfKey: 'B',
+        pdfAudit: null,
+        explanation:
+          'Salesforce does not guarantee execution order for multiple triggers on the same object and event—which is why one-trigger-per-object is a best practice.'
+      },
+      {
+        id: 'Q98',
+        pdfNum: 'Question 98',
+        topic: 'Governor Limits & Exceptions',
+        multi: false,
+        question:
+          'An Apex search class invoked from a Lightning Web Component must ensure users only see records they have sharing access to. Which keyword should be used on the class?',
+        options: {
+          A: 'with sharing',
+          B: 'inherited sharing',
+          C: 'without sharing',
+          D: 'global sharing'
+        },
+        correct: ['A'],
+        pdfKey: 'A',
+        pdfAudit: null,
+        explanation:
+          'Declaring the Apex class with with sharing enforces record-level sharing rules for the current user.'
+      },
+      {
+        id: 'Q103',
+        pdfNum: 'Question 103',
+        topic: 'Governor Limits & Exceptions',
+        multi: false,
+        question:
+          'Which statement allows valid records in a list to be inserted while letting invalid records fail partially without aborting the entire batch?',
+        options: {
+          A: 'Database.insert(records, false)',
+          B: 'insert records;',
+          C: 'insert (records, false);',
+          D: 'Database.insert(records, true)'
+        },
+        correct: ['A'],
+        pdfKey: 'A',
+        pdfAudit: null,
+        explanation:
+          'Passing allOrNone = false to Database.insert(records, false) enables partial success and returns a Database.SaveResult[] array.'
+      },
+      {
+        id: 'Q111',
+        pdfNum: 'Question 111',
+        topic: 'Declarative & Data Modeling',
+        multi: false,
+        question:
+          'Multiple objects need picklists restricted to High, Medium, and Low with centralized maintenance. Which approach is best?',
+        options: {
+          A: 'Use a Global Picklist Value Set and restrict picklist values to the defined set.',
+          B: 'Create separate picklists and enforce values only via validation rules.',
+          C: 'Create picklists with alphabetical sorting only.',
+          D: 'Use text fields with a Flow.'
+        },
+        correct: ['A'],
+        pdfKey: 'A',
+        pdfAudit: null,
+        explanation:
+          'Global Picklist Value Sets share a single maintained list of values across objects and can restrict entries to those allowed values.'
+      },
+      {
+        id: 'Q114',
+        pdfNum: 'Question 114',
+        topic: 'Declarative & Data Modeling',
+        multi: false,
+        question:
+          'Accounts can report multiple Bugs, and each Bug can be reported by multiple Accounts. Which data model supports this many-to-many relationship?',
+        options: {
+          A: 'A roll-up summary field on Account',
+          B: 'A single lookup field from Bug__c to Account',
+          C: 'A single master-detail field from Bug__c to Account',
+          D: 'A junction object between Account and Bug__c'
+        },
+        correct: ['D'],
+        pdfKey: 'D',
+        pdfAudit: null,
+        explanation:
+          'A many-to-many relationship in Salesforce is modeled with a junction object that has two master-detail (or lookup) relationships—one to each parent object.'
+      },
+      {
+        id: 'Q120',
+        pdfNum: 'Question 120',
+        topic: 'Testing & Deployment',
+        multi: false,
+        question: 'When using Salesforce DX, what must be enabled in an org to create and manage scratch orgs?',
+        options: {
+          A: 'Environment Hub',
+          B: 'Dev Hub',
+          C: 'Sandbox',
+          D: 'Production'
+        },
+        correct: ['B'],
+        pdfKey: 'B',
+        pdfAudit: null,
+        explanation:
+          'Dev Hub is the Salesforce DX feature enabled in a production or business org to create, track, and manage scratch orgs.'
+      },
+      {
+        id: 'Q128',
+        pdfNum: 'Question 128',
+        topic: 'Testing & Deployment',
+        multi: false,
+        question: 'How should a developer test Apex code that performs an HTTP REST callout?',
+        options: {
+          A: 'Implement WebServiceMock.',
+          B: 'Extend WebServiceMock.',
+          C: 'Extend HttpCalloutMock.',
+          D: 'Implement HttpCalloutMock.'
+        },
+        correct: ['D'],
+        pdfKey: 'D',
+        pdfAudit: null,
+        explanation:
+          'HTTP callouts in Apex tests use a mock class that implements the HttpCalloutMock interface and is registered with Test.setMock(HttpCalloutMock.class, mockInstance).'
+      },
+      {
+        id: 'Q153',
+        pdfNum: 'Question 153',
+        topic: 'Lightning Web Components',
+        multi: false,
+        question:
+          'Which CustomEvent configuration allows an LWC event to bubble up the DOM hierarchy and cross Shadow DOM boundaries?',
+        options: {
+          A: 'bubbles: true, composed: true',
+          B: 'bubbles: true, composed: false',
+          C: 'bubbles: false, composed: false',
+          D: 'bubbles: false, composed: true'
+        },
+        correct: ['A'],
+        pdfKey: 'A',
+        pdfAudit: null,
+        explanation:
+          'Setting both bubbles: true and composed: true allows an LWC custom event to bubble up through ancestors and cross Shadow DOM boundaries.'
+      },
+      {
+        id: 'Q163',
+        pdfNum: 'Question 163',
+        topic: 'Testing & Deployment',
+        multi: false,
+        question: 'How can a test class access private members or methods of an Apex class?',
+        options: {
+          A: 'Annotate the private member/method (or class) with @TestVisible.',
+          B: 'Place the test method inside the same Apex class.',
+          C: 'Mark the class global.',
+          D: 'Use @TestSetup.'
+        },
+        correct: ['A'],
+        pdfKey: 'A',
+        pdfAudit: null,
+        explanation:
+          'The @TestVisible annotation exposes private or protected methods, variables, and inner classes strictly to test classes.'
+      },
+      {
+        id: 'Q164',
+        pdfNum: 'Question 164',
+        topic: 'Apex & Triggers',
+        multi: false,
+        question: 'What is the value of Trigger.old in a before insert trigger?',
+        options: {
+          A: 'null',
+          B: 'Undefined',
+          C: 'An empty list of sObjects (or null in insert context—note: Trigger.old is null in insert triggers)',
+          D: 'A list of records without IDs'
+        },
+        correct: ['A'],
+        pdfKey: 'A (PDF Key Error)',
+        pdfAudit: 'PDF key lists A (An empty list), but in Salesforce Apex Trigger.old is null on all insert triggers (before insert and after insert).',
+        explanation:
+          'In Apex triggers, Trigger.old is always null during insert operations (before insert and after insert) because the records did not previously exist in the database.'
+      },
+      {
+        id: 'Q168',
+        pdfNum: 'Question 168',
+        topic: 'Apex & Triggers',
+        multi: false,
+        question:
+          'According to the Salesforce Order of Execution, which step happens first when saving a record from the UI?',
+        options: {
+          A: 'The original record is loaded from the database.',
+          B: 'System validation runs for maximum field lengths and types.',
+          C: 'Old values overwrite new values.',
+          D: 'Client-side / browser validation runs before server submission.'
+        },
+        correct: ['D'],
+        pdfKey: 'D',
+        pdfAudit: null,
+        explanation:
+          'Before server-side save steps run, browser/UI validation checks required fields and formats, and then the server loads the original record and runs system validations.'
+      },
+      {
+        id: 'Q194',
+        pdfNum: 'Question 194',
+        topic: 'Apex & Triggers',
+        multi: true,
+        question:
+          'In an Apex class, creditAmount and debitAmount must only be assignable once. Which two approaches enforce single assignment?',
+        options: {
+          A: 'Use static and assign in a static initializer block.',
+          B: 'Use the final keyword and assign when declaring the variable.',
+          C: 'Use the final keyword and assign in the class constructor.',
+          D: 'Use static and assign inside the class constructor.'
+        },
+        correct: ['B', 'C'],
+        pdfKey: 'B, C',
+        pdfAudit: null,
+        explanation:
+          'A final variable in Apex can be initialized either at declaration or inside a constructor/initializer block, after which its value cannot be reassigned.'
+      },
+      {
+        id: 'Q201',
+        pdfNum: 'Question 201',
+        topic: 'Declarative & Data Modeling',
+        multi: false,
+        question:
+          'When integrating data from an external SQL database into Salesforce, what should be used to match incoming rows to existing Salesforce records?',
+        options: {
+          A: 'External ID field',
+          B: 'Formula field',
+          C: 'External Object',
+          D: 'Lookup field'
+        },
+        correct: ['A'],
+        pdfKey: 'A',
+        pdfAudit: null,
+        explanation:
+          'An External ID field stores the unique identifier from an external system and enables upsert matching without querying Salesforce IDs first.'
+      },
+      {
+        id: 'Q203',
+        pdfNum: 'Question 203',
+        topic: 'Agentforce & Einstein Trust Layer',
+        multi: true,
+        question: 'Which two limitations or considerations apply when building agents in Agentforce?',
+        options: {
+          A: 'Custom actions referencing Apex or flows have parameter/type constraints to consider.',
+          B: 'The Agent API enforces a 90-second timeout.',
+          C: 'Messaging channels have no message length limits.',
+          D: 'Agents cannot use topics or actions.'
+        },
+        correct: ['A', 'B'],
+        pdfKey: 'A, B',
+        pdfAudit: null,
+        explanation:
+          'When designing Agentforce actions and API integrations, developers must account for supported action input/output types and API timeout limits such as the 90-second Agent API timeout.'
+      },
+      {
+        id: 'Q204',
+        pdfNum: 'Question 204',
+        topic: 'Agentforce & Einstein Trust Layer',
+        multi: false,
+        question:
+          'A developer using Agentforce Dev Assistant notices generated suggestions resemble existing code patterns. Which consideration applies?',
+        options: {
+          A: 'Dev Assistant trains on other developers live org edits in real time.',
+          B: 'Generated output reflects patterns learned during model training.',
+          C: 'Dev Assistant automatically rewrites all org classes.',
+          D: 'It disables Apex compiler checks.'
+        },
+        correct: ['B'],
+        pdfKey: 'B',
+        pdfAudit: null,
+        explanation:
+          'Generative AI coding assistants produce suggestions based on patterns learned during training—always review generated code for security, bulkification, and business accuracy.'
+      },
+      {
+        id: 'Q224',
+        pdfNum: 'Question 224',
+        topic: 'Agentforce & Einstein Trust Layer',
+        multi: true,
+        question:
+          'Which three capabilities are part of the Einstein Trust Layer to protect enterprise data during generative AI interactions?',
+        options: {
+          A: 'Zero data retention policy with LLM providers',
+          B: 'Automatic deletion of production metadata',
+          C: 'Dynamic grounding with secure data retrieval (respecting permissions)',
+          D: 'Data masking of sensitive/PII fields before sending prompts',
+          E: 'Disabling org sharing rules'
+        },
+        correct: ['A', 'C', 'D'],
+        pdfKey: 'A, C, D',
+        pdfAudit: null,
+        explanation:
+          'The Einstein Trust Layer safeguards enterprise prompts and responses through data masking, dynamic grounding that respects user access, and zero data retention with third-party LLM partners.'
+      },
+      {
+        id: 'Q229',
+        pdfNum: 'Question 229',
+        topic: 'Agentforce & Einstein Trust Layer',
+        multi: false,
+        question: 'When working with Agentforce DX, which file format is used for Agent Specs?',
+        options: {
+          A: 'YAML',
+          B: 'TXT',
+          C: 'JSON',
+          D: 'XML'
+        },
+        correct: ['A'],
+        pdfKey: 'A',
+        pdfAudit: null,
+        explanation:
+          'Agentforce DX uses YAML specifications to define agent configurations, topics, and actions in source control.'
+      }
+    ];
+
+    const TOPICS = [
+      'Apex & Triggers',
+      'Lightning Web Components',
+      'Aura Components',
+      'SOQL & SOSL',
+      'Governor Limits & Exceptions',
+      'Async Apex & Limits',
+      'Declarative & Data Modeling',
+      'Testing & Deployment',
+      'Visualforce & UI',
+      'Agentforce & Einstein Trust Layer'
+    ];
+
+    function defaultState() {
+      return {
+        darkMode: window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches,
+        view: 'dashboard', // 'dashboard' | 'exam' | 'results' | 'audit'
+        phase: 1, // 1 = Batch of 5, 2 = 20-Q Sprint, 3 = 60-Q Full Simulation
+        mode: 'exam', // 'exam' | 'tutor'
+        selectedTopic: 'ALL',
+        batchIndex: 0,
+        questionIds: QUESTION_BANK.slice(0, 5).map((q) => q.id),
+        currentIdx: 0,
+        answers: {}, // { qId: ['A', ...] }
+        flagged: {}, // { qId: true }
+        revealed: {}, // { qId: true } (used in tutor mode or after submit)
+        submitted: false,
+        elapsedSeconds: 0,
+        completedSessions: [], // history of finished sessions
+        allTimeStats: {} // { qId: { attempts: number, correct: number } }
+      };
     }
 
-    pre.code-block {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px 14px;
-      overflow-x: auto;
-      margin: 0 0 14px;
+    let state = loadState();
+    let timerInterval = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return defaultState();
+        const parsed = JSON.parse(raw);
+        return { ...defaultState(), ...parsed };
+      } catch (err) {
+        console.error('Failed to load saved state:', err);
+        return defaultState();
+      }
     }
 
-    .options {
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-      margin-bottom: 16px;
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (err) {
+        console.error('Failed to save state:', err);
+      }
     }
 
-    .option {
-      display: flex;
-      align-items: flex-start;
-      gap: 11px;
-      padding: 11px 14px;
-      border-radius: 11px;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      text-align: left;
-      width: 100%;
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      if (!container) return;
+      const el = document.createElement('div');
+      const colors = {
+        info: 'bg-slate-900 text-white dark:bg-slate-800 border border-slate-700',
+        success: 'bg-emerald-700 text-white border border-emerald-600',
+        warn: 'bg-amber-600 text-white border border-amber-500'
+      };
+      el.className = `${colors[type] || colors.info} px-4 py-3 rounded-xl shadow-lg text-sm font-medium pointer-events-auto transition-all duration-200`;
+      el.textContent = message;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.classList.add('opacity-0', 'translate-y-2');
+        setTimeout(() => el.remove(), 220);
+      }, 2800);
     }
 
-    .option.selected {
-      border-color: var(--accent);
-      background: var(--accent-soft);
+    function formatTime(totalSeconds) {
+      const hrs = Math.floor(totalSeconds / 3600);
+      const mins = Math.floor((totalSeconds % 3600) / 60);
+      const secs = totalSeconds % 60;
+      const pad = (n) => String(n).padStart(2, '0');
+      return hrs > 0 ? `${pad(hrs)}:${pad(mins)}:${pad(secs)}` : `${pad(mins)}:${pad(secs)}`;
     }
 
-    .option.correct {
-      border-color: var(--success);
-      background: var
+    function getFilteredPool() {
+      if (state.selectedTopic === 'ALL') return QUESTION_BANK;
+      const matches = QUESTION_BANK.filter((q) => q.topic === state.selectedTopic);
+      return matches.length ? matches : QUESTION_BANK;
+    }
+
+    function pickQuestions(count, startOffset = 0) {
+      const pool = getFilteredPool();
+      if (count >= pool.length) {
+        // Repeat items cleanly if user requests a 60-Q full exam from a smaller pool
+        const result = [];
+        for (let i = 0; i < count; i++) {
+          result.push(pool[(startOffset + i) % pool.length].id);
+        }
+        return result;
+      }
+      const ids = [];
+      for (let i = 0; i < count; i++) {
+        ids.push(pool[(startOffset + i) % pool.length].id);
+      }
+      return ids;
+    }
+
+    function startSession({ phase, count, batchIndex = 0, customIds = null }) {
+      const offset = phase === 1 ? batchIndex * 5 : Math.floor(Math.random() * QUESTION_BANK.length);
+      const qIds = customIds || pickQuestions(count, offset);
+
+      state.phase = phase;
+      state.batchIndex = batchIndex;
+      state.questionIds = qIds;
+      state.currentIdx = 0;
+      state.answers = {};
+      state.flagged = {};
+      state.revealed = {};
+      state.submitted = false;
+      state.elapsedSeconds = 0;
+      state.view = 'exam';
+      saveState();
+      render();
+      showToast(
+        phase === 1
+          ? `Phase 1 • Batch ${batchIndex + 1} (${qIds.length} questions) started`
+          : phase === 2
+          ? `Phase 2 • 20-Question Quick Sprint started`
+          : `Phase 3 • 60-Question Full Simulation started`,
+        'info'
+      );
+    }
+
+    function isAnswerCorrect(question, userSelection) {
+      if (!Array.isArray(userSelection) || userSelection.length === 0) return false;
+      const a = [...userSelection].sort().join(',');
+      const b = [...question.correct].sort().join(',');
+      return a === b;
+    }
+
+    function submitExam() {
+      state.submitted = true;
+      state.view = 'results';
+
+      const sessionQuestions = state.questionIds.map((id) => QUESTION_BANK.find((q) => q.id === id));
+      let correctCount = 0;
+      const topicBreakdown = {};
+
+      sessionQuestions.forEach((q) => {
+        const picked = state.answers[q.id] || [];
+        const right = isAnswerCorrect(q, picked);
+        if (right) correctCount++;
+
+        if (!topicBreakdown[q.topic]) {
+          topicBreakdown[q.topic] = { total: 0, correct: 0 };
+        }
+        topicBreakdown[q.topic].total += 1;
+        if (right) topicBreakdown[q.topic].correct += 1;
+
+        const prev = state.allTimeStats[q.id] || { attempts: 0, correct: 0 };
+        state.allTimeStats[q.id] = {
+          attempts: prev.attempts + 1,
+          correct: prev.correct + (right ? 1 : 0)
+        };
+      });
+
+      const pct = Math.round((correctCount / sessionQuestions.length) * 100);
+      state.completedSessions.unshift({
+        id: Date.now(),
+        date: new Date().toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' }),
+        phase: state.phase,
+        total: sessionQuestions.length,
+        correct: correctCount,
+        pct,
+        seconds: state.elapsedSeconds,
+        topicBreakdown
+      });
+      state.completedSessions = state.completedSessions.slice(0, 15);
+      saveState();
+      render();
+      showToast(`Session graded: ${correctCount}/${sessionQuestions.length} (${pct}%)`, pct >= 68 ? 'success' : 'warn');
+    }
+
+    function toggleOption(qId, optionKey, isMulti) {
+      if (state.submitted) return;
+      const current = state.answers[qId] || [];
+      let next;
+      if (isMulti) {
+        next = current.includes(optionKey)
+          ? current.filter((k) => k !== optionKey)
+          : [...current, optionKey];
+      } else {
+        next = current.includes(optionKey) ? [] : [optionKey];
+      }
+      state.answers[qId] = next;
+      if (state.mode === 'tutor' && next.length > 0) {
+        state.revealed[qId] = true;
+      }
+      saveState();
+      render();
+    }
+
+    function toggleFlag(qId) {
+      state.flagged[qId] = !state.flagged[qId];
+      saveState();
+      render();
+    }
+
+    function setDarkMode(enabled) {
+      state.darkMode = enabled;
+      document.documentElement.classList.toggle('dark', enabled);
+      saveState();
+      render();
+    }
+
+    function resetAllProgress() {
+      state = defaultState();
+      document.documentElement.classList.toggle('dark', state.darkMode);
+      saveState();
+      render();
+      showToast('All study progress and history cleared.', 'info');
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function renderHeader() {
+      const answeredCount = state.questionIds.filter((id) => (state.answers[id] || []).length > 0).length;
+      return `
+        <header class="sticky top-0 z-30 bg-white/90 dark:bg-slate-900/90 backdrop-blur border-b border-slate-200 dark:border-slate-800">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-9 h-9 rounded-xl bg-sky-600 text-white flex items-center justify-center font-bold text-sm shadow-sm shrink-0">
+                PD1
+              </div>
+              <div class="truncate">
+                <h1 class="text-sm sm:text-base font-bold tracking-tight truncate">
+                  Salesforce PD1 Mock Exam &amp; Study Studio
+                </h1>
+                <p class="text-xs text-slate-500 dark:text-slate-400 hidden sm:block truncate">
+                  3-Phase Prep • PDF Key Audit • Exam &amp; Tutor Modes
+                </p>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+              ${
+                state.view === 'exam'
+                  ? `
+                <div class="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-medium">
+                  <span class="text-slate-500 dark:text-slate-400">Answered:</span>
+                  <span class="font-semibold text-sky-600 dark:text-sky-400">${answeredCount}/${state.questionIds.length}</span>
+                </div>
+                <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-mono font-semibold">
+                  <span>⏱</span>
+                  <span>${formatTime(state.elapsedSeconds)}</span>
+                </div>
+              `
+                  : ''
+              }
+
+              <button
+                type="button"
+                data-action="nav-dashboard"
+                class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition"
+              >
+                Study Plan
+              </button>
+
+              <button
+                type="button"
+                data-action="nav-audit"
+                class="hidden sm:inline-flex px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition"
+              >
+                PDF Key Audit
+              </button>
+
+              <button
+                type="button"
+                data-action="toggle-theme"
+                aria-label="Toggle dark mode"
+                class="p-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition text-sm"
+              >
+                ${state.darkMode ? '☀️' : '🌙'}
+              </button>
+            </div>
+          </div>
+        </header>
+      `;
+    }
+
+    function renderDashboard() {
+      const totalAttempts = Object.values(state.allTimeStats).reduce((acc, s) => acc + s.attempts, 0);
+      const totalCorrect = Object.values(state.allTimeStats).reduce((acc, s) => acc + s.correct, 0);
+      const overallAccuracy = totalAttempts > 0 ? Math.round((totalCorrect / totalAttempts) * 100) : 0;
+      const totalBatches = Math.ceil(QUESTION_BANK.length / 5);
+
+      return `
+        <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-8">
+          <!-- Hero & Study Plan Overview -->
+          <section class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm">
+            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+              <div class="space-y-2 max-w-2xl">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-sky-50 text-sky-700 dark:bg-sky-950/70 dark:text-sky-300 border border-sky-200/70 dark:border-sky-800">
+                  Platform Developer I • Question Bank Studio
+                </span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
+                  Your 3-Phase PD1 Mock Exam &amp; Prep Roadmap
+                </h2>
+                <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+                  Follow your planned sequence: <strong>Phase 1</strong> runs 5-question batches with Exam Mode grading &amp; PDF key audit flags, <strong>Phase 2</strong> runs a 20-question sprint across PD1 &amp; Agentforce topics, and <strong>Phase 3</strong> delivers a 60-question exam simulation with weak-spot analytics.
+                </p>
+              </div>
+
+              <!-- Quick Stats -->
+              <div class="grid grid-cols-3 gap-3 sm:gap-4 shrink-0">
+                <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80 text-center">
+                  <div class="text-xl sm:text-2xl font-bold text-sky-600 dark:text-sky-400">${QUESTION_BANK.length}</div>
+                  <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Curated Qs</div>
+                </div>
+                <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80 text-center">
+                  <div class="text-xl sm:text-2xl font-bold text-emerald-600 dark:text-emerald-400">${overallAccuracy}%</div>
+                  <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Accuracy</div>
+                </div>
+                <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80 text-center">
+                  <div class="text-xl sm:text-2xl font-bold text-indigo-600 dark:text-indigo-400">${state.completedSessions.length}</div>
+                  <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Sessions</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Controls Bar: Mode & Topic Filter -->
+            <div class="mt-6 pt-6 border-t border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mr-1">
+                  Feedback Mode:
+                </span>
+                <button
+                  type="button"
+                  data-action="set-mode"
+                  data-mode="exam"
+                  class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition ${
+                    state.mode === 'exam'
+                      ? 'bg-sky-600 text-white shadow-sm'
+                      : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
+                  }"
+                >
+                  Exam Mode (Grade at End)
+                </button>
+                <button
+                  type="button"
+                  data-action="set-mode"
+                  data-mode="tutor"
+                  class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition ${
+                    state.mode === 'tutor'
+                      ? 'bg-emerald-600 text-white shadow-sm'
+                      : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
+                  }"
+                >
+                  Tutor Mode (Instant Explanation)
+                </button>
+              </div>
+
+              <div class="flex items-center gap-2">
+                <label for="topic-filter" class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                  Topic Focus:
+                </label>
+                <select
+                  id="topic-filter"
+                  data-action="change-topic"
+                  class="rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-1.5 text-xs sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-sky-500"
+                >
+                  <option value="ALL" ${state.selectedTopic === 'ALL' ? 'selected' : ''}>All PD1 Topics (${QUESTION_BANK.length})</option>
+                  ${TOPICS.map(
+                    (t) =>
+                      `<option value="${escapeHtml(t)}" ${state.selectedTopic === t ? 'selected' : ''}>${escapeHtml(t)}</option>`
+                  ).join('')}
+                </select>
+              </div>
+            </div>
+          </section>
+
+          <!-- 3 Phases Grid -->
+          <section class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <!-- Phase 1 -->
+            <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 flex flex-col justify-between shadow-sm">
+              <div class="space-y-4">
+                <div class="flex items-center justify-between">
+                  <span class="px-2.5 py-1 rounded-md text-xs font-bold bg-sky-100 text-sky-800 dark:bg-sky-900/60 dark:text-sky-300">
+                    PHASE 1 • BATCHES OF 5
+                  </span>
+                  <span class="text-xs text-slate-500 dark:text-slate-400">Step 1</span>
+                </div>
+                <h3 class="text-lg font-bold">5-Question Batch Drills</h3>
+                <p class="text-sm text-slate-600 dark:text-slate-300">
+                  Start with <strong>Batch 1 (Q1–Q5)</strong> from the PDF and work through 5-question batches with answer key verification and explanations.
+                </p>
+
+                <div class="space-y-2 pt-1">
+                  <div class="text-xs font-semibold text-slate-500 dark:text-slate-400">Select Batch:</div>
+                  <div class="flex flex-wrap gap-2">
+                    ${Array.from({ length: Math.min(totalBatches, 6) }, (_, idx) => {
+                      const startQ = idx * 5 + 1;
+                      const endQ = Math.min((idx + 1) * 5, QUESTION_BANK.length);
+                      return `
+                        <button
+                          type="button"
+                          data-action="start-batch"
+                          data-batch="${idx}"
+                          class="px-3 py-1.5 rounded-lg text-xs font-semibold border transition ${
+                            idx === 0
+                              ? 'bg-sky-600 text-white border-sky-600 hover:bg-sky-700'
+                              : 'bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 hover:border-sky-400'
+                          }"
+                        >
+                          Batch ${idx + 1} (${startQ}–${endQ})
+                        </button>
+                      `;
+                    }).join('')}
+                  </div>
+                </div>
+              </div>
+
+              <button
+                type="button"
+                data-action="start-batch"
+                data-batch="0"
+                class="mt-6 w-full py-2.5 px-4 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-semibold text-sm transition shadow-sm"
+              >
+                Launch Batch 1 (Q1–Q5)
+              </button>
+            </div>
+
+            <!-- Phase 2 -->
+            <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 flex flex-col justify-between shadow-sm">
+              <div class="space-y-4">
+                <div class="flex items-center justify-between">
+                  <span class="px-2.5 py-1 rounded-md text-xs font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-900/60 dark:text-emerald-300">
+                    PHASE 2 • QUICK SPRINT
+                  </span>
+                  <span class="text-xs text-slate-500 dark:text-slate-400">Step 2</span>
+                </div>
+                <h3 class="text-lg font-bold">20-Question PD1 Sprint</h3>
+                <p class="text-sm text-slate-600 dark:text-slate-300">
+                  Test speed and cross-topic recall across 20 questions spanning Apex, Triggers, LWC, SOQL/SOSL, Limits, Testing, Deployment, and Agentforce.
+                </p>
+                <ul class="text-xs text-slate-600 dark:text-slate-300 space-y-1.5 pt-1">
+                  <li>• Bookmark/flag tricky questions for review</li>
+                  <li>• Switch between Exam Mode and Tutor Mode</li>
+                  <li>• Tracks accuracy per PD1 domain</li>
+                </ul>
+              </div>
+
+              <button
+                type="button"
+                data-action="start-sprint"
+                class="mt-6 w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm transition shadow-sm"
+              >
+                Start 20-Question Sprint
+              </button>
+            </div>
+
+            <!-- Phase 3 -->
+            <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 flex flex-col justify-between shadow-sm">
+              <div class="space-y-4">
+                <div class="flex items-center justify-between">
+                  <span class="px-2.5 py-1 rounded-md text-xs font-bold bg-indigo-100 text-indigo-800 dark:bg-indigo-900/60 dark:text-indigo-300">
+                    PHASE 3 • FULL SIMULATION
+                  </span>
+                  <span class="text-xs text-slate-500 dark:text-slate-400">Step 3</span>
+                </div>
+                <h3 class="text-lg font-bold">Full Prep &amp; 60-Q Mock Exam</h3>
+                <p class="text-sm text-slate-600 dark:text-slate-300">
+                  Simulate a full 60-question PD1 exam session with timer tracking, complete topic breakdown, and targeted weak-spot remediation.
+                </p>
+                <ul class="text-xs text-slate-600 dark:text-slate-300 space-y-1.5 pt-1">
+                  <li>• Full 60-question stamina check</li>
+                  <li>• Weakest-topic drill generator after grading</li>
+                  <li>• Full PDF answer-key discrepancy report</li>
+                </ul>
+              </div>
+
+              <button
+                type="button"
+                data-action="start-full"
+                class="mt-6 w-full py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm transition shadow-sm"
+              >
+                Start 60-Question Exam
+              </button>
+            </div>
+          </section>
+
+          <!-- Recent Sessions & Reset -->
+          <section class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+              <div>
+                <h3 class="text-base font-bold">Recent Practice Sessions</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400">Saved locally in your browser so you can pick up anytime.</p>
+              </div>
+              <button
+                type="button"
+                data-action="reset-progress"
+                class="self-start sm:self-auto px-3 py-1.5 rounded-lg text-xs font-semibold text-rose-600 dark:text-rose-400 border border-rose-200 dark:border-rose-900/70 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition"
+              >
+                Reset Progress
+              </button>
+            </div>
+
+            ${
+              state.completedSessions.length === 0
+                ? `<div class="text-sm text-slate-500 dark:text-slate-400 py-6 text-center rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-dashed border-slate-200 dark:border-slate-700">
+                    No completed sessions yet. Start Phase 1 Batch 1 (Q1–Q5) above to log your first score!
+                   </div>`
+                : `<div class="overflow-x-auto">
+                    <table class="w-full text-left text-sm">
+                      <thead>
+                        <tr class="border-b border-slate-200 dark:border-slate-800 text-xs uppercase text-slate-500 dark:text-slate-400">
+                          <th class="py-2.5 pr-4">Date</th>
+                          <th class="py-2.5 pr-4">Phase</th>
+                          <th class="py-2.5 pr-4">Score</th>
+                          <th class="py-2.5 pr-4">Duration</th>
+                        </tr>
+                      </thead>
+                      <tbody class="divide-y divide-slate-100 dark:divide-slate-800/80">
+                        ${state.completedSessions
+                          .map(
+                            (s) => `
+                          <tr>
+                            <td class="py-2.5 pr-4 text-slate-600 dark:text-slate-300">${escapeHtml(s.date)}</td>
+                            <td class="py-2.5 pr-4 font-medium">Phase ${s.phase} (${s.total} Qs)</td>
+                            <td class="py-2.5 pr-4 font-semibold ${s.pct >= 68 ? 'text-emerald-600 dark:text-emerald-400' : 'text-amber-600 dark:text-amber-400'}">
+                              ${s.correct}/${s.total} (${s.pct}%)
+                            </td>
+                            <td class="py-2.5 pr-4 font-mono text-xs text-slate-500 dark:text-slate-400">${formatTime(s.seconds)}</td>
+                          </tr>
+                        `
+                          )
+                          .join('')}
+                      </tbody>
+                    </table>
+                  </div>`
+            }
+          </section>
+        </main>
+      `;
+    }
+
+    function renderExamView() {
+      const qId = state.questionIds[state.currentIdx];
+      const q = QUESTION_BANK.find((item) => item.id === qId) || QUESTION_BANK[0];
+      const userPick = state.answers[q.id] || [];
+      const isFlagged = !!state.flagged[q.id];
+      const showExplanation = state.submitted || (state.mode === 'tutor' && !!state.revealed[q.id]);
+      const answeredCount = state.questionIds.filter((id) => (state.answers[id] || []).length > 0).length;
+      const isFirst = state.currentIdx === 0;
+      const isLast = state.currentIdx === state.questionIds.length - 1;
+
+      const phaseLabel =
+        state.phase === 1
+          ? `Phase 1 • Batch ${state.batchIndex + 1}`
+          : state.phase === 2
+          ? 'Phase 2 • 20-Q Sprint'
+          : 'Phase 3 • 60-Q Full Exam';
+
+      return `
+        <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Main Question Card -->
+          <div class="lg:col-span-8 space-y-5">
+            <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-7 shadow-sm space-y-5">
+              <!-- Top Meta Row -->
+              <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-100 dark:border-slate-800">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="px-2.5 py-1 rounded-md text-xs font-bold bg-sky-100 text-sky-800 dark:bg-sky-900/60 dark:text-sky-300">
+                    ${escapeHtml(phaseLabel)}
+                  </span>
+                  <span class="px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300">
+                    ${escapeHtml(q.topic)}
+                  </span>
+                  ${
+                    q.multi
+                      ? `<span class="px-2.5 py-1 rounded-md text-xs font-semibold bg-amber-100 text-amber-800 dark:bg-amber-900/60 dark:text-amber-300">
+                           Multi-Select
+                         </span>`
+                      : ''
+                  }
+                </div>
+
+                <div class="flex items-center gap-2">
+                  <button
+                    type="button"
+                    data-action="toggle-mode-inline"
+                    class="px-2.5 py-1 rounded-lg text-xs font-semibold border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition"
+                  >
+                    Mode: ${state.mode === 'tutor' ? 'Tutor' : 'Exam'}
+                  </button>
+                  <button
+                    type="button"
+                    data-action="toggle-flag"
+                    data-qid="${q.id}"
+                    class="px-2.5 py-1 rounded-lg text-xs font-semibold border transition ${
+                      isFlagged
+                        ? 'bg-amber-100 border-amber-300 text-amber-900 dark:bg-amber-900/60 dark:border-amber-700 dark:text-amber-200'
+                        : 'border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
+                    }"
+                  >
+                    ${isFlagged ? '🚩 Flagged' : '🏳️ Flag'}
+                  </button>
+                </div>
+              </div>
+
+              <!-- Question Prompt -->
+              <div class="space-y-3">
+                <div class="text-xs font-mono uppercase tracking-wider text-slate-400">
+                  Question ${state.currentIdx + 1} of ${state.questionIds.length} • Source: ${escapeHtml(q.pdfNum)}
+                </div>
+                <h2 class="text-base sm:text-lg font-semibold leading-relaxed">
+                  ${escapeHtml(q.question)}
+                </h2>
+                ${
+                  q.code
+                    ? `<pre class="p-4 rounded-xl bg-slate-900 text-slate-100 text-xs sm:text-sm overflow-x-auto custom-scrollbar border border-slate-800"><code>${escapeHtml(q.code)}</code></pre>`
+                    : ''
+                }
+              </div>
+
+              <!-- Options -->
+              <div class="space-y-2.5">
+                ${Object.entries(q.options)
+                  .map(([key, label]) => {
+                    const selected = userPick.includes(key);
+                    const isCorrectOpt = q.correct.includes(key);
+                    let cardStyle =
+                      'border-slate-200 dark:border-slate-800 hover:border-sky-400 dark:hover:border-sky-600 bg-white dark:bg-slate-900';
+
+                    if (showExplanation) {
+                      if (isCorrectOpt) {
+                        cardStyle =
+                          'border-emerald-500 bg-emerald-50/80 dark:bg-emerald-950/40 dark:border-emerald-600';
+                      } else if (selected && !isCorrectOpt) {
+                        cardStyle =
+                          'border-rose-500 bg-rose-50/80 dark:bg-rose-950/40 dark:border-rose-600';
+                      }
+                    } else if (selected) {
+                      cardStyle =
+                        'border-sky-600 bg-sky-50/70 dark:bg-sky-950/40 dark:border-sky-500';
+                    }
+
+                    return `
+                      <button
+                        type="button"
+                        data-action="select-option"
+                        data-qid="${q.id}"
+                        data-opt="${key}"
+                        data-multi="${q.multi ? '1' : '0'}"
+                        class="w-full text-left p-3.5 sm:p-4 rounded-xl border-2 transition flex items-start gap-3.5 ${cardStyle}"
+                      >
+                        <span class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold shrink-0 mt-0.5 ${
+                          selected
+                            ? 'bg-sky-600 text-white'
+                            : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300'
+                        }">
+                          ${key}
+                        </span>
+                        <span class="text-sm leading-relaxed flex-1">${escapeHtml(label)}</span>
+                        ${
+                          showExplanation && isCorrectOpt
+                            ? '<span class="text-xs font-bold text-emerald-700 dark:text-emerald-400 shrink-0">✓ Correct</span>'
+                            : ''
+                        }
+                      </button>
+                    `;
+                  })
+                  .join('')}
+              </div>
+
+              <!-- Tutor / Post-Submit Explanation -->
+              ${
+                showExplanation
+                  ? `
+                <div class="p-4 sm:p-5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-2">
+                  <div class="flex items-center justify-between flex-wrap gap-2">
+                    <span class="text-xs font-bold uppercase tracking-wider text-sky-700 dark:text-sky-300">
+                      Official Answer: ${escapeHtml(q.correct.join(', '))}
+                    </span>
+                    <span class="text-xs text-slate-500 dark:text-slate-400">
+                      PDF Key: ${escapeHtml(q.pdfKey)}
+                    </span>
+                  </div>
+                  <p class="text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
+                    ${escapeHtml(q.explanation)}
+                  </p>
+                  ${
+                    q.pdfAudit
+                      ? `<div class="mt-2 p-3 rounded-lg bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800 text-xs text-amber-900 dark:text-amber-200">
+                           <strong>PDF Key Audit Note:</strong> ${escapeHtml(q.pdfAudit)}
+                         </div>`
+                      : ''
+                  }
+                </div>
+              `
+                  : ''
+              }
+
+              <!-- Bottom Navigation -->
+              <div class="pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-3">
+                <button
+                  type="button"
+                  data-action="prev-q"
+                  ${isFirst ? 'disabled' : ''}
+                  class="px-4 py-2.5 rounded-xl text-sm font-semibold border border-slate-200 dark:border-slate-700 disabled:opacity-40 hover:bg-slate-100 dark:hover:bg-slate-800 transition"
+                >
+                  ← Previous
+                </button>
+
+                <div class="flex items-center gap-2.5">
+                  ${
+                    !isLast
+                      ? `
+                    <button
+                      type="button"
+                      data-action="next-q"
+                      class="px-4 py-2.5 rounded-xl text-sm font-semibold bg-sky-600 hover:bg-sky-700 text-white transition"
+                    >
+                      Next →
+                    </button>
+                  `
+                      : ''
+                  }
+                  <button
+                    type="button"
+                    data-action="submit-exam"
+                    class="px-5 py-2.5 rounded-xl text-sm font-semibold bg-emerald-600 hover:bg-emerald-700 text-white transition shadow-sm"
+                  >
+                    Grade &amp; Finish
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Question Navigator Sidebar -->
+          <aside class="lg:col-span-4 space-y-4">
+            <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-4">
+              <div class="flex items-center justify-between">
+                <h3 class="text-sm font-bold">Question Navigator</h3>
+                <span class="text-xs text-slate-500 dark:text-slate-400">${answeredCount}/${state.questionIds.length} answered</span>
+              </div>
+
+              <div class="grid grid-cols-5 gap-2">
+                ${state.questionIds
+                  .map((id, idx) => {
+                    const isCurrent = idx === state.currentIdx;
+                    const hasAns = (state.answers[id] || []).length > 0;
+                    const isFl = !!state.flagged[id];
+                    let btnClass =
+                      'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-transparent';
+                    if (isCurrent) {
+                      btnClass = 'bg-sky-600 text-white border-sky-700 ring-2 ring-sky-300 dark:ring-sky-800';
+                    } else if (hasAns) {
+                      btnClass =
+                        'bg-emerald-100 text-emerald-900 dark:bg-emerald-900/60 dark:text-emerald-200 border-emerald-300 dark:border-emerald-700';
+                    }
+                    return `
+                      <button
+                        type="button"
+                        data-action="jump-q"
+                        data-idx="${idx}"
+                        class="relative h-10 rounded-lg border text-xs font-bold transition ${btnClass}"
+                      >
+                        ${idx + 1}
+                        ${isFl ? '<span class="absolute -top-1 -right-1 text-[10px]">🚩</span>' : ''}
+                      </button>
+                    `;
+                  })
+                  .join('')}
+              </div>
+
+              <div class="text-xs text-slate-500 dark:text-slate-400 space-y-1 pt-2 border-t border-slate-100 dark:border-slate-800">
+                <div>• Tip: Use <strong>Tutor Mode</strong> to reveal explanations immediately after selecting an option.</div>
+                <div>• Flagged questions stay marked for quick review.</div>
+              </div>
+            </div>
+          </aside>
+        </main>
+      `;
+    }
+
+    function renderResultsView() {
+      const latest = state.completedSessions[0] || {
+        total: state.questionIds.length,
+        correct: 0,
+        pct: 0,
+        seconds: state.elapsedSeconds,
+        topicBreakdown: {}
+      };
+
+      const sessionQuestions = state.questionIds.map((id) => QUESTION_BANK.find((q) => q.id === id));
+      const missedQuestions = sessionQuestions.filter((q) => !isAnswerCorrect(q, state.answers[q.id] || []));
+
+      const topicEntries = Object.entries(latest.topicBreakdown || {}).sort((a, b) => {
+        const pctA = a[1].total ? a[1].correct / a[1].total : 0;
+        const pctB = b[1].total ? b[1].correct / b[1].total : 0;
+        return pctA - pctB;
+      });
+
+      const nextBatchIdx = state.batchIndex + 1;
+
+      return `
+        <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
+          <!-- Score Banner -->
+          <section class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+              <div class="space-y-2">
+                <span class="inline-flex px-3 py-1 rounded-full text-xs font-bold ${
+                  latest.pct >= 68
+                    ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/60 dark:text-emerald-300'
+                    : 'bg-amber-100 text-amber-800 dark:bg-amber-900/60 dark:text-amber-300'
+                }">
+                  ${latest.pct >= 68 ? 'Target Readiness Band (68%+)' : 'Keep Drilling Weak Domains'}
+                </span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold">
+                  Score: ${latest.correct} / ${latest.total} (${latest.pct}%)
+                </h2>
+                <p class="text-sm text-slate-600 dark:text-slate-300">
+                  Completed in <span class="font-mono font-semibold">${formatTime(latest.seconds)}</span> • ${missedQuestions.length} question(s) missed.
+                </p>
+              </div>
+
+              <div class="flex flex-wrap gap-3">
+                ${
+                  state.phase === 1
+                    ? `<button
+                        type="button"
+                        data-action="start-batch"
+                        data-batch="${nextBatchIdx}"
+                        class="px-4 py-2.5 rounded-xl text-sm font-semibold bg-sky-600 hover:bg-sky-700 text-white transition"
+                      >
+                        Next Batch (${nextBatchIdx + 1}) →
+                      </button>`
+                    : ''
+                }
+                ${
+                  missedQuestions.length > 0
+                    ? `<button
+                        type="button"
+                        data-action="drill-missed"
+                        class="px-4 py-2.5 rounded-xl text-sm font-semibold bg-amber-600 hover:bg-amber-700 text-white transition"
+                      >
+                        Drill Missed (${missedQuestions.length})
+                      </button>`
+                    : ''
+                }
+                <button
+                  type="button"
+                  data-action="nav-dashboard"
+                  class="px-4 py-2.5 rounded-xl text-sm font-semibold border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition"
+                >
+                  Back to Roadmap
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <!-- Topic Breakdown -->
+          <section class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm space-y-4">
+            <h3 class="text-base font-bold">Topic Performance Breakdown (Lowest First)</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              ${topicEntries
+                .map(([topic, stats]) => {
+                  const p = stats.total ? Math.round((stats.correct / stats.total) * 100) : 0;
+                  return `
+                    <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/70 space-y-2">
+                      <div class="flex items-center justify-between text-sm font-semibold">
+                        <span>${escapeHtml(topic)}</span>
+                        <span>${stats.correct}/${stats.total} (${p}%)</span>
+                      </div>
+                      <div class="w-full h-2 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden">
+                        <div class="h-full rounded-full ${p >= 70 ? 'bg-emerald-500' : 'bg-sky-500'}" style="width: ${p}%"></div>
+                      </div>
+                    </div>
+                  `;
+                })
+                .join('')}
+            </div>
+          </section>
+
+          <!-- Detailed Question Review -->
+          <section class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm space-y-4">
+            <h3 class="text-base font-bold">Detailed Answer &amp; PDF Key Review</h3>
+            <div class="space-y-4">
+              ${sessionQuestions
+                .map((q, idx) => {
+                  const picked = state.answers[q.id] || [];
+                  const ok = isAnswerCorrect(q, picked);
+                  return `
+                    <div class="p-4 sm:p-5 rounded-xl border ${
+                      ok
+                        ? 'border-emerald-200 dark:border-emerald-900/70 bg-emerald-50/30 dark:bg-emerald-950/20'
+                        : 'border-rose-200 dark:border-rose-900/70 bg-rose-50/30 dark:bg-rose-950/20'
+                    } space-y-2">
+                      <div class="flex items-center justify-between flex-wrap gap-2">
+                        <span class="text-xs font-bold uppercase ${ok ? 'text-emerald-700 dark:text-emerald-400' : 'text-rose-700 dark:text-rose-400'}">
+                          ${ok ? '✓ Correct' : '✕ Incorrect'} • Q${idx + 1} (${escapeHtml(q.pdfNum)})
+                        </span>
+                        <span class="text-xs text-slate-500 dark:text-slate-400">${escapeHtml(q.topic)}</span>
+                      </div>
+                      <p class="text-sm font-semibold">${escapeHtml(q.question)}</p>
+                      <div class="text-xs flex flex-wrap gap-4">
+                        <span>Your Answer: <strong>${escapeHtml(picked.length ? picked.join(', ') : 'None')}</strong></span>
+                        <span>Verified Answer: <strong class="text-emerald-700 dark:text-emerald-400">${escapeHtml(q.correct.join(', '))}</strong></span>
+                        <span>PDF Key: <strong>${escapeHtml(q.pdfKey)}</strong></span>
+                      </div>
+                      <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+                        ${escapeHtml(q.explanation)}
+                      </p>
+                      ${
+                        q.pdfAudit
+                          ? `<p class="text-xs text-amber-800 dark:text-amber-300 font-medium">Audit Note: ${escapeHtml(q.pdfAudit)}</p>`
+                          : ''
+                      }
+                    </div>
+                  `;
+                })
+                .join('')}
+            </div>
+          </section>
+        </main>
+      `;
+    }
+
+    function renderAuditView() {
+      const audited = QUESTION_BANK.filter((q) => q.pdfAudit);
+      return `
+        <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
+          <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm space-y-4">
+            <div class="flex items-center justify-between flex-wrap gap-3">
+              <div>
+                <h2 class="text-xl sm:text-2xl font-extrabold">PDF Answer-Key &amp; OCR Audit</h2>
+                <p class="text-sm text-slate-600 dark:text-slate-300 mt-1">
+                  Questions from your uploaded PDF where the printed answer key or OCR text had discrepancies are corrected here to match official Salesforce Platform Developer I behavior.
+                </p>
+              </div>
+              <button
+                type="button"
+                data-action="nav-dashboard"
+                class="px-4 py-2 rounded-xl text-sm font-semibold bg-sky-600 hover:bg-sky-700 text-white transition"
+              >
+                Back to Roadmap
+              </button>
+            </div>
+
+            <div class="space-y-4 pt-2">
+              ${audited
+                .map(
+                  (q) => `
+                <div class="p-4 sm:p-5 rounded-xl bg-amber-50/50 dark:bg-amber-950/25 border border-amber-200 dark:border-amber-800/70 space-y-2">
+                  <div class="flex items-center justify-between flex-wrap gap-2">
+                    <span class="text-xs font-bold text-amber-900 dark:text-amber-300">${escapeHtml(q.pdfNum)} • ${escapeHtml(q.topic)}</span>
+                    <span class="text-xs font-mono">PDF Key: ${escapeHtml(q.pdfKey)} → Verified: ${escapeHtml(q.correct.join(', '))}</span>
+                  </div>
+                  <p class="text-sm font-semibold">${escapeHtml(q.question)}</p>
+                  <p class="text-xs sm:text-sm text-amber-950 dark:text-amber-100">${escapeHtml(q.pdfAudit)}</p>
+                  <p class="text-xs text-slate-600 dark:text-slate-300">${escapeHtml(q.explanation)}</p>
+                </div>
+              `
+                )
+                .join('')}
+            </div>
+          </div>
+        </main>
+      `;
+    }
+
+    function render() {
+      document.documentElement.classList.toggle('dark', state.darkMode);
+      const app = document.getElementById('app');
+      if (!app) return;
+
+      let bodyHtml = '';
+      if (state.view === 'exam') {
+        bodyHtml = renderExamView();
+      } else if (state.view === 'results') {
+        bodyHtml = renderResultsView();
+      } else if (state.view === 'audit') {
+        bodyHtml = renderAuditView();
+      } else {
+        bodyHtml = renderDashboard();
+      }
+
+      app.innerHTML = `${renderHeader()}${bodyHtml}`;
+    }
+
+    function bindEvents() {
+      document.addEventListener('click', (e) => {
+        const target = e.target.closest('[data-action]');
+        if (!target) return;
+        const action = target.getAttribute('data-action');
+
+        if (action === 'toggle-theme') {
+          setDarkMode(!state.darkMode);
+        } else if (action === 'nav-dashboard') {
+          state.view = 'dashboard';
+          saveState();
+          render();
+        } else if (action === 'nav-audit') {
+          state.view = 'audit';
+          saveState();
+          render();
+        } else if (action === 'set-mode') {
+          state.mode = target.getAttribute('data-mode') || 'exam';
+          saveState();
+          render();
+        } else if (action === 'toggle-mode-inline') {
+          state.mode = state.mode === 'tutor' ? 'exam' : 'tutor';
+          if (state.mode === 'tutor') {
+            const curId = state.questionIds[state.currentIdx];
+            if ((state.answers[curId] || []).length > 0) {
+              state.revealed[curId] = true;
+            }
+          }
+          saveState();
+          render();
+        } else if (action === 'start-batch') {
+          const batchIdx = parseInt(target.getAttribute('data-batch') || '0', 10);
+          startSession({ phase: 1, count: 5, batchIndex: batchIdx });
+        } else if (action === 'start-sprint') {
+          startSession({ phase: 2, count: 20 });
+        } else if (action === 'start-full') {
+          startSession({ phase: 3, count: 60 });
+        } else if (action === 'select-option') {
+          const qId = target.getAttribute('data-qid');
+          const opt = target.getAttribute('data-opt');
+          const isMulti = target.getAttribute('data-multi') === '1';
+          toggleOption(qId, opt, isMulti);
+        } else if (action === 'toggle-flag') {
+          const qId = target.getAttribute('data-qid');
+          toggleFlag(qId);
+        } else if (action === 'prev-q') {
+          if (state.currentIdx > 0) {
+            state.currentIdx--;
+            saveState();
+            render();
+          }
+        } else if (action === 'next-q') {
+          if (state.currentIdx < state.questionIds.length - 1) {
+            state.currentIdx++;
+            saveState();
+            render();
+          }
+        } else if (action === 'jump-q') {
+          const idx = parseInt(target.getAttribute('data-idx') || '0', 10);
+          if (idx >= 0 && idx < state.questionIds.length) {
+            state.currentIdx = idx;
+            saveState();
+            render();
+          }
+        } else if (action === 'submit-exam') {
+          submitExam();
+        } else if (action === 'drill-missed') {
+          const missedIds = state.questionIds.filter((id) => {
+            const q = QUESTION_BANK.find((item) => item.id === id);
+            return q && !isAnswerCorrect(q, state.answers[id] || []);
+          });
+          if (missedIds.length > 0) {
+            startSession({ phase: state.phase, count: missedIds.length, customIds: missedIds });
+          }
+        } else if (action === 'reset-progress') {
+          resetAllProgress();
+        }
+      });
+
+      document.addEventListener('change', (e) => {
+        const target = e.target;
+        if (target && target.getAttribute('data-action') === 'change-topic') {
+          state.selectedTopic = target.value;
+          saveState();
+          render();
+          showToast(
+            state.selectedTopic === 'ALL'
+              ? 'Topic filter set to All PD1 Topics'
+              : `Topic focus: ${state.selectedTopic}`,
+            'info'
+          );
+        }
+      });
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      bindEvents();
+      render();
+      timerInterval = setInterval(() => {
+        if (state.view === 'exam' && !state.submitted) {
+          state.elapsedSeconds += 1;
+          saveState();
+          render();
+        }
+      }, 1000);
+    });
+  </script>
+</body>
+</html>
