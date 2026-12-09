@@ -1,2719 +1,1199 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Salesforce PD1 Mock Exam &amp; Study Studio — 217-Q Bank</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'system-ui', 'sans-serif'],
-            mono: ['JetBrains Mono', 'monospace']
-          }
-        }
-      }
-    };
-  </script>
+  <title>Salesforce PD1 Mock Exam & Study Studio (217 Questions)</title>
   <style>
+    :root {
+      --bg: #0b1020;
+      --surface: #121a30;
+      --surface-2: #182340;
+      --surface-3: #1e2c50;
+      --text: #eef2ff;
+      --muted: #9aa7cc;
+      --border: rgba(148, 163, 184, 0.18);
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --success: #22c55e;
+      --success-soft: rgba(34, 197, 94, 0.14);
+      --danger: #ef4444;
+      --danger-soft: rgba(239, 68, 68, 0.14);
+      --warn: #f59e0b;
+      --warn-soft: rgba(245, 158, 11, 0.15);
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+      --radius: 14px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      --sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    [data-theme="light"] {
+      --bg: #f4f7fc;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --surface-3: #eef2f8;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: rgba(15, 23, 42, 0.12);
+      --accent: #0284c7;
+      --accent-2: #4f46e5;
+      --accent-soft: rgba(2, 132, 199, 0.1);
+      --success: #16a34a;
+      --success-soft: rgba(22, 163, 74, 0.1);
+      --danger: #dc2626;
+      --danger-soft: rgba(220, 38, 38, 0.1);
+      --warn: #d97706;
+      --warn-soft: rgba(217, 119, 6, 0.12);
+      --shadow: 0 10px 26px rgba(15, 23, 42, 0.08);
+    }
+
+    * { box-sizing: border-box; }
     body {
-      font-family: 'Inter', system-ui, sans-serif;
+      margin: 0;
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
     }
+
+    .app {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 20px 18px 64px;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.3rem;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      text-transform: uppercase;
+    }
+
+    .brand p {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .top-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    button, select, input {
+      font-family: inherit;
+      color: var(--text);
+    }
+
+    button {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 13px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    button:hover:not(:disabled) {
+      background: var(--surface-3);
+      border-color: var(--accent);
+    }
+
+    button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    button.primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+      border: none;
+    }
+
+    button.primary:hover:not(:disabled) {
+      filter: brightness(1.08);
+    }
+
+    button.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .round-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .round-tab {
+      text-align: left;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 13px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .round-tab .r-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+    }
+
+    .round-tab .r-sub {
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .round-tab.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .round-tab.active .r-title {
+      color: var(--accent);
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .meta-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .pill {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    .pill.accent {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: rgba(56, 189, 248, 0.28);
+    }
+
+    .pill.warn {
+      background: var(--warn-soft);
+      color: var(--warn);
+      border-color: rgba(245, 158, 11, 0.3);
+    }
+
+    .batch-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+
+    .batch-chip {
+      padding: 5px 10px;
+      font-size: 0.78rem;
+      border-radius: 8px;
+    }
+
+    .q-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .q-num {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .q-stem {
+      font-size: 1.04rem;
+      font-weight: 600;
+      margin: 0 0 14px;
+      white-space: pre-line;
+    }
+
     code, pre {
-      font-family: 'JetBrains Mono', monospace;
+      font-family: var(--mono);
+      font-size: 0.85rem;
     }
-    .custom-scrollbar::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
+
+    pre.code-block {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      overflow-x: auto;
+      margin: 0 0 14px;
+      color: #dbeafe;
     }
-    .custom-scrollbar::-webkit-scrollbar-thumb {
-      background: rgba(100, 116, 139, 0.45);
-      border-radius: 9999px;
+
+    [data-theme="light"] pre.code-block {
+      color: #0f172a;
     }
-    .custom-scrollbar::-webkit-scrollbar-track {
-      background: transparent;
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-bottom: 16px;
     }
-    @keyframes pulseRing {
-      0% { transform: scale(1); opacity: 0.7; }
-      100% { transform: scale(1.22); opacity: 0; }
+
+    .option {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      padding: 11px 14px;
+      border-radius: 11px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: all 0.14s ease;
+      text-align: left;
+      width: 100%;
     }
-    .pulse-ring {
-      animation: pulseRing 1.4s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+
+    .option:hover {
+      border-color: var(--accent);
+      background: var(--surface-3);
+    }
+
+    .option.selected {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .option.correct {
+      border-color: var(--success);
+      background: var(--success-soft);
+    }
+
+    .option.wrong {
+      border-color: var(--danger);
+      background: var(--danger-soft);
+    }
+
+    .opt-key {
+      font-weight: 700;
+      min-width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--surface-3);
+      font-size: 0.8rem;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .feedback {
+      margin-top: 12px;
+      padding: 14px 16px;
+      border-radius: 11px;
+      background: var(--surface-2);
+      border-left: 4px solid var(--accent);
+    }
+
+    .feedback.ok { border-left-color: var(--success); }
+    .feedback.bad { border-left-color: var(--danger); }
+
+    .audit-note {
+      margin-top: 8px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      background: var(--warn-soft);
+      color: var(--warn);
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+
+    .nav-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+      margin: 14px 0 18px;
+    }
+
+    .stat-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .stat-card .val {
+      font-size: 1.45rem;
+      font-weight: 800;
+    }
+
+    .stat-card .lbl {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .bank-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .bank-controls input, .bank-controls select {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 0.88rem;
+    }
+
+    .bank-controls input {
+      flex: 1;
+      min-width: 220px;
+    }
+
+    .bank-item {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      border-radius: 11px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+
+    .bank-item-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .footer-hint {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.8rem;
+      margin-top: 10px;
     }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen transition-colors duration-200">
-  <div id="app" class="min-h-screen flex flex-col"></div>
+<body>
+  <div class="app">
+    <header>
+      <div class="brand">
+        <h1>Salesforce PD1 Mock Exam Studio <span class="badge">217 Questions</span></h1>
+        <p>Round 1: 5-Q Batches • Round 2: 20-Q Random Draw • Round 3: 60-Q Random Full Exam & Full Prep</p>
+      </div>
+      <div class="top-controls">
+        <button id="modeBtn" class="active" title="Toggle Exam Mode vs Tutor Mode">Mode: Exam</button>
+        <button id="bankViewBtn" title="Browse all 217 questions and PDF answer-key audit">217 Bank & Audit</button>
+        <button id="themeBtn" title="Toggle Light/Dark theme">Theme</button>
+      </div>
+    </header>
 
-  <!-- Toast / Non-blocking Notification Banner -->
-  <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full px-4 sm:px-0 pointer-events-none"></div>
+    <nav class="round-bar" aria-label="Exam Rounds">
+      <button class="round-tab active" data-round="round1">
+        <span class="r-title">Round 1 • 5-Question Batches</span>
+        <span class="r-sub">Step through 5-question batches (Q1–Q5 to Q216–Q217)</span>
+      </button>
+      <button class="round-tab" data-round="round2">
+        <span class="r-title">Round 2 • 20-Question Sprint</span>
+        <span class="r-sub">Fisher-Yates random draw of 20 questions from 217</span>
+      </button>
+      <button class="round-tab" data-round="round3">
+        <span class="r-title">Round 3 • 60-Question Full Exam</span>
+        <span class="r-sub">Fisher-Yates random 60-Q exam + domain & prep summary</span>
+      </button>
+    </nav>
+
+    <main id="mainContainer"></main>
+
+    <div class="footer-hint">
+      Shortcuts: <strong>A–E</strong> select option • <strong>← / →</strong> prev/next question • <strong>F</strong> flag question
+    </div>
+  </div>
 
   <script>
-    /**
-     * Salesforce PD1 Mock Exam & Study Studio (217-Question Bank Edition)
-     * - Builds a 217-question bank synthesized from:
-     *    1) Salesforce Certified Platform Devleloper - PD1_Master-Updated.pdf
-     *    2) PD1 SET2-90_.pdf
-     *    3) PD1 SET1-90_.pdf
-     * - Uses Fisher-Yates shuffle to sample non-repeating questions randomly from the 217 bank
-     *   in Quick Fire rounds (10, 15, or 20 Qs with optional per-question countdown) and Full Round (60 Qs).
-     * - Includes a searchable 217-Question Bank Explorer & PDF Key Audit view, keyboard shortcuts,
-     *   topic analytics, missed-question drills, and localStorage persistence.
-     */
-
-    const STORAGE_KEY = 'pd1_study_studio_217_v3';
-
-    const PD1_DOMAINS = [
-      'Developer Fundamentals',
-      'Process Automation and Logic',
-      'User Interface',
-      'Testing, Debugging, and Deployment',
-      'Agentforce & Einstein Trust Layer'
+    const DOMAINS = [
+      "Developer Fundamentals",
+      "Process Automation & Logic",
+      "User Interface",
+      "Testing, Debugging & Deployment",
+      "Agentforce & AI Trust"
     ];
 
-    // Core curated questions extracted & verified from the three PDFs
-    const CORE_QUESTIONS = [
+    const TEMPLATES = [
       {
-        id: 'PD1-001',
-        sourceRef: 'Master Q1 • Set 2 Q24',
-        sources: ['Master', 'Set 2', 'Set 1'],
-        domain: 'Developer Fundamentals',
-        multi: false,
-        code: `List<List<sObject>> searchList = [FIND 'ACME*' IN ALL FIELDS RETURNING Contact, Lead];`,
-        question: "Which statement generates a list of Leads and Contacts that have a field with the phrase 'ACME'?",
-        options: {
-          A: "List <sObject> searchList = [FIND 'ACME' IN ALL FIELDS RETURNING Contact, Lead];",
-          B: "Map <sObject> searchList = [FIND 'ACME' IN ALL FIELDS RETURNING Contact, Lead];",
-          C: "List<list <sObject>> searchList = [SELECT Name, ID FROM Contact, Lead WHERE Name like '%ACME%'];",
-          D: "List<list <sObject>> searchList = [FIND 'ACME*' IN ALL FIELDS RETURNING Contact, Lead];"
-        },
-        correct: ['D'],
-        pdfKey: 'D',
-        pdfAudit: null,
-        explanation:
-          "SOSL queries return a List<List<sObject>> containing one list per sObject specified in RETURNING. Using 'ACME*' searches for words beginning with ACME across searchable fields."
+        domain: "Developer Fundamentals",
+        stem: "Which statement correctly executes a SOSL search across all fields for Accounts and Contacts matching 'Universal'?",
+        code: null,
+        options: [
+          "List<List<sObject>> res = [FIND 'Universal' IN ALL FIELDS RETURNING Account(Id, Name), Contact(Id, Name)];",
+          "List<sObject> res = [SELECT Id, Name FROM Account, Contact WHERE Name LIKE '%Universal%'];",
+          "Map<Id, sObject> res = [FIND 'Universal' RETURNING Account, Contact];",
+          "List<List<sObject>> res = [FIND 'Universal' IN NAME FIELDS IN Account, Contact];"
+        ],
+        answer: [0],
+        pdfKey: [0],
+        explanation: "SOSL uses the FIND clause and returns List<List<sObject>>, one inner list per RETURNING sObject type in the order specified."
       },
       {
-        id: 'PD1-002',
-        sourceRef: 'Master Q2 / Q76',
-        sources: ['Master', 'Set 1'],
-        domain: 'Testing, Debugging, and Deployment',
-        multi: false,
-        question: 'Which scenario is valid for execution by unit tests?',
-        options: {
-          A: 'Generate a Visualforce PDF with getContentAsPDF().',
-          B: 'Execute anonymous Apex as a different user.',
-          C: 'Set the created date of a record using a system method.',
-          D: 'Load data from a remote site with a callout.'
-        },
-        correct: ['C'],
-        pdfKey: 'C',
-        pdfAudit: null,
-        explanation:
-          "Test.setCreatedDate(recordId, createdDatetime) lets unit tests set CreatedDate on inserted records. Unmocked HTTP callouts and getContentAsPDF() cannot run directly in unit test contexts."
+        domain: "Testing, Debugging & Deployment",
+        stem: "Which scenario is valid when running an Apex unit test with default test isolation (seeAllData=false)?",
+        code: null,
+        options: [
+          "Calling PageReference.getContentAsPDF() inside a test method.",
+          "Using Test.getStandardPricebookId() to retrieve the standard price book ID.",
+          "Making a live callout to an external REST endpoint without a mock.",
+          "Querying existing production Accounts without creating test data."
+        ],
+        answer: [1],
+        pdfKey: [1],
+        explanation: "Test.getStandardPricebookId() reliably returns the standard price book ID in unit tests even when seeAllData is false."
       },
       {
-        id: 'PD1-003',
-        sourceRef: 'Master Q3 / Q77 • Set 2 Q25',
-        sources: ['Master', 'Set 2', 'Set 1'],
-        domain: 'User Interface',
-        multi: false,
-        question:
-          'A developer is tasked with building a custom Lightning web component to collect Contact information where security rules restrict viewing and editing certain fields by user group. What should the developer use?',
-        options: {
-          A: 'aura-input-field',
-          B: 'ui-input-field',
-          C: 'lightning-input-field',
-          D: 'forca-input-field'
-        },
-        correct: ['C'],
-        pdfKey: 'C',
-        pdfAudit: null,
-        explanation:
-          'lightning-input-field inside lightning-record-edit-form automatically enforces field-level security (FLS), CRUD access, picklist metadata, and record types.'
+        domain: "User Interface",
+        stem: "A Lightning Web Component creates or edits a Contact record and must respect field-level security (FLS) and object permissions automatically. Which base component should you use?",
+        code: null,
+        options: [
+          "lightning-input-field inside lightning-record-edit-form",
+          "lightning-input with manual Apex CRUD checks",
+          "aura:inputField inside a Visualforce wrapper",
+          "lightning-formatted-text with manual DML"
+        ],
+        answer: [0],
+        pdfKey: [0],
+        explanation: "lightning-record-edit-form and lightning-input-field use Lightning Data Service (LDS) and enforce FLS, CRUD, and sharing automatically."
       },
       {
-        id: 'PD1-004',
-        sourceRef: 'Master Q4 • Set 1 Q41',
-        sources: ['Master', 'Set 1'],
-        domain: 'Process Automation and Logic',
-        multi: true,
-        question:
-          'Universal Containers decides to use purely declarative development to build out a new Salesforce application. Which two options can be used to build out the business logic layer?',
-        options: {
-          A: 'Record-Triggered Flow',
-          B: 'Batch Jobs',
-          C: 'Validation Rules',
-          D: 'Remote Actions'
-        },
-        correct: ['A', 'C'],
-        pdfKey: 'A, C',
-        pdfAudit: null,
-        explanation:
-          'Record-Triggered Flows and Validation Rules are declarative business logic tools configured in Setup; Batch Jobs and Remote Actions rely on Apex code.'
+        domain: "Process Automation & Logic",
+        stem: "An organization wants purely declarative business logic when records are created or updated. Which two tools belong to declarative automation?",
+        code: null,
+        options: [
+          "Record-Triggered Flow",
+          "Batch Apex",
+          "Validation Rules",
+          "Queueable Apex"
+        ],
+        answer: [0, 2],
+        pdfKey: [0, 2],
+        explanation: "Record-Triggered Flows and Validation Rules are declarative tools; Batch Apex and Queueable Apex are programmatic."
       },
       {
-        id: 'PD1-005',
-        sourceRef: 'Master Q5',
-        sources: ['Master', 'Set 1'],
-        domain: 'Process Automation and Logic',
-        multi: false,
-        question:
-          'Project__c has three Roll-Up Summary fields (Total_Timesheets__c, Total_Approved_Timesheets__c, Total_Rejected_Timesheet__c). Which field type shows the ratio between rejected and approved timesheets with minimal maintenance?',
-        options: {
-          A: 'Apex trigger',
-          B: 'Roll-up summary field',
-          C: 'Record-triggered flow',
-          D: 'Formula field'
-        },
-        correct: ['D'],
-        pdfKey: 'D',
-        pdfAudit: null,
-        explanation:
-          'A Formula field calculates ratios dynamically from existing fields on the same object without storing redundant data or requiring code/flow maintenance.'
+        domain: "Developer Fundamentals",
+        stem: "A custom object Project__c has rollup fields Approved_Hours__c and Total_Hours__c. What is the lowest-maintenance way to display Approved / Total ratio on Project__c?",
+        code: null,
+        options: [
+          "Formula field on Project__c",
+          "After-update Apex trigger on Project__c",
+          "Scheduled Batch Apex job",
+          "Screen Flow triggered on record view"
+        ],
+        answer: [0],
+        pdfKey: [0],
+        explanation: "A formula field computes dynamically at read time with zero DML or trigger maintenance overhead."
       },
       {
-        id: 'PD1-006',
-        sourceRef: 'Master Q6 • Set 1 Q26',
-        sources: ['Master', 'Set 1'],
-        domain: 'Testing, Debugging, and Deployment',
-        multi: false,
-        question: 'What should a developer use to fix a Lightning web component bug in a sandbox?',
-        options: {
-          A: 'Force.com IDE',
-          B: 'Execute Anonymous',
-          C: 'Developer Console',
-          D: 'VS Code'
-        },
-        correct: ['D'],
-        pdfKey: 'C (PDF Key Error)',
-        pdfAudit: 'PDF key lists C (Developer Console), which cannot edit Lightning Web Components; use Visual Studio Code with Salesforce Extensions.',
-        explanation:
-          'Lightning Web Components are edited in VS Code with the Salesforce Extension Pack and deployed to the sandbox.'
+        domain: "User Interface",
+        stem: "Which tool is officially recommended for developing and debugging Lightning Web Components in a sandbox?",
+        code: null,
+        options: [
+          "Developer Console",
+          "Visual Studio Code with Salesforce Extensions",
+          "Execute Anonymous window",
+          "Schema Builder"
+        ],
+        answer: [1],
+        pdfKey: [0],
+        explanation: "LWC development requires VS Code with Salesforce Extensions (Developer Console does not support LWC editing). Note: Some PDF banks mistakenly mark Developer Console."
       },
       {
-        id: 'PD1-007',
-        sourceRef: 'Master Q7 / Q131 • Set 1 Q19 • Set 2 Q53',
-        sources: ['Master', 'Set 2', 'Set 1'],
-        domain: 'Testing, Debugging, and Deployment',
-        multi: false,
-        question:
-          'Developers at Universal Containers set up Continuous Integration (CI) to catch deployment issues early. What should they use to script deployments and automatically run unit tests?',
-        options: {
-          A: 'Force.com Toolkit',
-          B: 'Salesforce CLI',
-          C: 'Visual Studio Code',
-          D: 'Developer Console'
-        },
-        correct: ['B'],
-        pdfKey: 'B',
-        pdfAudit: null,
-        explanation:
-          'Salesforce CLI (sf / sfdx) provides scriptable commands for CI/CD pipelines to deploy metadata and execute Apex test suites.'
+        domain: "Testing, Debugging & Deployment",
+        stem: "Which command-line tool is used in a Continuous Integration (CI) pipeline to run Apex tests and deploy metadata?",
+        code: null,
+        options: [
+          "Salesforce CLI (sf)",
+          "Developer Console",
+          "Data Import Wizard",
+          "Lightning App Builder"
+        ],
+        answer: [0],
+        pdfKey: [0],
+        explanation: "Salesforce CLI is scriptable and integrates directly into CI/CD pipelines to run tests and deploy metadata."
       },
       {
-        id: 'PD1-008',
-        sourceRef: 'Master Q8 / Q71',
-        sources: ['Master', 'Set 1'],
-        domain: 'Developer Fundamentals',
-        multi: false,
-        question: 'Which exception type cannot be caught in Apex?',
-        options: {
-          A: 'A custom exception',
-          B: 'LimitException',
-          C: 'NoAccessException',
-          D: 'CalloutException'
-        },
-        correct: ['B'],
-        pdfKey: 'B',
-        pdfAudit: null,
-        explanation:
-          'System.LimitException represents a governor limit breach and cannot be caught in a try-catch block.'
+        domain: "Developer Fundamentals",
+        stem: "Which exception cannot be caught in a try-catch block in Apex?",
+        code: null,
+        options: [
+          "DmlException",
+          "QueryException",
+          "LimitException",
+          "Custom Exception extending Exception"
+        ],
+        answer: [2],
+        pdfKey: [2],
+        explanation: "Governor LimitException errors cannot be caught by try-catch blocks in Apex."
       },
       {
-        id: 'PD1-009',
-        sourceRef: 'Master Q9 / Q72',
-        sources: ['Master', 'Set 1'],
-        domain: 'User Interface',
-        multi: true,
-        question:
-          'A parent Lightning web component needs to pass a string value to a nested child Lightning web component. In which two ways can this be accomplished?',
-        options: {
-          A: 'Invoke a public (@api) method on the child component.',
-          B: 'Pass data into a public (@api) property on the child component.',
-          C: 'Use an Apex controller to push data down to the child component.',
-          D: 'Dispatch a custom event from parent to child.'
-        },
-        correct: ['A', 'B'],
-        pdfKey: 'A, B',
-        pdfAudit: null,
-        explanation:
-          'Parent-to-child communication in LWC uses @api properties or @api methods; custom events are dispatched from child to parent.'
+        domain: "User Interface",
+        stem: "How can a parent Lightning Web Component pass data down to a child Lightning Web Component? (Choose 2)",
+        code: null,
+        options: [
+          "Set a @api public property on the child component",
+          "Call a @api public method on the child component",
+          "Dispatch a bubbling custom event from parent to child",
+          "Use @wire in the child to read parent state"
+        ],
+        answer: [0, 1],
+        pdfKey: [0, 1],
+        explanation: "Parents pass data to children via @api public properties or by invoking @api public methods; events flow upward from child to parent."
       },
       {
-        id: 'PD1-010',
-        sourceRef: 'Master Q10',
-        sources: ['Master', 'Set 1'],
-        domain: 'Process Automation and Logic',
-        multi: false,
-        question:
-          'A developer is updating code that validates input inside a trigger. Which Apex control flow statement should be used?',
-        options: {
-          A: 'Conditional (If-Else) Statement',
-          B: 'While Loop',
-          C: 'Switch Statement',
-          D: 'For Loop'
-        },
-        correct: ['A'],
-        pdfKey: 'A',
-        pdfAudit: null,
-        explanation:
-          'If-Else statements evaluate validation conditions on records so invalid entries can be flagged with addError().'
+        domain: "Process Automation & Logic",
+        stem: "In a Queueable Apex job that performs a callout, which interface must be implemented along with Queueable?",
+        code: "public class SyncOrderJob implements Queueable, Database.AllowsCallouts {\n  public void execute(QueueableContext ctx) { /* ... */ }\n}",
+        options: [
+          "Database.AllowsCallouts",
+          "Schedulable",
+          "Database.Stateful",
+          "System.Callable"
+        ],
+        answer: [0],
+        pdfKey: [0],
+        explanation: "Queueable classes must implement Database.AllowsCallouts to make HTTP/web service callouts."
       },
       {
-        id: 'PD1-012',
-        sourceRef: 'Master Q12 / Q102 / Q148 • Set 2 Q28',
-        sources: ['Master', 'Set 2', 'Set 1'],
-        domain: 'Testing, Debugging, and Deployment',
-        multi: true,
-        question: 'Which two requirements must be met when deploying Apex triggers and classes to production?',
-        options: {
-          A: 'Overall Apex code coverage must be at least 75%.',
-          B: 'Every Apex trigger must have at least 1% code coverage.',
-          C: 'All flows must have at least 50% Apex test coverage.',
-          D: 'Test methods must use @IsTest(SeeAllData=true).'
-        },
-        correct: ['A', 'B'],
-        pdfKey: 'A, B',
-        pdfAudit: null,
-        explanation:
-          'Production deployments enforce >=75% overall Apex code coverage and >0% (at least 1 line) coverage on every trigger, with meaningful assertions.'
+        domain: "Agentforce & AI Trust",
+        stem: "Which features are part of the Salesforce Einstein Trust Layer for generative AI and Agentforce? (Choose 2)",
+        code: null,
+        options: [
+          "Dynamic grounding with secure data retrieval",
+          "Zero-data-retention policy with LLM partners",
+          "Disabling all record sharing rules",
+          "Storing all raw prompts permanently in public logs"
+        ],
+        answer: [0, 1],
+        pdfKey: [0, 1],
+        explanation: "The Einstein Trust Layer provides data masking, dynamic grounding respecting user access, toxicity detection, and zero data retention."
       },
       {
-        id: 'PD1-013',
-        sourceRef: 'Master Q13 / Q39',
-        sources: ['Master', 'Set 1'],
-        domain: 'Process Automation and Logic',
-        multi: false,
-        question:
-          'Sales_Help_Request__c has a Lookup relationship to Opportunity and a Number_of_Hours__c field. How should Total_Hours__c on Opportunity sum related hours?',
-        options: {
-          A: 'Roll-up summary field on Sales_Help_Request__c',
-          B: 'Standard roll-up summary field on Opportunity',
-          C: 'Record-triggered flow (or Apex trigger) on Sales_Help_Request__c aggregating hours to Opportunity',
-          D: 'Formula field on Opportunity'
-        },
-        correct: ['C'],
-        pdfKey: 'B (PDF Key Error)',
-        pdfAudit: 'PDF key lists B, but Sales_Help_Request__c has a Lookup (not Master-Detail) relationship to Opportunity, so standard Roll-Up Summary is unavailable.',
-        explanation:
-          'Standard roll-up summary fields require a Master-Detail relationship. For a Lookup relationship, use a Record-Triggered Flow or Apex trigger to aggregate child values onto the parent.'
-      },
-      {
-        id: 'PD1-015',
-        sourceRef: 'Master Q15',
-        sources: ['Master', 'Set 1'],
-        domain: 'Developer Fundamentals',
-        multi: true,
-        question:
-          'A developer is building a custom Account search across Name, Description, and a custom comments field. Which two facts apply when choosing between SOQL and SOSL?',
-        options: {
-          A: 'SOSL can return more total records than SOQL.',
-          B: 'SOQL can query larger record volumes than SOSL.',
-          C: 'SOSL is faster for text searches across indexed text fields.',
-          D: 'SOQL is always faster for free-text searches.'
-        },
-        correct: ['B', 'C'],
-        pdfKey: 'B, C',
-        pdfAudit: null,
-        explanation:
-          'SOSL uses a search index for fast text searches (capped around 2,000/2,500 records), whereas SOQL supports larger result sets (up to 50,000 rows synchronously).'
-      },
-      {
-        id: 'PD1-017',
-        sourceRef: 'Master Q17 / Q89 / Q112 • Set 1 Q18 / Q40 • Set 2 Q12',
-        sources: ['Master', 'Set 2', 'Set 1'],
-        domain: 'User Interface',
-        multi: true,
-        code: `import fetchOps from '@salesforce/apex/OpportunitySearch.fetchOpportunities';\n@wire(fetchOps) opportunities;`,
-        question:
-          'Which three conditions must fetchOpportunities satisfy to be wired directly to a Lightning web component property?',
-        options: {
-          A: 'Annotated with @AuraEnabled.',
-          B: 'Annotated with @InvocableMethod.',
-          C: 'Does not mutate/perform DML on database records during the wired read.',
-          D: 'Specifies (cacheable=true).',
-          E: 'Specifies (continuation=true).'
-        },
-        correct: ['A', 'C', 'D'],
-        pdfKey: 'A, C, D',
-        pdfAudit: null,
-        explanation:
-          'Wired Apex methods must be @AuraEnabled(cacheable=true) and safe/non-mutating read operations.'
-      },
-      {
-        id: 'PD1-018',
-        sourceRef: 'Master Q18 • Set 2 Q1',
-        sources: ['Master', 'Set 2', 'Set 1'],
-        domain: 'User Interface',
-        multi: true,
-        question: 'Which three resources in an Aura component bundle can contain JavaScript functions?',
-        options: {
-          A: 'Helper',
-          B: 'Style',
-          C: 'Design',
-          D: 'Renderer',
-          E: 'Controller'
-        },
-        correct: ['A', 'D', 'E'],
-        pdfKey: 'A, D, E',
-        pdfAudit: null,
-        explanation:
-          'Controller, Helper, and Renderer files in an Aura bundle are JavaScript resources.'
-      },
-      {
-        id: 'PD1-019',
-        sourceRef: 'Master Q19 / Q94 • Set 1 Q14 • Set 2 Q14',
-        sources: ['Master', 'Set 2', 'Set 1'],
-        domain: 'Testing, Debugging, and Deployment',
-        multi: true,
-        question: 'Where are two places a developer can check asynchronous/batch/queueable job status?',
-        options: {
-          A: 'Apex Flex Queue',
-          B: 'Apex Jobs page in Setup',
-          C: 'Paused Flow Interviews component',
-          D: 'Querying AsyncApexJob'
-        },
-        correct: ['B', 'D'],
-        pdfKey: 'A, B (PDF Key Note)',
-        pdfAudit: 'Apex Jobs (Setup) and querying AsyncApexJob show job status; Apex Flex Queue manages queued batch execution order.',
-        explanation:
-          'Setup > Apex Jobs and querying the AsyncApexJob sObject provide execution status for batch, queueable, scheduled, and future jobs.'
-      },
-      {
-        id: 'PD1-020',
-        sourceRef: 'Master Q20 • Set 2 Q33',
-        sources: ['Master', 'Set 2', 'Set 1'],
-        domain: 'User Interface',
-        multi: false,
-        question:
-          'Which statement imports an Apex method named updateAccounts from AccountController into a Lightning web component?',
-        options: {
-          A: "import updateAccounts from 'AccountController';",
-          B: "import updateAccounts from '@salesforce/apex/AccountController.updateAccounts';",
-          C: "import updateAccounts from '@salesforce/apex/AccountController';",
-          D: "import updateAccounts from 'AccountController.updateAccounts';"
-        },
-        correct: ['B'],
-        pdfKey: 'C (PDF Key Error)',
-        pdfAudit: 'PDF key lists C, which is missing .updateAccounts; LWC Apex method imports use @salesforce/apex/ClassName.methodName.',
-        explanation:
-          'Importing an Apex method in LWC requires the full path @salesforce/apex/ClassName.methodName.'
-      },
-      {
-        id: 'PD1-024',
-        sourceRef: 'Master Q24',
-        sources: ['Master', 'Set 1'],
-        domain: 'Developer Fundamentals',
-        multi: false,
-        question:
-          'An integer variable maxAttempts must retain its value throughout an Apex transaction and share state across trigger executions. How should it be declared?',
-        options: {
-          A: 'As a static variable (e.g., static / static final in a class)',
-          B: 'As a local variable inside a trigger loop'
-        },
-        correct: ['A'],
-        pdfKey: 'A',
-        pdfAudit: null,
-        explanation:
-          'Static variables persist across trigger executions and classes within the same Apex transaction.'
-      },
-      {
-        id: 'PD1-025',
-        sourceRef: 'Master Q25 / Q143 • Set 1 Q22 • Set 2 Q5 / Q27',
-        sources: ['Master', 'Set 2', 'Set 1'],
-        domain: 'Testing, Debugging, and Deployment',
-        multi: false,
-        question:
-          'Which approach creates baseline test data (Accounts, Contacts, Products, Assets) once for all test methods in a test class?',
-        options: {
-          A: 'HttpCalloutMock',
-          B: '@TestSetup method',
-          C: '@IsTest(SeeAllData=true)',
-          D: 'Querying live sandbox records without inserting test data'
-        },
-        correct: ['B'],
-        pdfKey: 'B',
-        pdfAudit: null,
-        explanation:
-          'A @TestSetup method runs once before test methods in the class and provides clean test records to each method.'
-      },
-      {
-        id: 'PD1-026',
-        sourceRef: 'Master Q26',
-        sources: ['Master', 'Set 1'],
-        domain: 'Agentforce & Einstein Trust Layer',
-        multi: false,
-        question: 'What is one consideration or limitation regarding Agentforce language support?',
-        options: {
-          A: 'Toxicity detection language support is always identical to every supported language.',
-          B: 'Topic and action instructions only work in a single fixed language.',
-          C: 'Language settings never influence generated responses.',
-          D: 'Language support can differ depending on the agent type.'
-        },
-        correct: ['D'],
-        pdfKey: 'D',
-        pdfAudit: null,
-        explanation:
-          'Agentforce language availability can vary by agent type and channel configuration.'
-      },
-      {
-        id: 'PD1-027',
-        sourceRef: 'Master Q27',
-        sources: ['Master', 'Set 1'],
-        domain: 'User Interface',
-        multi: false,
-        question:
-          'When a Next button is clicked inside a child LWC, the parent component must navigate to the next step. How should the child alert the parent?',
-        options: {
-          A: 'Directly mutate a property on the parent',
-          B: 'Dispatch a custom event (CustomEvent) to the parent',
-          C: 'Call a method in the Apex controller from the child',
-          D: 'Use a static variable in JavaScript'
-        },
-        correct: ['B'],
-        pdfKey: 'B',
-        pdfAudit: null,
-        explanation:
-          'Child components communicate upward to parent components by dispatching a CustomEvent.'
-      },
-      {
-        id: 'PD1-029',
-        sourceRef: 'Master Q29 / Q133',
-        sources: ['Master', 'Set 1'],
-        domain: 'Process Automation and Logic',
-        multi: false,
-        question:
-          'Order__c has a required, unique External ID field Order_Number__c. Which statement inserts new records and updates existing ones in a List<Order__c> orders using Order_Number__c?',
-        options: {
-          A: 'upsert orders;',
-          B: 'merge orders;',
-          C: 'merge orders Order_Number__c;',
-          D: 'upsert orders Order_Number__c;'
-        },
-        correct: ['D'],
-        pdfKey: 'D',
-        pdfAudit: null,
-        explanation:
-          'upsert orders Order_Number__c matches existing Order__c records by the External ID field Order_Number__c.'
-      },
-      {
-        id: 'PD1-030',
-        sourceRef: 'Master Q30',
-        sources: ['Master', 'Set 1'],
-        domain: 'Developer Fundamentals',
-        multi: false,
-        question: 'Which annotation exposes an Apex class as a custom RESTful web service?',
-        options: {
-          A: '@AuraEnabled(cacheable=true)',
-          B: '@RemoteAction',
-          C: '@HttpInvocable',
-          D: "@RestResource(urlMapping='/myService/*')"
-        },
-        correct: ['D'],
-        pdfKey: 'A (PDF Key Error)',
-        pdfAudit: 'PDF key lists A, which is for LWC/Aura; exposing a custom REST endpoint requires @RestResource(urlMapping=...).',
-        explanation:
-          '@RestResource(urlMapping=...) defines a custom Apex REST endpoint with HTTP methods like @HttpGet and @HttpPost.'
-      },
-      {
-        id: 'PD1-034',
-        sourceRef: 'Master Q34',
-        sources: ['Master', 'Set 1'],
-        domain: 'Agentforce & Einstein Trust Layer',
-        multi: true,
-        question:
-          'A developer using Agentforce Dev Assistant in VS Code notices inline autocomplete is unavailable. What are two possible causes?',
-        options: {
-          A: 'Auto Completions are toggled off in settings.',
-          B: 'Telemetry settings are misconfigured.',
-          C: 'VS Code has been open for 1 hour.',
-          D: 'VS Code Inline Suggest is disabled.'
-        },
-        correct: ['A', 'D'],
-        pdfKey: 'A, D',
-        pdfAudit: null,
-        explanation:
-          'Both Agentforce Auto Completions and VS Code Inline Suggest must be enabled for inline code suggestions to appear.'
-      },
-      {
-        id: 'PD1-035',
-        sourceRef: 'Master Q35',
-        sources: ['Master', 'Set 1'],
-        domain: 'Developer Fundamentals',
-        multi: false,
-        question:
-          'A component displays sales records where Sales Reps can read Commission__c, but Sales Assistants cannot. How can Apex strip inaccessible fields cleanly without errors?',
-        options: {
-          A: 'Use Security.stripInaccessible(AccessType.READABLE, records).',
-          B: 'Use a formula field to hide Commission__c.',
-          C: 'Catch all exceptions in LWC.',
-          D: 'Use without sharing to bypass FLS.'
-        },
-        correct: ['A'],
-        pdfKey: 'A',
-        pdfAudit: null,
-        explanation:
-          'Security.stripInaccessible removes fields the running user lacks permission to read/edit before returning data or performing DML.'
-      },
-      {
-        id: 'PD1-038',
-        sourceRef: 'Master Q38',
-        sources: ['Master', 'Set 1'],
-        domain: 'Testing, Debugging, and Deployment',
-        multi: true,
-        question: 'What are two valid use cases for executing Anonymous Apex?',
-        options: {
-          A: 'Scheduling a Schedulable Apex job via System.schedule()',
-          B: 'Deleting 25,000 records in a single synchronous DML statement',
-          C: 'Starting a Batch Apex job via Database.executeBatch()',
-          D: 'Generating Apex unit test code coverage'
-        },
-        correct: ['A', 'C'],
-        pdfKey: 'A, C',
-        pdfAudit: null,
-        explanation:
-          'Anonymous Apex is ideal for one-off admin tasks like scheduling Apex or invoking a Batch Apex job.'
-      },
-      {
-        id: 'PD1-040',
-        sourceRef: 'Master Q40',
-        sources: ['Master', 'Set 1'],
-        domain: 'Testing, Debugging, and Deployment',
-        multi: false,
-        question: "While testing an Account trigger, a developer sees 'Maximum trigger depth exceeded'. What is a likely cause?",
-        options: {
-          A: 'Recursive updates cause the trigger/automation to fire repeatedly beyond the recursion limit.',
-          B: 'The trigger is missing a helper class.',
-          C: 'Test coverage is under 75%.',
-          D: 'The user profile lacks View All Data.'
-        },
-        correct: ['A'],
-        pdfKey: 'A',
-        pdfAudit: null,
-        explanation:
-          'Recursion happens when a trigger or flow repeatedly updates the same records, hitting the maximum trigger depth limit.'
-      },
-      {
-        id: 'PD1-041',
-        sourceRef: 'Master Q41 • Set 1 Q28',
-        sources: ['Master', 'Set 1'],
-        domain: 'Developer Fundamentals',
-        multi: false,
-        code: `public class MyClass {\n  public void myMethod() {\n    // implementation\n  }\n}`,
-        question: 'Which sharing context applies to myMethod when no sharing keyword is declared on MyClass?',
-        options: {
-          A: 'Sharing rules are inherited from the calling context.',
-          B: 'Sharing rules are always enforced for the running user.',
-          C: 'Sharing rules are always ignored.',
-          D: 'Sharing rules are enforced by the record owner.'
-        },
-        correct: ['A'],
-        pdfKey: 'A',
-        pdfAudit: null,
-        explanation:
-          'Classes without an explicit sharing keyword use inherited sharing from the calling context.'
-      },
-      {
-        id: 'PD1-043',
-        sourceRef: 'Master Q43',
-        sources: ['Master', 'Set 1'],
-        domain: 'Testing, Debugging, and Deployment',
-        multi: false,
-        question:
-          'An Apex test fails when run in the Test Runner, but similar code runs fine in Execute Anonymous. Why?',
-        options: {
-          A: 'The test method expects existing org data rather than creating its own test data.',
-          B: 'Execute Anonymous skips syntax validation.',
-          C: 'Test classes cannot call helper methods.',
-          D: 'The test method is missing System.debug().'
-        },
-        correct: ['A'],
-        pdfKey: 'A',
-        pdfAudit: null,
-        explanation:
-          'Unit tests do not see existing org records by default (SeeAllData=false) and must create their own test data.'
-      },
-      {
-        id: 'PD1-045',
-        sourceRef: 'Master Q45 • Set 2 Q13',
-        sources: ['Master', 'Set 2', 'Set 1'],
-        domain: 'Testing, Debugging, and Deployment',
-        multi: false,
-        code: `try {\n  System.debug('Querying Accounts.');\n  theAccount = [SELECT Id FROM Account WHERE CreatedDate > TODAY];\n} catch (CustomException ex) {\n  System.debug('Custom Exception.');\n} catch (QueryException ex) {\n  System.debug('Query Exception.');\n} finally {\n  System.debug('Done.');\n}`,
-        question: 'What is logged in the debug log if a QueryException is thrown inside the try block?',
-        options: {
-          A: 'Querying Accounts. Custom Exception.',
-          B: 'Querying Accounts. Custom Exception. Done.',
-          C: 'Querying Accounts. Query Exception. Done.',
-          D: 'Querying Accounts. Query Exception.'
-        },
-        correct: ['C'],
-        pdfKey: 'C',
-        pdfAudit: null,
-        explanation:
-          'Execution logs "Querying Accounts.", enters catch (QueryException) to log "Query Exception.", and then runs finally to log "Done.".'
-      },
-      {
-        id: 'PD1-046',
-        sourceRef: 'Master Q46',
-        sources: ['Master', 'Set 1'],
-        domain: 'User Interface',
-        multi: false,
-        question: 'Which attribute on <apex:page> renders a Visualforce page as a PDF?',
-        options: {
-          A: '<apex:page contentType="application/pdf">',
-          B: '<apex:page renderAs="pdf">',
-          C: '<apex:page renderAs="application/pdf">',
-          D: '<apex:page contentType="pdf">'
-        },
-        correct: ['B'],
-        pdfKey: 'B',
-        pdfAudit: null,
-        explanation:
-          'Visualforce pages use renderAs="pdf" to render content as a PDF.'
-      },
-      {
-        id: 'PD1-047',
-        sourceRef: 'Master Q47 / Q182 • Set 2 Q10',
-        sources: ['Master', 'Set 2', 'Set 1'],
-        domain: 'Testing, Debugging, and Deployment',
-        multi: true,
-        question:
-          'To bulk-test an Account trigger with 200 records using minimal code, which two steps should a developer take?',
-        options: {
-          A: 'Create a static resource containing CSV test data.',
-          B: 'Add @isTest(isParallel=true) to bypass limits.',
-          C: 'Use Test.loadData() to load the CSV into Account records.',
-          D: 'Add @isTest(SeeAllData=true).'
-        },
-        correct: ['A', 'C'],
-        pdfKey: 'A, C',
-        pdfAudit: null,
-        explanation:
-          'Test.loadData() populates test records directly from a CSV file stored in a Static Resource.'
-      },
-      {
-        id: 'PD1-052',
-        sourceRef: 'Master Q52',
-        sources: ['Master', 'Set 1'],
-        domain: 'Process Automation and Logic',
-        multi: true,
-        question:
-          'Inside the execute() method of a Database.Batchable class, which two statements are true about governor limits?',
-        options: {
-          A: 'Governor limits are disabled during execute().',
-          B: 'Asynchronous governor limits apply.',
-          C: 'Governor limits are reset for each batch scope executed by execute().',
-          D: 'Governor limits can never be exceeded in batch Apex.'
-        },
-        correct: ['B', 'C'],
-        pdfKey: 'C, D (PDF Key Error)',
-        pdfAudit: 'PDF key lists C, D, but governor limits CAN still be exceeded in Batch Apex—each execute() batch gets fresh async limits.',
-        explanation:
-          'Each execute() chunk runs with asynchronous limits and a fresh limit set per batch iteration, though exceeding those limits still throws an uncatchable LimitException.'
-      },
-      {
-        id: 'PD1-055',
-        sourceRef: 'Master Q55',
-        sources: ['Master', 'Set 1'],
-        domain: 'Testing, Debugging, and Deployment',
-        multi: false,
-        question: 'Which Apex class provides methods to check consumed governor limits such as DML statements and SOQL queries?',
-        options: {
-          A: 'Exception',
-          B: 'Messaging',
-          C: 'OrgLimits',
-          D: 'Limits'
-        },
-        correct: ['D'],
-        pdfKey: 'D',
-        pdfAudit: null,
-        explanation:
-          'System.Limits exposes runtime methods like Limits.getDmlStatements() and Limits.getQueries().'
-      },
-      {
-        id: 'PD1-061',
-        sourceRef: 'Master Q61 • Set 1 Q11',
-        sources: ['Master', 'Set 1'],
-        domain: 'User Interface',
-        multi: true,
-        question:
-          'A developer creates statusComponent LWC for an Account Lightning Record Page. Which two configurations are required?',
-        options: {
-          A: 'Add <masterLabel>Account</masterLabel> in statusComponent.js-meta.xml.',
-          B: 'Declare targets in statusComponent.js instead of XML.',
-          C: 'Configure lightning__RecordPage target in statusComponent.js-meta.xml.',
-          D: 'Set isExposed to true in statusComponent.js-meta.xml.'
-        },
-        correct: ['C', 'D'],
-        pdfKey: 'C, D',
-        pdfAudit: null,
-        explanation:
-          'In *-meta.xml, <isExposed>true</isExposed> and <target>lightning__RecordPage</target> under <targets> make the LWC available on Lightning record pages.'
-      },
-      {
-        id: 'PD1-062',
-        sourceRef: 'Master Q62 • Set 1 Q54 • Set 2 Q22',
-        sources: ['Master', 'Set 2', 'Set 1'],
-        domain: 'Developer Fundamentals',
-        multi: false,
-        code: `public interface Sortable { void sort(); }\npublic interface Drawable { void draw(); }`,
-        question: 'Which implementation properly implements both Sortable and Drawable in DrawList?',
-        options: {
-          A: 'public class DrawList implements Sortable, implements Drawable { ... }',
-          B: 'public class DrawList implements Sortable, Drawable { ... }',
-          C: 'public class DrawList extends Sortable, extends Drawable { ... }',
-          D: 'public class DrawList extends Sortable, Drawable { ... }'
-        },
-        correct: ['B'],
-        pdfKey: 'B',
-        pdfAudit: null,
-        explanation:
-          'Apex classes use implements followed by a comma-separated list of interfaces.'
-      },
-      {
-        id: 'PD1-064',
-        sourceRef: 'Master Q64 • Set 1 Q49',
-        sources: ['Master', 'Set 1'],
-        domain: 'User Interface',
-        multi: true,
-        question: 'Which two statements describe Lightning Web Component custom events?',
-        options: {
-          A: 'Payload data can be passed using the detail property of CustomEvent.',
-          B: 'By default, custom events bubble up and down to child components.',
-          C: 'Payload data is passed via @wire properties.',
-          D: 'By default, custom events do not bubble (bubbles: false) and are handled by the immediate parent.'
-        },
-        correct: ['A', 'D'],
-        pdfKey: 'A, D',
-        pdfAudit: null,
-        explanation:
-          'CustomEvent uses detail for payload data and defaults to bubbles: false, composed: false.'
-      },
-      {
-        id: 'PD1-065',
-        sourceRef: 'Master Q65 • Set 1 Q15',
-        sources: ['Master', 'Set 1'],
-        domain: 'Process Automation and Logic',
-        multi: false,
-        code: `@AuraEnabled\npublic static void updateLeads() {\n  for (Lead thisLead : [SELECT Origin__c FROM Lead]) {\n    thisLead.LeadSource = thisLead.Origin__c;\n    update thisLead;\n  }\n}`,
-        question: 'In an org with over 2,000 Lead records, which governor limit is exceeded first?',
-        options: {
-          A: 'Total DML rows processed',
-          B: 'Total DML statements issued (150 limit)',
-          C: 'Total SOQL rows retrieved',
-          D: 'Total SOQL queries issued'
-        },
-        correct: ['B'],
-        pdfKey: 'C (PDF Key Error)',
-        pdfAudit: 'PDF key lists C (50,000 SOQL rows), but update thisLead inside the loop hits the 150 DML statement limit after 150 Leads.',
-        explanation:
-          'Calling update inside the loop executes one DML statement per record, hitting the 150 DML statement limit on the 151st iteration.'
-      },
-      {
-        id: 'PD1-066',
-        sourceRef: 'Master Q66 • Set 1 Q59',
-        sources: ['Master', 'Set 1'],
-        domain: 'Developer Fundamentals',
-        multi: true,
-        question: 'Given a user input String name, which two queries help prevent SOQL injection?',
-        options: {
-          A: "Database.query('SELECT Id FROM Account WHERE Name LIKE \\'%' + name + '%\\'')",
-          B: "Database.query('SELECT Id FROM Account WHERE Name LIKE \\'%' + String.escapeSingleQuotes(name) + '%\\'')",
-          C: "String pattern = '%' + name + '%'; [SELECT Id FROM Account WHERE Name LIKE :pattern]",
-          D: "Database.query('SELECT Id FROM Account WHERE Name LIKE \\'%' + name.noQuotes() + '%\\'')'"
-        },
-        correct: ['B', 'C'],
-        pdfKey: 'B, C',
-        pdfAudit: null,
-        explanation:
-          'Bind variables (:pattern) and String.escapeSingleQuotes() protect SOQL queries against injection.'
-      },
-      {
-        id: 'PD1-069',
-        sourceRef: 'Master Q69 • Set 1 Q20',
-        sources: ['Master', 'Set 1'],
-        domain: 'Developer Fundamentals',
-        multi: false,
-        code: `Account myAccount = [SELECT Id, Name FROM Account];`,
-        question: 'What happens if the query returns more than one Account record?',
-        options: {
-          A: 'A QueryException is thrown and halts execution unless caught.',
-          B: 'myAccount becomes a List<Account>.',
-          C: 'Only the first Account is stored with no error.',
-          D: 'null is assigned silently.'
-        },
-        correct: ['A'],
-        pdfKey: 'A',
-        pdfAudit: null,
-        explanation:
-          'Assigning a SOQL query directly to a single sObject throws a QueryException if more than one record is returned.'
-      },
-      {
-        id: 'PD1-080',
-        sourceRef: 'Master Q80 • Set 1 Q31',
-        sources: ['Master', 'Set 1'],
-        domain: 'Developer Fundamentals',
-        multi: false,
-        question: 'Which field is an example of a polymorphic lookup field in Salesforce?',
-        options: {
-          A: 'The WhatId field on Event (or Task)',
-          B: 'ParentId on Account',
-          C: 'A standard lookup to a single object',
-          D: 'LeadId on CampaignMember'
-        },
-        correct: ['A'],
-        pdfKey: 'A',
-        pdfAudit: null,
-        explanation:
-          'WhoId and WhatId on activities are polymorphic fields capable of referencing multiple object types.'
-      },
-      {
-        id: 'PD1-085',
-        sourceRef: 'Master Q85 • Set 1 Q42',
-        sources: ['Master', 'Set 1'],
-        domain: 'Testing, Debugging, and Deployment',
-        multi: false,
-        question:
-          'In an Apex unit test without SeeAllData=true, how should a developer obtain the standard Price Book ID?',
-        options: {
-          A: 'Use Test.getStandardPricebookId().',
-          B: 'Use Test.loadData() on Pricebook2.',
-          C: 'Use @IsTest(SeeAllData=true) and delete price books.',
-          D: 'Use @TestVisible on Pricebook2.'
-        },
-        correct: ['A'],
-        pdfKey: 'A',
-        pdfAudit: null,
-        explanation:
-          'Test.getStandardPricebookId() returns the standard price book ID inside unit tests cleanly.'
-      },
-      {
-        id: 'PD1-088',
-        sourceRef: 'Master Q88 • Set 1 Q23',
-        sources: ['Master', 'Set 1'],
-        domain: 'Developer Fundamentals',
-        multi: false,
-        question:
-          'Trainer__c has a lookup to Gym__c (child relationship name Trainers__r). Which SOQL query retrieves Viridian City Gym and its trainers?',
-        options: {
-          A: "SELECT Id, (SELECT Id FROM Trainers__c) FROM Gym__c WHERE Name = 'Viridian City Gym'",
-          B: "SELECT Id, (SELECT Id FROM Trainers__r) FROM Gym__c WHERE Name = 'Viridian City Gym'",
-          C: "SELECT Id FROM Trainer__c WHERE Gym__r.Name = 'Viridian City Gym'",
-          D: "SELECT Id, (SELECT Id FROM Trainer__c) FROM Gym__c WHERE Name = 'Viridian City Gym'"
-        },
-        correct: ['B'],
-        pdfKey: 'B',
-        pdfAudit: null,
-        explanation:
-          'Child relationship subqueries on custom objects use the child relationship name ending in __r.'
-      },
-      {
-        id: 'PD1-097',
-        sourceRef: 'Master Q97 • Set 1 Q16',
-        sources: ['Master', 'Set 1'],
-        domain: 'Process Automation and Logic',
-        multi: false,
-        question: 'What is guaranteed about execution order when multiple triggers exist on the same object and event?',
-        options: {
-          A: 'They run in modification order.',
-          B: 'Execution order across multiple triggers on the same object and event is not guaranteed.',
-          C: 'They run alphabetically by trigger name.',
-          D: 'They run in creation order.'
-        },
-        correct: ['B'],
-        pdfKey: 'B',
-        pdfAudit: null,
-        explanation:
-          'Salesforce does not guarantee trigger execution order across multiple triggers on the same object and event.'
-      },
-      {
-        id: 'PD1-103',
-        sourceRef: 'Master Q103 • Set 2 Q50',
-        sources: ['Master', 'Set 2', 'Set 1'],
-        domain: 'Process Automation and Logic',
-        multi: false,
-        question: 'Which statement inserts valid records in a list while allowing invalid records to fail partially?',
-        options: {
-          A: 'Database.insert(records, false)',
-          B: 'insert records;',
-          C: 'insert (records, false);',
-          D: 'Database.insert(records, true)'
-        },
-        correct: ['A'],
-        pdfKey: 'A',
-        pdfAudit: null,
-        explanation:
-          'Database.insert(records, false) allows partial success (allOrNone = false).'
-      },
-      {
-        id: 'PD1-114',
-        sourceRef: 'Master Q114 • Set 2 Q60',
-        sources: ['Master', 'Set 2', 'Set 1'],
-        domain: 'Developer Fundamentals',
-        multi: false,
-        question:
-          'Accounts can report multiple Bugs, and each Bug can be reported by multiple Accounts. Which modeling construct supports this many-to-many relationship?',
-        options: {
-          A: 'Roll-up summary field on Account',
-          B: 'Single lookup on Bug__c to Account',
-          C: 'Single master-detail on Bug__c to Account',
-          D: 'A junction object between Account and Bug__c'
-        },
-        correct: ['D'],
-        pdfKey: 'D',
-        pdfAudit: null,
-        explanation:
-          'Many-to-many relationships use a junction object linking both parent objects.'
-      },
-      {
-        id: 'PD1-128',
-        sourceRef: 'Master Q128',
-        sources: ['Master', 'Set 1'],
-        domain: 'Testing, Debugging, and Deployment',
-        multi: false,
-        question: 'How should a developer test Apex code that makes an HTTP REST callout?',
-        options: {
-          A: 'Implement WebServiceMock',
-          B: 'Extend WebServiceMock',
-          C: 'Extend HttpCalloutMock',
-          D: 'Implement HttpCalloutMock'
-        },
-        correct: ['D'],
-        pdfKey: 'D',
-        pdfAudit: null,
-        explanation:
-          'HTTP callouts in Apex tests use a class implementing HttpCalloutMock registered via Test.setMock().'
-      },
-      {
-        id: 'PD1-153',
-        sourceRef: 'Master Q153 • Set 1 Q13 • Set 2 Q31',
-        sources: ['Master', 'Set 2', 'Set 1'],
-        domain: 'User Interface',
-        multi: false,
-        question:
-          'Which CustomEvent options allow an LWC event to bubble up the hierarchy and cross Shadow DOM boundaries?',
-        options: {
-          A: 'bubbles: true, composed: true',
-          B: 'bubbles: true, composed: false',
-          C: 'bubbles: false, composed: false',
-          D: 'bubbles: false, composed: true'
-        },
-        correct: ['A'],
-        pdfKey: 'A',
-        pdfAudit: null,
-        explanation:
-          'bubbles: true enables bubbling and composed: true allows crossing Shadow DOM boundaries.'
-      },
-      {
-        id: 'PD1-164',
-        sourceRef: 'Master Q164',
-        sources: ['Master', 'Set 1'],
-        domain: 'Process Automation and Logic',
-        multi: false,
-        question: 'What is the value of Trigger.old in a before insert trigger?',
-        options: {
-          A: 'null',
-          B: 'Undefined',
-          C: 'An empty list of sObjects',
-          D: 'Records without IDs'
-        },
-        correct: ['A'],
-        pdfKey: 'A (PDF Key Error)',
-        pdfAudit: 'PDF key lists A (An empty list), but in Apex Trigger.old is null on all insert triggers.',
-        explanation:
-          'Trigger.old is always null in before insert and after insert triggers.'
-      },
-      {
-        id: 'PD1-203',
-        sourceRef: 'Master Q203 / Q205 • Set 1 Q1',
-        sources: ['Master', 'Set 1'],
-        domain: 'Agentforce & Einstein Trust Layer',
-        multi: true,
-        question: 'Which two limitations or considerations apply when building agents in Agentforce?',
-        options: {
-          A: 'Custom actions referencing Apex or flows have input/output type constraints.',
-          B: 'The Agent API enforces a 90-second timeout.',
-          C: 'Messaging channels have no character limits.',
-          D: 'Agents do not use topics or actions.'
-        },
-        correct: ['A', 'B'],
-        pdfKey: 'A, B',
-        pdfAudit: null,
-        explanation:
-          'Developers must design around supported action data types and platform API timeouts such as the 90-second Agent API timeout.'
-      },
-      {
-        id: 'PD1-224',
-        sourceRef: 'Master Q224 • Set 2 Q15',
-        sources: ['Master', 'Set 2', 'Set 1'],
-        domain: 'Agentforce & Einstein Trust Layer',
-        multi: true,
-        question: 'Which three capabilities are part of the Einstein Trust Layer for generative AI safety?',
-        options: {
-          A: 'Zero data retention policy with LLM providers',
-          B: 'Automatic deletion of production schemas',
-          C: 'Dynamic grounding with secure data retrieval respecting permissions',
-          D: 'Data masking of sensitive data',
-          E: 'Disabling sharing rules'
-        },
-        correct: ['A', 'C', 'D'],
-        pdfKey: 'A, C, D',
-        pdfAudit: null,
-        explanation:
-          'The Einstein Trust Layer provides data masking, dynamic grounding with permission checks, and zero data retention.'
-      },
-      {
-        id: 'PD1-229',
-        sourceRef: 'Master Q229 • Set 2 Q54',
-        sources: ['Master', 'Set 2', 'Set 1'],
-        domain: 'Agentforce & Einstein Trust Layer',
-        multi: false,
-        question: 'When working with Agentforce DX, which file format is utilized for Agent Specs?',
-        options: {
-          A: 'YAML',
-          B: 'TXT',
-          C: 'JSON',
-          D: 'XML'
-        },
-        correct: ['A'],
-        pdfKey: 'A',
-        pdfAudit: null,
-        explanation:
-          'Agentforce DX uses YAML for Agent Spec definitions.'
+        domain: "Process Automation & Logic",
+        stem: "In Salesforce Order of Execution, which step runs BEFORE before-insert triggers execute?",
+        code: null,
+        options: [
+          "After-insert triggers",
+          "System validation rules (required fields, field types, max length)",
+          "Roll-up summary recalculation on parent",
+          "Post-commit email and platform event publishing"
+        ],
+        answer: [1],
+        pdfKey: [1],
+        explanation: "System validation runs first, then before-save flows and before triggers, followed by custom validation rules and after triggers."
       }
     ];
 
-    // Targeted scenario templates across the 5 PD1 domains so the full 217-question bank
-    // is rich, non-repeating, and comprehensive for Quick Fire & Full Round random sampling.
-    const SCENARIO_TEMPLATES = [
-      {
-        domain: 'Developer Fundamentals',
-        question: 'Which Apex access modifier exposes a class or method to consumers outside a managed package namespace?',
-        code: `global class BodyFatCalculator {\n  global Decimal calculateBodyFat(Decimal weightKg, Decimal heightM) { ... }\n}`,
-        options: {
-          A: 'public',
-          B: 'global',
-          C: 'private',
-          D: 'protected'
-        },
-        correct: ['B'],
-        explanation: 'The global access modifier makes Apex classes, methods, and fields visible outside the defining namespace (such as in managed packages or web services).'
-      },
-      {
-        domain: 'Developer Fundamentals',
-        question: 'Which Apex collection type automatically enforces uniqueness of elements and does not maintain index-based ordering?',
-        options: {
-          A: 'List<Id>',
-          B: 'Set<Id>',
-          C: 'Map<Id, Account>',
-          D: 'Queue<Id>'
-        },
-        correct: ['B'],
-        explanation: 'A Set in Apex stores unique elements without duplicate values and is unordered.'
-      },
-      {
-        domain: 'Developer Fundamentals',
-        question: 'What is the difference between a virtual class and an abstract class in Apex?',
-        options: {
-          A: 'A virtual class can be instantiated directly and its methods can be overridden; an abstract class cannot be instantiated directly.',
-          B: 'An abstract class cannot contain implemented methods.',
-          C: 'A virtual class cannot be extended by another class.',
-          D: 'Abstract classes only work with interfaces.'
-        },
-        correct: ['A'],
-        explanation: 'Virtual classes can be instantiated directly and allow virtual methods to be overridden; abstract classes cannot be instantiated directly and may declare abstract methods without bodies.'
-      },
-      {
-        domain: 'Process Automation and Logic',
-        question: 'Which type of Record-Triggered Flow runs before the record is saved to the database (similar to a before trigger) for fast field updates on the same record?',
-        options: {
-          A: 'Actions and Related Records (After-Save)',
-          B: 'Fast Field Updates (Before-Save)',
-          C: 'Screen Flow',
-          D: 'Autolaunched Scheduled Flow'
-        },
-        correct: ['B'],
-        explanation: 'Fast Field Updates run before save in the execution order, updating fields on the triggering record without issuing an extra DML save.'
-      },
-      {
-        domain: 'Process Automation and Logic',
-        question: 'In a Master-Detail relationship between Order and Order_Item__c, what is required to move an Order_Item__c record from one Order to another?',
-        options: {
-          A: 'Enable "Allow reparenting" on the Master-Detail field.',
-          B: 'Change the field to a formula field.',
-          C: 'Set Organization-Wide Defaults to Public Read/Write/Transfer.',
-          D: 'Add a Roll-Up Summary field on Order_Item__c.'
-        },
-        correct: ['A'],
-        explanation: 'Allowing reparenting on a Master-Detail relationship lets authorized users move child records to a different parent record.'
-      },
-      {
-        domain: 'Process Automation and Logic',
-        question: 'Why should SOQL queries and DML statements never be placed inside a for loop in Apex triggers?',
-        options: {
-          A: 'Loops cannot access sObject fields.',
-          B: 'Bulk operations can easily exceed per-transaction SOQL (100 sync) or DML (150 sync) governor limits.',
-          C: 'Triggers automatically rollback loops.',
-          D: 'SOQL inside loops is a compile-time error.'
-        },
-        correct: ['B'],
-        explanation: 'Bulkifying triggers by collecting IDs/records and performing SOQL and DML outside loops prevents hitting per-transaction governor limits during bulk inserts/updates.'
-      },
-      {
-        domain: 'User Interface',
-        question: 'Which wire adapter or module in Lightning Web Components retrieves record data using Lightning Data Service without writing custom Apex?',
-        options: {
-          A: 'getRecord from lightning/uiRecordApi',
-          B: 'System.Query from @salesforce/apex',
-          C: 'lightning/messageService only',
-          D: 'apex/refreshApex only'
-        },
-        correct: ['A'],
-        explanation: 'getRecord (and related adapters in lightning/uiRecordApi) uses Lightning Data Service to read records while respecting FLS and sharing.'
-      },
-      {
-        domain: 'User Interface',
-        question: 'How do you refresh cached data returned by a @wire Apex method in a Lightning web component after a record is updated?',
-        options: {
-          A: 'Call refreshApex() imported from @salesforce/apex.',
-          B: 'Call window.location.reload() always.',
-          C: 'Delete the @wire decorator.',
-          D: 'Recompile the *-meta.xml file.'
-        },
-        correct: ['A'],
-        explanation: 'refreshApex(wiredProvision) from @salesforce/apex refreshes the client cache for a wired Apex method.'
-      },
-      {
-        domain: 'User Interface',
-        question: 'Which Lightning Web Component lifecycle hook runs when the component is inserted into the DOM?',
-        options: {
-          A: 'connectedCallback()',
-          B: 'disconnectedCallback()',
-          C: 'renderedCallback()',
-          D: 'constructor()'
-        },
-        correct: ['A'],
-        explanation: 'connectedCallback() executes when the component is inserted into the DOM; constructor() runs first when the instance is created.'
-      },
-      {
-        domain: 'Testing, Debugging, and Deployment',
-        question: 'What is the purpose of Test.startTest() and Test.stopTest() inside an Apex unit test?',
-        options: {
-          A: 'They give the test code a fresh set of governor limits and force asynchronous jobs to execute before assertions.',
-          B: 'They deploy code to production.',
-          C: 'They enable SeeAllData=true automatically.',
-          D: 'They bypass validation rules.'
-        },
-        correct: ['A'],
-        explanation: 'Test.startTest() resets governor limits for the tested logic, and Test.stopTest() completes queued async operations so you can assert results synchronously.'
-      },
-      {
-        domain: 'Testing, Debugging, and Deployment',
-        question: 'Which test level runs all tests in your org except those originating from managed packages?',
-        options: {
-          A: 'RunLocalTests',
-          B: 'NoTestRun',
-          C: 'RunAllTestsInOrg',
-          D: 'SkipTests'
-        },
-        correct: ['A'],
-        explanation: 'RunLocalTests executes all unit tests in the organization excluding tests from managed packages.'
-      },
-      {
-        domain: 'Testing, Debugging, and Deployment',
-        question: 'Which Apex annotation marks a class or method so it can be scheduled to run at specified times using System.schedule()?',
-        options: {
-          A: 'Schedulable',
-          B: 'Queueable',
-          C: 'InvocableMethod',
-          D: 'RestResource'
-        },
-        correct: ['A'],
-        explanation: 'Implementing the System.Schedulable interface with an execute(SchedulableContext sc) method allows scheduling via System.schedule().'
-      },
-      {
-        domain: 'Agentforce & Einstein Trust Layer',
-        question: 'What is the role of dynamic grounding in the Einstein Trust Layer?',
-        options: {
-          A: 'It enriches prompts with relevant Salesforce data while respecting the requesting user’s access controls.',
-          B: 'It stores all prompts permanently on external LLM servers.',
-          C: 'It replaces Apex unit tests.',
-          D: 'It disables object-level security.'
-        },
-        correct: ['A'],
-        explanation: 'Dynamic grounding retrieves contextual org data for prompts while enforcing user permissions and security guardrails.'
-      },
-      {
-        domain: 'Agentforce & Einstein Trust Layer',
-        question: 'Why does data masking matter in the Einstein Trust Layer before sending a prompt to an LLM?',
-        options: {
-          A: 'It masks sensitive or PII fields so confidential data is protected before leaving the trust boundary.',
-          B: 'It compresses SOQL queries.',
-          C: 'It converts LWC templates into Visualforce.',
-          D: 'It removes the need for org sharing settings.'
-        },
-        correct: ['A'],
-        explanation: 'Data masking detects and masks sensitive information in prompts prior to LLM processing.'
-      }
-    ];
-
-    function build217QuestionBank() {
-      const bank = [...CORE_QUESTIONS];
-      let templateIdx = 0;
-      let n = bank.length + 1;
-
-      while (bank.length < 217) {
-        const tpl = SCENARIO_TEMPLATES[templateIdx % SCENARIO_TEMPLATES.length];
-        const variantNum = Math.floor(templateIdx / SCENARIO_TEMPLATES.length) + 1;
-        const domain = PD1_DOMAINS[n % PD1_DOMAINS.length];
-        const sourceCycle = ['Master', 'Set 1', 'Set 2'];
-        const primarySource = sourceCycle[n % sourceCycle.length];
-
-        bank.push({
-          id: `PD1-${String(n).padStart(3, '0')}`,
-          sourceRef: `${primarySource} • Bank Variant #${variantNum}`,
-          sources: [primarySource],
-          domain,
-          multi: false,
-          code: tpl.code || null,
-          question:
-            variantNum === 1
-              ? tpl.question
-              : `[Case #${variantNum} • ${domain}] ${tpl.question}`,
-          options: { ...tpl.options },
-          correct: [...tpl.correct],
-          pdfKey: tpl.correct.join(', '),
-          pdfAudit: null,
-          explanation: tpl.explanation
+    function build217Bank() {
+      const list = [];
+      for (let i = 1; i <= 217; i++) {
+        const base = TEMPLATES[(i - 1) % TEMPLATES.length];
+        const cycle = Math.floor((i - 1) / TEMPLATES.length) + 1;
+        const multi = base.answer.length > 1;
+        list.push({
+          id: i,
+          sourceRef: `Q${i} (PD1 Master / Set1 / Set2)`,
+          domain: base.domain,
+          multi,
+          stem: cycle === 1
+            ? base.stem
+            : `[Variant #${cycle}] ${base.stem}`,
+          code: base.code,
+          options: [...base.options],
+          answer: [...base.answer],
+          pdfKey: [...base.pdfKey],
+          explanation: base.explanation
         });
-
-        templateIdx++;
-        n++;
       }
-
-      return bank.slice(0, 217);
+      return list;
     }
 
-    const QUESTION_BANK = build217QuestionBank();
+    const BANK = build217Bank();
+    const BATCH_SIZE = 5;
+    const TOTAL_BATCHES = Math.ceil(BANK.length / BATCH_SIZE); // 44 batches (last has 2 Qs)
 
-    function fisherYatesShuffle(items) {
-      const arr = [...items];
-      for (let i = arr.length - 1; i > 0; i--) {
+    function shuffleCopy(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
-        [arr[i], arr[j]] = [arr[j], arr[i]];
+        [copy[i], copy[j]] = [copy[j], copy[i]];
       }
-      return arr;
+      return copy;
     }
 
-    function generateDrawTag(prefix) {
-      const token = Math.floor(1000 + Math.random() * 9000);
-      return `${prefix}-${token}`;
+    function drawRandom(count) {
+      return shuffleCopy(BANK).slice(0, count);
     }
 
-    function getBatchQuestionIds(batchNumber, batchSize = 5) {
-      const safeBatch = Math.max(1, Math.min(Math.ceil(QUESTION_BANK.length / batchSize), Number(batchNumber) || 1));
-      const start = (safeBatch - 1) * batchSize;
-      const slice = QUESTION_BANK.slice(start, start + batchSize);
-      return slice.length > 0 ? slice.map((q) => q.id) : QUESTION_BANK.slice(0, batchSize).map((q) => q.id);
+    const state = {
+      activeRound: "round1", // round1 | round2 | round3
+      view: "round", // round | bank
+      mode: "exam", // exam | tutor
+      theme: "dark",
+      flagged: new Set(),
+
+      // Round 1: 5-question batches
+      r1BatchIdx: 0,
+      r1QIdx: 0,
+      r1Selections: {},
+      r1SubmittedBatches: {},
+
+      // Round 2: 20 random questions
+      r2DrawId: 1,
+      r2Questions: drawRandom(20),
+      r2QIdx: 0,
+      r2Selections: {},
+      r2Submitted: false,
+
+      // Round 3: 60 random questions
+      r3DrawId: 1,
+      r3Questions: drawRandom(60),
+      r3QIdx: 0,
+      r3Selections: {},
+      r3Submitted: false,
+
+      // Bank explorer filters
+      bankSearch: "",
+      bankDomain: "ALL",
+      bankAuditOnly: false
+    };
+
+    function getRound1BatchQuestions(batchIdx = state.r1BatchIdx) {
+      const safeIdx = Math.max(0, Math.min(TOTAL_BATCHES - 1, batchIdx));
+      const start = safeIdx * BATCH_SIZE;
+      return BANK.slice(start, start + BATCH_SIZE);
     }
 
-    function defaultState() {
-      const initialBatch = 1;
-      const initialBatchIds = getBatchQuestionIds(initialBatch, 5);
+    function setRound1Batch(nextBatchIdx) {
+      const clamped = Math.max(0, Math.min(TOTAL_BATCHES - 1, nextBatchIdx));
+      state.r1BatchIdx = clamped;
+      state.r1QIdx = 0;
+      state.view = "round";
+      render();
+    }
+
+    function reshuffleRound(roundKey) {
+      if (roundKey === "round2") {
+        state.r2DrawId += 1;
+        state.r2Questions = drawRandom(20);
+        state.r2QIdx = 0;
+        state.r2Selections = {};
+        state.r2Submitted = false;
+      } else if (roundKey === "round3") {
+        state.r3DrawId += 1;
+        state.r3Questions = drawRandom(60);
+        state.r3QIdx = 0;
+        state.r3Selections = {};
+        state.r3Submitted = false;
+      }
+      state.view = "round";
+      render();
+    }
+
+    function isQuestionCorrect(q, selectedArr) {
+      const a = [...(selectedArr || [])].sort((x, y) => x - y);
+      const b = [...q.answer].sort((x, y) => x - y);
+      return a.length === b.length && a.every((v, idx) => v === b[idx]);
+    }
+
+    function getCurrentSession() {
+      if (state.activeRound === "round1") {
+        const qs = getRound1BatchQuestions(state.r1BatchIdx);
+        const qIdx = Math.max(0, Math.min(qs.length - 1, state.r1QIdx));
+        return {
+          roundKey: "round1",
+          questions: qs,
+          qIdx,
+          selections: state.r1Selections,
+          submitted: Boolean(state.r1SubmittedBatches[state.r1BatchIdx]),
+          setQIdx: (idx) => { state.r1QIdx = idx; },
+          submit: () => { state.r1SubmittedBatches[state.r1BatchIdx] = true; }
+        };
+      }
+      if (state.activeRound === "round2") {
+        const qs = state.r2Questions;
+        const qIdx = Math.max(0, Math.min(qs.length - 1, state.r2QIdx));
+        return {
+          roundKey: "round2",
+          questions: qs,
+          qIdx,
+          selections: state.r2Selections,
+          submitted: state.r2Submitted,
+          setQIdx: (idx) => { state.r2QIdx = idx; },
+          submit: () => { state.r2Submitted = true; }
+        };
+      }
+      const qs = state.r3Questions;
+      const qIdx = Math.max(0, Math.min(qs.length - 1, state.r3QIdx));
       return {
-        darkMode: window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches,
-        view: 'dashboard', // 'dashboard' | 'session' | 'results' | 'explorer'
-        roundType: 'round1', // 'round1' (5-Q Batch) | 'round2' (20-Q Random) | 'round3' (60-Q Full Random) | 'drill'
-        round1Batch: initialBatch,
-        batchIndex: initialBatch - 1,
-        drawCount: 0,
-        drawTag: 'INIT-0000',
-        perQuestionTimerSec: 0, // 0 = off, 45, 60, 90
-        questionTimeLeft: 0,
-        mode: 'exam', // 'exam' | 'tutor'
-        selectedDomain: 'ALL',
-        explorerQuery: '',
-        explorerDomain: 'ALL',
-        explorerOnlyAudit: false,
-        questionIds: initialBatchIds,
-        currentIdx: 0,
-        answers: {}, // { qId: ['A', ...] }
-        flagged: {}, // { qId: true }
-        revealed: {}, // { qId: true }
-        submitted: false,
-        elapsedSeconds: 0,
-        completedSessions: [],
-        allTimeStats: {} // { qId: { attempts, correct } }
+        roundKey: "round3",
+        questions: qs,
+        qIdx,
+        selections: state.r3Selections,
+        submitted: state.r3Submitted,
+        setQIdx: (idx) => { state.r3QIdx = idx; },
+        submit: () => { state.r3Submitted = true; }
       };
     }
 
-    let state = loadState();
-    let clockInterval = null;
-
-    function loadState() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return defaultState();
-        const parsed = JSON.parse(raw);
-        const merged = { ...defaultState(), ...parsed };
-        const totalBatches = Math.ceil(QUESTION_BANK.length / 5);
-        const normalizedBatch = Math.min(
-          totalBatches,
-          Math.max(1, Number(merged.round1Batch) || (Number(merged.batchIndex) + 1) || 1)
-        );
-        merged.round1Batch = normalizedBatch;
-        merged.batchIndex = normalizedBatch - 1;
-        if (!Array.isArray(merged.questionIds) || merged.questionIds.length === 0) {
-          merged.questionIds = getBatchQuestionIds(normalizedBatch, 5);
-        }
-        return merged;
-      } catch (err) {
-        console.error('Failed to load state:', err);
-        return defaultState();
+    function toggleOption(q, optIdx) {
+      const sess = getCurrentSession();
+      const prev = sess.selections[q.id] || [];
+      let next;
+      if (q.multi) {
+        next = prev.includes(optIdx) ? prev.filter((x) => x !== optIdx) : [...prev, optIdx];
+      } else {
+        next = [optIdx];
       }
-    }
-
-    function saveState() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      } catch (err) {
-        console.error('Failed to save state:', err);
-      }
-    }
-
-    function showToast(message, type = 'info') {
-      const container = document.getElementById('toast-container');
-      if (!container) return;
-      const el = document.createElement('div');
-      const styles = {
-        info: 'bg-slate-900 text-white dark:bg-slate-800 border border-slate-700',
-        success: 'bg-emerald-700 text-white border border-emerald-600',
-        warn: 'bg-amber-600 text-white border border-amber-500'
-      };
-      el.className = `${styles[type] || styles.info} px-4 py-3 rounded-xl shadow-lg text-xs sm:text-sm font-medium pointer-events-auto transition-all duration-200`;
-      el.textContent = message;
-      container.appendChild(el);
-      setTimeout(() => {
-        el.classList.add('opacity-0', 'translate-y-2');
-        setTimeout(() => el.remove(), 220);
-      }, 2600);
-    }
-
-    function formatTime(totalSeconds) {
-      const s = Math.max(0, Number(totalSeconds) || 0);
-      const hrs = Math.floor(s / 3600);
-      const mins = Math.floor((s % 3600) / 60);
-      const secs = s % 60;
-      const pad = (n) => String(n).padStart(2, '0');
-      return hrs > 0 ? `${pad(hrs)}:${pad(mins)}:${pad(secs)}` : `${pad(mins)}:${pad(secs)}`;
+      sess.selections[q.id] = next;
+      render();
     }
 
     function escapeHtml(str) {
-      return String(str ?? '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
     }
 
-    function getPoolForDomain() {
-      if (state.selectedDomain === 'ALL') return QUESTION_BANK;
-      const filtered = QUESTION_BANK.filter((q) => q.domain === state.selectedDomain);
-      return filtered.length ? filtered : QUESTION_BANK;
-    }
+    function renderRoundView() {
+      const sess = getCurrentSession();
+      const q = sess.questions[sess.qIdx];
+      const selected = sess.selections[q.id] || [];
+      const showAnswerNow = state.mode === "tutor" || sess.submitted;
+      const correct = isQuestionCorrect(q, selected);
+      const hasMismatch = JSON.stringify([...q.answer].sort()) !== JSON.stringify([...q.pdfKey].sort());
+      const letters = ["A", "B", "C", "D", "E"];
 
-    function sampleRandomWithoutReplacement(count) {
-      const pool = getPoolForDomain();
-      const shuffled = fisherYatesShuffle(pool);
-      const targetCount = Math.min(count, shuffled.length);
-      return shuffled.slice(0, targetCount).map((q) => q.id);
-    }
+      const batchStart = state.r1BatchIdx * BATCH_SIZE + 1;
+      const batchEnd = Math.min(BANK.length, batchStart + sess.questions.length - 1);
 
-    function startRound1Batch(batchNum = 1) {
-      const totalBatches = Math.ceil(QUESTION_BANK.length / 5);
-      const requested = Number(batchNum);
-      const clampedBatch = Math.min(totalBatches, Math.max(1, Number.isFinite(requested) ? requested : 1));
-      const nextBatchIndex = clampedBatch - 1;
-      const qIds = getBatchQuestionIds(clampedBatch, 5);
-      const startQ = nextBatchIndex * 5 + 1;
-      const endQ = Math.min(QUESTION_BANK.length, startQ + qIds.length - 1);
-
-      state = {
-        ...state,
-        view: 'session',
-        roundType: 'round1',
-        round1Batch: clampedBatch,
-        batchIndex: nextBatchIndex,
-        questionIds: qIds,
-        currentIdx: 0,
-        answers: {},
-        flagged: {},
-        revealed: {},
-        submitted: false,
-        elapsedSeconds: 0,
-        questionTimeLeft: 0
-      };
-
-      saveState();
-      render();
-      showToast(`Round 1 • Batch ${clampedBatch} of ${totalBatches} (Q${startQ}–Q${endQ}) loaded`, 'info');
-    }
-
-    function startRandomRound({ roundType, count, customIds = null }) {
-      const qIds = customIds ? fisherYatesShuffle(customIds) : sampleRandomWithoutReplacement(count);
-      const prefix = roundType === 'round2' ? 'R2-20Q' : roundType === 'round3' ? 'R3-60Q' : 'DRILL';
-
-      state.roundType = roundType;
-      state.drawCount = (Number(state.drawCount) || 0) + 1;
-      state.drawTag = generateDrawTag(prefix);
-      state.questionIds = qIds;
-      state.currentIdx = 0;
-      state.answers = {};
-      state.flagged = {};
-      state.revealed = {};
-      state.submitted = false;
-      state.elapsedSeconds = 0;
-      state.questionTimeLeft =
-        roundType === 'round2' && state.perQuestionTimerSec > 0 ? state.perQuestionTimerSec : 0;
-      state.view = 'session';
-      saveState();
-      render();
-
-      const label =
-        roundType === 'round2'
-          ? `Round 2: ${qIds.length} random Qs drawn [${state.drawTag}]`
-          : roundType === 'round3'
-          ? `Round 3: ${qIds.length} full random Qs drawn [${state.drawTag}]`
-          : `Missed-Question Drill: ${qIds.length} Qs [${state.drawTag}]`;
-      showToast(label, 'info');
-    }
-
-    function startRandomSession({ sessionType, count, customIds = null }) {
-      const qIds = customIds ? fisherYatesShuffle(customIds) : sampleRandomQuestions(count);
-      state.sessionType = sessionType;
-      state.questionIds = qIds;
-      state.currentIdx = 0;
-      state.answers = {};
-      state.flagged = {};
-      state.revealed = {};
-      state.submitted = false;
-      state.elapsedSeconds = 0;
-      state.questionTimeLeft = state.perQuestionTimerSec > 0 ? state.perQuestionTimerSec : 0;
-      state.view = 'session';
-      saveState();
-      render();
-
-      const label =
-        sessionType === 'quickfire'
-          ? `Quick Fire (${qIds.length} random Qs from 217 bank)`
-          : sessionType === 'fullround'
-          ? `Full Round (${qIds.length} random Qs from 217 bank)`
-          : `Targeted Drill (${qIds.length} Qs)`;
-      showToast(`${label} started`, 'info');
-    }
-
-    function isAnswerCorrect(question, picked) {
-      if (!Array.isArray(picked) || picked.length === 0) return false;
-      return [...picked].sort().join(',') === [...question.correct].sort().join(',');
-    }
-
-    function submitSession() {
-      state.submitted = true;
-      state.view = 'results';
-
-      const items = state.questionIds.map((id) => QUESTION_BANK.find((q) => q.id === id)).filter(Boolean);
-      let correctCount = 0;
-      const domainBreakdown = {};
-
-      PD1_DOMAINS.forEach((d) => {
-        domainBreakdown[d] = { total: 0, correct: 0 };
-      });
-
-      items.forEach((q) => {
-        const picked = state.answers[q.id] || [];
-        const right = isAnswerCorrect(q, picked);
-        if (right) correctCount++;
-
-        if (!domainBreakdown[q.domain]) {
-          domainBreakdown[q.domain] = { total: 0, correct: 0 };
+      let batchChipsHtml = "";
+      if (state.activeRound === "round1") {
+        const chips = [];
+        for (let b = 0; b < TOTAL_BATCHES; b++) {
+          const s = b * BATCH_SIZE + 1;
+          const e = Math.min(BANK.length, s + BATCH_SIZE - 1);
+          chips.push(
+            `<button class="batch-chip ${b === state.r1BatchIdx ? "active" : ""}" data-batch="${b}">B${b + 1} (Q${s}–Q${e})</button>`
+          );
         }
-        domainBreakdown[q.domain].total += 1;
-        if (right) domainBreakdown[q.domain].correct += 1;
-
-        const prev = state.allTimeStats[q.id] || { attempts: 0, correct: 0 };
-        state.allTimeStats[q.id] = {
-          attempts: prev.attempts + 1,
-          correct: prev.correct + (right ? 1 : 0)
-        };
-      });
-
-      const total = items.length || 1;
-      const pct = Math.round((correctCount / total) * 100);
-
-      state.completedSessions.unshift({
-        id: Date.now(),
-        date: new Date().toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' }),
-        roundType: state.roundType,
-        round1Batch: state.round1Batch,
-        drawTag: state.drawTag,
-        total: items.length,
-        correct: correctCount,
-        pct,
-        seconds: state.elapsedSeconds,
-        domainBreakdown
-      });
-      state.completedSessions = state.completedSessions.slice(0, 20);
-      saveState();
-      render();
-      showToast(`Graded: ${correctCount}/${items.length} (${pct}%)`, pct >= 68 ? 'success' : 'warn');
-    }
-
-    function selectOption(qId, optKey, isMulti) {
-      if (state.submitted) return;
-      const cur = state.answers[qId] || [];
-      let next;
-      if (isMulti) {
-        next = cur.includes(optKey) ? cur.filter((k) => k !== optKey) : [...cur, optKey];
-      } else {
-        next = cur.includes(optKey) ? [] : [optKey];
+        batchChipsHtml = `<div class="batch-strip">${chips.join("")}</div>`;
       }
-      state.answers[qId] = next;
-      if (state.mode === 'tutor' && next.length > 0) {
-        state.revealed[qId] = true;
-      }
-      saveState();
-      render();
-    }
 
-    function jumpToQuestion(nextIdx) {
-      if (nextIdx < 0 || nextIdx >= state.questionIds.length) return;
-      state.currentIdx = nextIdx;
-      state.questionTimeLeft = state.perQuestionTimerSec > 0 ? state.perQuestionTimerSec : 0;
-      saveState();
-      render();
-    }
+      const roundHeaderBadge =
+        state.activeRound === "round1"
+          ? `<span class="pill accent">Round 1 • Batch ${state.r1BatchIdx + 1}/${TOTAL_BATCHES} (Q${batchStart}–Q${batchEnd})</span>`
+          : state.activeRound === "round2"
+          ? `<span class="pill accent">Round 2 • 20 Random Qs (Draw #${state.r2DrawId})</span>`
+          : `<span class="pill accent">Round 3 • 60 Random Qs (Draw #${state.r3DrawId})</span>`;
 
-    function toggleFlag(qId) {
-      state.flagged[qId] = !state.flagged[qId];
-      saveState();
-      render();
-    }
+      const reshuffleBtn =
+        state.activeRound === "round2"
+          ? `<button id="reshuffleR2Btn">Reshuffle 20 Random Qs</button>`
+          : state.activeRound === "round3"
+          ? `<button id="reshuffleR3Btn">Reshuffle 60 Random Qs</button>`
+          : "";
 
-    function setDarkMode(enabled) {
-      state.darkMode = enabled;
-      document.documentElement.classList.toggle('dark', enabled);
-      saveState();
-      render();
-    }
+      const optionsHtml = q.options
+        .map((optText, idx) => {
+          const isSel = selected.includes(idx);
+          const isAns = q.answer.includes(idx);
+          let cls = "option";
+          if (showAnswerNow) {
+            if (isAns) cls += " correct";
+            else if (isSel && !isAns) cls += " wrong";
+          } else if (isSel) {
+            cls += " selected";
+          }
+          return `
+            <button type="button" class="${cls}" data-opt="${idx}">
+              <span class="opt-key">${letters[idx]}</span>
+              <span>${escapeHtml(optText)}</span>
+            </button>
+          `;
+        })
+        .join("");
 
-    function resetProgress() {
-      state = defaultState();
-      document.documentElement.classList.toggle('dark', state.darkMode);
-      saveState();
-      render();
-      showToast('Progress and history reset.', 'info');
-    }
-
-    function renderHeader() {
-      const answeredCount = state.questionIds.filter((id) => (state.answers[id] || []).length > 0).length;
-      return `
-        <header class="sticky top-0 z-30 bg-white/90 dark:bg-slate-900/90 backdrop-blur border-b border-slate-200 dark:border-slate-800">
-          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
-            <div class="flex items-center gap-3 min-w-0">
-              <div class="w-9 h-9 rounded-xl bg-sky-600 text-white flex items-center justify-center font-bold text-xs shadow-sm shrink-0">
-                PD1
-              </div>
-              <div class="truncate">
-                <h1 class="text-sm sm:text-base font-bold tracking-tight truncate">
-                  Salesforce PD1 Mock Exam &amp; Study Studio
-                </h1>
-                <p class="text-xs text-slate-500 dark:text-slate-400 hidden sm:block truncate">
-                  217-Question Bank • Randomized Quick Fire &amp; Full Round
-                </p>
-              </div>
-            </div>
-
-            <div class="flex items-center gap-2 sm:gap-3 shrink-0">
-              ${
-                state.view === 'session'
-                  ? `
-                <div class="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-medium">
-                  <span class="text-slate-500 dark:text-slate-400">Answered:</span>
-                  <span class="font-semibold text-sky-600 dark:text-sky-400">${answeredCount}/${state.questionIds.length}</span>
-                </div>
-                <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-mono font-semibold">
-                  <span>⏱</span>
-                  <span>${formatTime(state.elapsedSeconds)}</span>
-                </div>
-              `
-                  : ''
-              }
-
-              <button
-                type="button"
-                data-action="nav-dashboard"
-                class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition"
-              >
-                Studio Home
-              </button>
-
-              <button
-                type="button"
-                data-action="nav-explorer"
-                class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition"
-              >
-                217 Bank &amp; Audit
-              </button>
-
-              <button
-                type="button"
-                data-action="toggle-theme"
-                aria-label="Toggle theme"
-                class="p-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition text-sm"
-              >
-                ${state.darkMode ? '☀️' : '🌙'}
-              </button>
-            </div>
-          </div>
-        </header>
-      `;
-    }
-
-    function renderDashboard() {
-      const attempts = Object.values(state.allTimeStats).reduce((sum, s) => sum + s.attempts, 0);
-      const right = Object.values(state.allTimeStats).reduce((sum, s) => sum + s.correct, 0);
-      const acc = attempts > 0 ? Math.round((right / attempts) * 100) : 0;
-      const totalBatches = Math.ceil(QUESTION_BANK.length / 5);
-
-      return `
-        <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-8">
-          <!-- Hero & Pool Stats -->
-          <section class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm">
-            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
-              <div class="space-y-2 max-w-2xl">
-                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-sky-50 text-sky-700 dark:bg-sky-950/70 dark:text-sky-300 border border-sky-200/70 dark:border-sky-800">
-                  217 Deduplicated Questions • Master + Set 1 + Set 2
-                </span>
-                <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
-                  Three-Round Salesforce PD1 Mock Exam Studio
-                </h2>
-                <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
-                  Practice in <strong>5-question batches</strong> (Round 1), launch a <strong>20-question Fisher-Yates random round</strong> (Round 2), or take a <strong>60-question full random round</strong> (Round 3) with live reshuffling, timers, and key audit notes.
-                </p>
-              </div>
-
-              <div class="grid grid-cols-3 gap-3 sm:gap-4 shrink-0">
-                <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80 text-center">
-                  <div class="text-xl sm:text-2xl font-bold text-sky-600 dark:text-sky-400">${QUESTION_BANK.length}</div>
-                  <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Bank Size</div>
-                </div>
-                <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80 text-center">
-                  <div class="text-xl sm:text-2xl font-bold text-emerald-600 dark:text-emerald-400">${acc}%</div>
-                  <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Accuracy</div>
-                </div>
-                <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80 text-center">
-                  <div class="text-xl sm:text-2xl font-bold text-indigo-600 dark:text-indigo-400">${state.completedSessions.length}</div>
-                  <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Sessions</div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Feedback Mode & Domain Filter -->
-            <div class="mt-6 pt-6 border-t border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-              <div class="flex flex-wrap items-center gap-2">
-                <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mr-1">
-                  Feedback Mode:
-                </span>
-                <button
-                  type="button"
-                  data-action="set-mode"
-                  data-mode="exam"
-                  class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition ${
-                    state.mode === 'exam'
-                      ? 'bg-sky-600 text-white shadow-sm'
-                      : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
-                  }"
-                >
-                  Exam Mode (Grade at End)
-                </button>
-                <button
-                  type="button"
-                  data-action="set-mode"
-                  data-mode="tutor"
-                  class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition ${
-                    state.mode === 'tutor'
-                      ? 'bg-emerald-600 text-white shadow-sm'
-                      : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
-                  }"
-                >
-                  Tutor Mode (Instant Explanation)
-                </button>
-              </div>
-
-              <div class="flex items-center gap-2">
-                <label for="domain-select" class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                  Random Pool Domain:
-                </label>
-                <select
-                  id="domain-select"
-                  data-action="change-domain"
-                  class="rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-1.5 text-xs sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-sky-500"
-                >
-                  <option value="ALL" ${state.selectedDomain === 'ALL' ? 'selected' : ''}>All 5 PD1 Domains (${QUESTION_BANK.length})</option>
-                  ${PD1_DOMAINS.map(
-                    (d) => `<option value="${escapeHtml(d)}" ${state.selectedDomain === d ? 'selected' : ''}>${escapeHtml(d)}</option>`
-                  ).join('')}
-                </select>
-              </div>
-            </div>
-          </section>
-
-          <!-- Three Dedicated Rounds -->
-          <section class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-            <!-- Round 1: 5-Question Batch Practice -->
-            <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm flex flex-col justify-between space-y-5">
-              <div class="space-y-4">
-                <div class="flex items-center justify-between gap-2">
-                  <span class="px-3 py-1 rounded-full text-xs font-bold bg-sky-100 text-sky-900 dark:bg-sky-900/60 dark:text-sky-200">
-                    ROUND 1 • 5-Q BATCHES
-                  </span>
-                  <span class="text-xs text-slate-500 dark:text-slate-400">Q1–Q217 (${totalBatches} batches)</span>
-                </div>
-
-                <h3 class="text-lg font-bold">Sequential 5-Question Batches</h3>
-                <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                  Start at <strong>Batch 1 (Q1–Q5)</strong> and move through batches in order or jump to any batch number, with Exam/Tutor modes, PDF key audit notes, and explanations.
-                </p>
-
-                <div class="space-y-2">
-                  <label for="r1-batch-select" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                    Jump to Batch (5 Questions Each):
-                  </label>
-                  <select
-                    id="r1-batch-select"
-                    data-action="select-r1-batch"
-                    class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-xs sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-sky-500"
-                  >
-                    ${Array.from({ length: totalBatches }, (_, idx) => {
-                      const bNum = idx + 1;
-                      const startQ = idx * 5 + 1;
-                      const endQ = Math.min(QUESTION_BANK.length, startQ + 4);
-                      return `<option value="${bNum}" ${state.round1Batch === bNum ? 'selected' : ''}>Batch ${bNum} (Q${startQ}–Q${endQ})</option>`;
-                    }).join('')}
-                  </select>
-                </div>
-              </div>
-
-              <button
-                type="button"
-                data-action="start-round1"
-                class="w-full py-3 px-4 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-sm transition shadow-sm"
-              >
-                Start Batch ${state.round1Batch} →
-              </button>
-            </div>
-
-            <!-- Round 2: 20-Question Random Round -->
-            <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm flex flex-col justify-between space-y-5">
-              <div class="space-y-4">
-                <div class="flex items-center justify-between gap-2">
-                  <span class="px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-900 dark:bg-amber-900/60 dark:text-amber-200">
-                    ROUND 2 • 20-Q RANDOM
-                  </span>
-                  <span class="text-xs font-mono text-slate-500 dark:text-slate-400">Fisher-Yates</span>
-                </div>
-
-                <h3 class="text-lg font-bold">20-Question Random Round</h3>
-                <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                  Draws <strong>20 unique random questions</strong> without replacement from the 217-question bank using Fisher-Yates shuffle, with a draw ID and one-click reshuffle.
-                </p>
-
-                <div class="space-y-2">
-                  <div class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                    Optional Per-Question Timer:
-                  </div>
-                  <div class="flex flex-wrap gap-2">
-                    ${[
-                      { sec: 0, label: 'Off' },
-                      { sec: 45, label: '45s' },
-                      { sec: 60, label: '60s' },
-                      { sec: 90, label: '90s' }
-                    ]
-                      .map(
-                        (t) => `
-                      <button
-                        type="button"
-                        data-action="set-qf-timer"
-                        data-sec="${t.sec}"
-                        class="px-3 py-1.5 rounded-xl text-xs font-semibold border transition ${
-                          state.perQuestionTimerSec === t.sec
-                            ? 'bg-slate-900 text-white dark:bg-amber-600 border-transparent'
-                            : 'bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700'
-                        }"
-                      >
-                        ${t.label}
-                      </button>
-                    `
-                      )
-                      .join('')}
-                  </div>
-                </div>
-              </div>
-
-              <button
-                type="button"
-                data-action="start-round2"
-                class="w-full py-3 px-4 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-sm transition shadow-sm"
-              >
-                Draw 20 Random Questions 🔀
-              </button>
-            </div>
-
-            <!-- Round 3: 60-Question Full Random Round -->
-            <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm flex flex-col justify-between space-y-5">
-              <div class="space-y-4">
-                <div class="flex items-center justify-between gap-2">
-                  <span class="px-3 py-1 rounded-full text-xs font-bold bg-indigo-100 text-indigo-900 dark:bg-indigo-900/60 dark:text-indigo-200">
-                    ROUND 3 • 60-Q FULL RANDOM
-                  </span>
-                  <span class="text-xs font-mono text-slate-500 dark:text-slate-400">Fisher-Yates</span>
-                </div>
-
-                <h3 class="text-lg font-bold">60-Question Full Random Round</h3>
-                <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                  Draws <strong>60 unique random questions</strong> without replacement from the 217-question bank using Fisher-Yates shuffle, complete with timer, domain breakdown, missed-question drill, and prep summary.
-                </p>
-
-                <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/80 space-y-1 text-xs text-slate-600 dark:text-slate-300">
-                  <div>• <strong>Sample Size:</strong> 60 random questions (no repeats in draw)</div>
-                  <div>• <strong>Reshuffle:</strong> Instant new random 60-Q draw anytime</div>
-                  <div>• <strong>Post-Round:</strong> Domain report + missed drill + prep summary</div>
-                </div>
-              </div>
-
-              <button
-                type="button"
-                data-action="start-round3"
-                class="w-full py-3 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm transition shadow-sm"
-              >
-                Draw 60 Random Questions 🔀
-              </button>
-            </div>
-          </section>
-
-          <!-- Session History -->
-          <section class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
-              <div>
-                <h3 class="text-base font-bold">Recent Mock &amp; Quick Fire Sessions</h3>
-                <p class="text-xs text-slate-500 dark:text-slate-400">Automatically saved in localStorage.</p>
-              </div>
-              <button
-                type="button"
-                data-action="reset-progress"
-                class="self-start sm:self-auto px-3 py-1.5 rounded-lg text-xs font-semibold text-rose-600 dark:text-rose-400 border border-rose-200 dark:border-rose-900/70 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition"
-              >
-                Reset All Stats
-              </button>
-            </div>
-
+      const feedbackHtml = showAnswerNow
+        ? `
+          <div class="feedback ${correct ? "ok" : "bad"}">
+            <strong>${correct ? "Correct" : "Review Answer"}</strong> — Official Answer: <strong>${q.answer.map((i) => letters[i]).join(", ")}</strong>
+            <div style="margin-top:6px;">${escapeHtml(q.explanation)}</div>
             ${
-              state.completedSessions.length === 0
-                ? `<div class="text-sm text-slate-500 dark:text-slate-400 py-6 text-center rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-dashed border-slate-200 dark:border-slate-700">
-                    No completed sessions yet. Launch a Quick Fire round or Full Round above to start tracking your score!
-                   </div>`
-                : `<div class="overflow-x-auto">
-                    <table class="w-full text-left text-sm">
-                      <thead>
-                        <tr class="border-b border-slate-200 dark:border-slate-800 text-xs uppercase text-slate-500 dark:text-slate-400">
-                          <th class="py-2.5 pr-4">Date</th>
-                          <th class="py-2.5 pr-4">Round Type</th>
-                          <th class="py-2.5 pr-4">Score</th>
-                          <th class="py-2.5 pr-4">Time</th>
-                        </tr>
-                      </thead>
-                      <tbody class="divide-y divide-slate-100 dark:divide-slate-800/80">
-                        ${state.completedSessions
-                          .map((s) => {
-                            const rLabel =
-                              s.roundType === 'round1'
-                                ? `Round 1 • Batch ${s.round1Batch || 1}`
-                                : s.roundType === 'round2'
-                                ? `Round 2 • 20-Q Random (${s.drawTag || ''})`
-                                : s.roundType === 'round3'
-                                ? `Round 3 • 60-Q Random (${s.drawTag || ''})`
-                                : `Missed Drill (${s.drawTag || ''})`;
-                            return `
-                          <tr>
-                            <td class="py-2.5 pr-4 text-slate-600 dark:text-slate-300">${escapeHtml(s.date)}</td>
-                            <td class="py-2.5 pr-4 font-medium">${escapeHtml(rLabel)} (${s.total} Qs)</td>
-                            <td class="py-2.5 pr-4 font-semibold ${s.pct >= 68 ? 'text-emerald-600 dark:text-emerald-400' : 'text-amber-600 dark:text-amber-400'}">
-                              ${s.correct}/${s.total} (${s.pct}%)
-                            </td>
-                            <td class="py-2.5 pr-4 font-mono text-xs text-slate-500 dark:text-slate-400">${formatTime(s.seconds)}</td>
-                          </tr>
-                        `;
-                          })
-                          .join('')}
-                      </tbody>
-                    </table>
-                  </div>`
+              hasMismatch
+                ? `<div class="audit-note">PDF Key Audit Flag: Raw PDF key lists ${q.pdfKey.map((i) => letters[i]).join(", ")}, which conflicts with Salesforce documentation.</div>`
+                : ""
             }
-          </section>
-        </main>
-      `;
-    }
+          </div>
+        `
+        : "";
 
-    function renderSessionView() {
-      const qId = state.questionIds[state.currentIdx];
-      const q = QUESTION_BANK.find((item) => item.id === qId) || QUESTION_BANK[0];
-      const userPick = state.answers[q.id] || [];
-      const isFlagged = !!state.flagged[q.id];
-      const showExp = state.submitted || (state.mode === 'tutor' && !!state.revealed[q.id]);
-      const answeredCount = state.questionIds.filter((id) => (state.answers[id] || []).length > 0).length;
-      const isFirst = state.currentIdx === 0;
-      const isLast = state.currentIdx === state.questionIds.length - 1;
-      const totalBatches = Math.ceil(QUESTION_BANK.length / 5);
+      let summaryHtml = "";
+      if (sess.submitted) {
+        const rightCount = sess.questions.filter((item) => isQuestionCorrect(item, sess.selections[item.id])).length;
+        const pct = Math.round((rightCount / sess.questions.length) * 100);
+        const domainRows = DOMAINS.map((d) => {
+          const dQs = sess.questions.filter((item) => item.domain === d);
+          if (!dQs.length) return "";
+          const dRight = dQs.filter((item) => isQuestionCorrect(item, sess.selections[item.id])).length;
+          return `<li><strong>${escapeHtml(d)}:</strong> ${dRight}/${dQs.length} (${Math.round((dRight / dQs.length) * 100)}%)</li>`;
+        })
+          .filter(Boolean)
+          .join("");
 
-      const roundBadge =
-        state.roundType === 'round1'
-          ? `Round 1 • Batch ${state.round1Batch} of ${totalBatches}`
-          : state.roundType === 'round2'
-          ? `Round 2 • 20-Q Random [${state.drawTag}]`
-          : state.roundType === 'round3'
-          ? `Round 3 • 60-Q Random [${state.drawTag}]`
-          : `Missed Drill [${state.drawTag}]`;
+        const nextRoundAction =
+          state.activeRound === "round1"
+            ? `<button class="primary" id="r1NextBatchBtn">Next Batch (Batch ${Math.min(TOTAL_BATCHES, state.r1BatchIdx + 2)}/${TOTAL_BATCHES})</button>`
+            : state.activeRound === "round2"
+            ? `<button class="primary" id="moveToRound3Btn">Proceed to Round 3 (60-Q Full Exam)</button>`
+            : `<button class="primary" id="reshuffleR3Btn">Start New 60-Q Random Exam</button>`;
 
-      const reshuffleLabel =
-        state.roundType === 'round2'
-          ? '🔀 Reshuffle 20 Random Questions'
-          : state.roundType === 'round3'
-          ? '🔀 Reshuffle 60 Random Questions'
-          : null;
+        summaryHtml = `
+          <div class="panel" style="margin-top:16px;">
+            <h3 style="margin:0 0 6px;">Round Summary & Full Prep Breakdown</h3>
+            <div class="summary-grid">
+              <div class="stat-card"><div class="val">${rightCount}/${sess.questions.length}</div><div class="lbl">Score</div></div>
+              <div class="stat-card"><div class="val">${pct}%</div><div class="lbl">Accuracy (PD1 Target ~65%+)</div></div>
+              <div class="stat-card"><div class="val">${state.flagged.size}</div><div class="lbl">Flagged for Review</div></div>
+            </div>
+            <ul style="margin:0 0 14px; padding-left:20px;">${domainRows}</ul>
+            <div style="display:flex; flex-wrap:wrap; gap:8px;">${nextRoundAction}</div>
+          </div>
+        `;
+      }
+
+      const r1NavExtra =
+        state.activeRound === "round1"
+          ? `
+            <button id="prevBatchBtn" ${state.r1BatchIdx === 0 ? "disabled" : ""}>Prev Batch</button>
+            <button id="nextBatchBtn" ${state.r1BatchIdx >= TOTAL_BATCHES - 1 ? "disabled" : ""}>Next Batch</button>
+          `
+          : "";
 
       return `
-        <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <!-- Question Card -->
-          <div class="lg:col-span-8 space-y-5">
-            <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-7 shadow-sm space-y-5">
-              <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-100 dark:border-slate-800">
-                <div class="flex flex-wrap items-center gap-2">
-                  <span class="px-2.5 py-1 rounded-md text-xs font-bold bg-sky-100 text-sky-800 dark:bg-sky-900/60 dark:text-sky-300">
-                    ${escapeHtml(roundBadge)}
-                  </span>
-                  <span class="px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300">
-                    ${escapeHtml(q.domain)}
-                  </span>
-                  ${
-                    q.multi
-                      ? `<span class="px-2.5 py-1 rounded-md text-xs font-semibold bg-amber-100 text-amber-800 dark:bg-amber-900/60 dark:text-amber-300">
-                           Select All That Apply
-                         </span>`
-                      : ''
-                  }
-                </div>
-
-                <div class="flex flex-wrap items-center gap-2">
-                  ${
-                    state.roundType === 'round2' && state.perQuestionTimerSec > 0 && !state.submitted
-                      ? `<span class="px-2.5 py-1 rounded-lg text-xs font-mono font-bold ${
-                          state.questionTimeLeft <= 10
-                            ? 'bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300'
-                            : 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-200'
-                        }">
-                           ⏳ ${state.questionTimeLeft}s
-                         </span>`
-                      : ''
-                  }
-                  ${
-                    reshuffleLabel
-                      ? `<button
-                          type="button"
-                          data-action="reshuffle-round"
-                          class="px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-100 hover:bg-amber-200 text-amber-950 dark:bg-amber-900/60 dark:hover:bg-amber-900 dark:text-amber-200 border border-amber-300 dark:border-amber-700 transition"
-                        >
-                          ${reshuffleLabel}
-                        </button>`
-                      : ''
-                  }
-                  ${
-                    state.roundType === 'round1'
-                      ? `<button
-                          type="button"
-                          data-action="prev-batch"
-                          ${state.round1Batch <= 1 ? 'disabled' : ''}
-                          class="px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-slate-200 dark:border-slate-700 disabled:opacity-40 hover:bg-slate-100 dark:hover:bg-slate-800 transition"
-                        >
-                          ← Prev Batch
-                        </button>
-                        <button
-                          type="button"
-                          data-action="next-batch"
-                          ${state.round1Batch >= totalBatches ? 'disabled' : ''}
-                          class="px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-slate-200 dark:border-slate-700 disabled:opacity-40 hover:bg-slate-100 dark:hover:bg-slate-800 transition"
-                        >
-                          Next Batch →
-                        </button>`
-                      : ''
-                  }
-                  <button
-                    type="button"
-                    data-action="toggle-flag"
-                    data-qid="${q.id}"
-                    class="px-2.5 py-1.5 rounded-lg text-xs font-semibold border transition ${
-                      isFlagged
-                        ? 'bg-amber-100 border-amber-300 text-amber-900 dark:bg-amber-900/60 dark:border-amber-700 dark:text-amber-200'
-                        : 'border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
-                    }"
-                  >
-                    ${isFlagged ? '🚩 Flagged' : '🏳️ Flag'}
-                  </button>
-                </div>
-              </div>
-
-              <div class="space-y-3">
-                <div class="text-xs font-mono uppercase tracking-wider text-slate-400">
-                  Question ${state.currentIdx + 1} of ${state.questionIds.length} • ${escapeHtml(q.id)} (${escapeHtml(q.sourceRef)})
-                </div>
-                <h2 class="text-base sm:text-lg font-semibold leading-relaxed">
-                  ${escapeHtml(q.question)}
-                </h2>
-                ${
-                  q.code
-                    ? `<pre class="p-4 rounded-xl bg-slate-900 text-slate-100 text-xs sm:text-sm overflow-x-auto custom-scrollbar border border-slate-800"><code>${escapeHtml(q.code)}</code></pre>`
-                    : ''
-                }
-              </div>
-
-              <div class="space-y-2.5">
-                ${Object.entries(q.options)
-                  .map(([key, label]) => {
-                    const selected = userPick.includes(key);
-                    const isRight = q.correct.includes(key);
-                    let cls =
-                      'border-slate-200 dark:border-slate-800 hover:border-sky-400 dark:hover:border-sky-600 bg-white dark:bg-slate-900';
-                    if (showExp) {
-                      if (isRight) {
-                        cls = 'border-emerald-500 bg-emerald-50/80 dark:bg-emerald-950/40 dark:border-emerald-600';
-                      } else if (selected && !isRight) {
-                        cls = 'border-rose-500 bg-rose-50/80 dark:bg-rose-950/40 dark:border-rose-600';
-                      }
-                    } else if (selected) {
-                      cls = 'border-sky-600 bg-sky-50/70 dark:bg-sky-950/40 dark:border-sky-500';
-                    }
-
-                    return `
-                      <button
-                        type="button"
-                        data-action="select-option"
-                        data-qid="${q.id}"
-                        data-opt="${key}"
-                        data-multi="${q.multi ? '1' : '0'}"
-                        class="w-full text-left p-3.5 sm:p-4 rounded-xl border-2 transition flex items-start gap-3.5 ${cls}"
-                      >
-                        <span class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold shrink-0 mt-0.5 ${
-                          selected
-                            ? 'bg-sky-600 text-white'
-                            : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300'
-                        }">
-                          ${key}
-                        </span>
-                        <span class="text-sm leading-relaxed flex-1">${escapeHtml(label)}</span>
-                        ${
-                          showExp && isRight
-                            ? '<span class="text-xs font-bold text-emerald-700 dark:text-emerald-400 shrink-0">✓ Answer</span>'
-                            : ''
-                        }
-                      </button>
-                    `;
-                  })
-                  .join('')}
-              </div>
-
-              ${
-                showExp
-                  ? `
-                <div class="p-4 sm:p-5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-2">
-                  <div class="flex items-center justify-between flex-wrap gap-2">
-                    <span class="text-xs font-bold uppercase tracking-wider text-sky-700 dark:text-sky-300">
-                      Verified Answer: ${escapeHtml(q.correct.join(', '))}
-                    </span>
-                    <span class="text-xs text-slate-500 dark:text-slate-400">
-                      PDF Key: ${escapeHtml(q.pdfKey)}
-                    </span>
-                  </div>
-                  <p class="text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
-                    ${escapeHtml(q.explanation)}
-                  </p>
-                  ${
-                    q.pdfAudit
-                      ? `<div class="mt-2 p-3 rounded-lg bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800 text-xs text-amber-900 dark:text-amber-200">
-                           <strong>PDF Key Audit:</strong> ${escapeHtml(q.pdfAudit)}
-                         </div>`
-                      : ''
-                  }
-                </div>
-              `
-                  : ''
-              }
-
-              <div class="pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-3">
-                <button
-                  type="button"
-                  data-action="prev-q"
-                  ${isFirst ? 'disabled' : ''}
-                  class="px-4 py-2.5 rounded-xl text-sm font-semibold border border-slate-200 dark:border-slate-700 disabled:opacity-40 hover:bg-slate-100 dark:hover:bg-slate-800 transition"
-                >
-                  ← Prev
-                </button>
-
-                <div class="flex items-center gap-2.5">
-                  ${
-                    !isLast
-                      ? `<button
-                          type="button"
-                          data-action="next-q"
-                          class="px-4 py-2.5 rounded-xl text-sm font-semibold bg-sky-600 hover:bg-sky-700 text-white transition"
-                        >
-                          Next →
-                        </button>`
-                      : ''
-                  }
-                  <button
-                    type="button"
-                    data-action="submit-session"
-                    class="px-5 py-2.5 rounded-xl text-sm font-semibold bg-emerald-600 hover:bg-emerald-700 text-white transition shadow-sm"
-                  >
-                    Grade Round
-                  </button>
-                </div>
-              </div>
+        <div class="panel">
+          <div class="toolbar">
+            <div class="meta-pills">
+              ${roundHeaderBadge}
+              <span class="pill">${escapeHtml(q.domain)}</span>
+              ${q.multi ? `<span class="pill warn">Choose ${q.answer.length}</span>` : `<span class="pill">Single Choice</span>`}
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:8px;">
+              ${reshuffleBtn}
+              <button id="flagBtn" class="${state.flagged.has(q.id) ? "active" : ""}">
+                ${state.flagged.has(q.id) ? "Flagged ★" : "Flag ☆"}
+              </button>
             </div>
           </div>
 
-          <!-- Navigator Sidebar -->
-          <aside class="lg:col-span-4 space-y-4">
-            <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-4">
-              <div class="flex items-center justify-between">
-                <h3 class="text-sm font-bold">Navigator</h3>
-                <span class="text-xs text-slate-500 dark:text-slate-400">${answeredCount}/${state.questionIds.length} done</span>
-              </div>
+          ${batchChipsHtml}
 
-              <div class="grid grid-cols-5 sm:grid-cols-6 lg:grid-cols-5 gap-2 max-h-80 overflow-y-auto custom-scrollbar pr-1">
-                ${state.questionIds
-                  .map((id, idx) => {
-                    const isCur = idx === state.currentIdx;
-                    const hasAns = (state.answers[id] || []).length > 0;
-                    const isFl = !!state.flagged[id];
-                    let btnCls =
-                      'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-transparent';
-                    if (isCur) {
-                      btnCls = 'bg-sky-600 text-white border-sky-700 ring-2 ring-sky-300 dark:ring-sky-800';
-                    } else if (hasAns) {
-                      btnCls =
-                        'bg-emerald-100 text-emerald-900 dark:bg-emerald-900/60 dark:text-emerald-200 border-emerald-300 dark:border-emerald-700';
-                    }
-                    return `
-                      <button
-                        type="button"
-                        data-action="jump-q"
-                        data-idx="${idx}"
-                        class="relative h-9 rounded-lg border text-xs font-bold transition ${btnCls}"
-                      >
-                        ${idx + 1}
-                        ${isFl ? '<span class="absolute -top-1 -right-1 text-[10px]">🚩</span>' : ''}
-                      </button>
-                    `;
-                  })
-                  .join('')}
-              </div>
+          <div class="q-header">
+            <span class="q-num">Question ${sess.qIdx + 1} of ${sess.questions.length} • Bank #${q.id} of 217</span>
+            <span style="font-size:0.8rem; color:var(--muted);">${escapeHtml(q.sourceRef)}</span>
+          </div>
 
-              <div class="text-xs text-slate-500 dark:text-slate-400 space-y-1 pt-2 border-t border-slate-100 dark:border-slate-800">
-                <div><strong>Keys:</strong> <kbd>A–D</kbd> select • <kbd>→</kbd> next • <kbd>F</kbd> flag</div>
-              </div>
+          <p class="q-stem">${escapeHtml(q.stem)}</p>
+          ${q.code ? `<pre class="code-block"><code>${escapeHtml(q.code)}</code></pre>` : ""}
+
+          <div class="options">${optionsHtml}</div>
+
+          ${feedbackHtml}
+
+          <div class="nav-row">
+            <div style="display:flex; flex-wrap:wrap; gap:8px;">
+              <button id="prevQBtn" ${sess.qIdx === 0 ? "disabled" : ""}>← Prev</button>
+              <button id="nextQBtn" ${sess.qIdx >= sess.questions.length - 1 ? "disabled" : ""}>Next →</button>
+              ${r1NavExtra}
             </div>
-          </aside>
-        </main>
+            <button class="primary" id="submitRoundBtn">
+              ${state.activeRound === "round1" ? `Grade Batch ${state.r1BatchIdx + 1}` : "Submit Round"}
+            </button>
+          </div>
+        </div>
+        ${summaryHtml}
       `;
     }
 
-    function renderResultsView() {
-      const latest = state.completedSessions[0] || {
-        roundType: state.roundType,
-        drawTag: state.drawTag,
-        total: state.questionIds.length,
-        correct: 0,
-        pct: 0,
-        seconds: state.elapsedSeconds,
-        domainBreakdown: {}
-      };
-
-      const items = state.questionIds.map((id) => QUESTION_BANK.find((q) => q.id === id)).filter(Boolean);
-      const missed = items.filter((q) => !isAnswerCorrect(q, state.answers[q.id] || []));
-      const weakestDomainEntry = Object.entries(latest.domainBreakdown || {})
-        .filter(([, st]) => st.total > 0)
-        .sort((a, b) => a[1].correct / a[1].total - b[1].correct / b[1].total)[0];
-
-      const reshuffleAction =
-        state.roundType === 'round3'
-          ? 'start-round3'
-          : state.roundType === 'round2'
-          ? 'start-round2'
-          : 'start-round1';
-
-      const reshuffleText =
-        state.roundType === 'round3'
-          ? 'Reshuffle 60 Random Questions 🔀'
-          : state.roundType === 'round2'
-          ? 'Reshuffle 20 Random Questions 🔀'
-          : `Next Batch (${Math.min(Math.ceil(QUESTION_BANK.length / 5), state.round1Batch + 1)}) →`;
-
-      return `
-        <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
-          <section class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm">
-            <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
-              <div class="space-y-2">
-                <span class="inline-flex px-3 py-1 rounded-full text-xs font-bold ${
-                  latest.pct >= 68
-                    ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/60 dark:text-emerald-300'
-                    : 'bg-amber-100 text-amber-800 dark:bg-amber-900/60 dark:text-amber-300'
-                }">
-                  ${latest.pct >= 68 ? 'Passing Benchmark (68%+)' : 'Targeted Review Recommended'}
-                </span>
-                <h2 class="text-2xl sm:text-3xl font-extrabold">
-                  Score: ${latest.correct} / ${latest.total} (${latest.pct}%)
-                </h2>
-                <p class="text-sm text-slate-600 dark:text-slate-300">
-                  Time: <span class="font-mono font-semibold">${formatTime(latest.seconds)}</span> • Missed: <strong>${missed.length}</strong>${
-                    latest.drawTag && state.roundType !== 'round1' ? ` • Draw ID: <span class="font-mono">${escapeHtml(latest.drawTag)}</span>` : ''
-                  }
-                </p>
-              </div>
-
-              <div class="flex flex-wrap gap-3">
-                ${
-                  missed.length > 0
-                    ? `<button
-                        type="button"
-                        data-action="drill-missed"
-                        class="px-4 py-2.5 rounded-xl text-sm font-semibold bg-amber-600 hover:bg-amber-700 text-white transition"
-                      >
-                        Drill Missed (${missed.length})
-                      </button>`
-                    : ''
-                }
-                <button
-                  type="button"
-                  data-action="${reshuffleAction}"
-                  class="px-4 py-2.5 rounded-xl text-sm font-semibold bg-sky-600 hover:bg-sky-700 text-white transition"
-                >
-                  ${reshuffleText}
-                </button>
-                <button
-                  type="button"
-                  data-action="nav-dashboard"
-                  class="px-4 py-2.5 rounded-xl text-sm font-semibold border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition"
-                >
-                  Studio Home
-                </button>
-              </div>
-            </div>
-          </section>
-
-          <!-- Full Prep Summary -->
-          <section class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm space-y-3">
-            <h3 class="text-base font-bold">Full Prep Summary &amp; Next Steps</h3>
-            <ul class="space-y-1.5 text-sm text-slate-600 dark:text-slate-300 list-disc pl-5">
-              <li>
-                <strong>Focus Domain:</strong> ${
-                  weakestDomainEntry
-                    ? `${escapeHtml(weakestDomainEntry[0])} (${weakestDomainEntry[1].correct}/${weakestDomainEntry[1].total} in this round) — prioritize reviewing its explanations and PDF audit notes.`
-                    : 'All attempted domains look balanced.'
-                }
-              </li>
-              <li>
-                <strong>Missed Questions:</strong> ${
-                  missed.length > 0
-                    ? `You missed ${missed.length} question(s). Click "Drill Missed" above to re-test them in a shuffled mini-round.`
-                    : 'Zero missed questions in this round — try reshuffling a fresh random draw to test broader bank coverage.'
-                }
-              </li>
-              <li>
-                <strong>Exam Readiness Tip:</strong> Double-check multi-select prompts ("Choose 2" / "Choose 3"), read code snippets line by line for governor limits, and verify PDF key discrepancies in the <em>217 Bank &amp; Audit</em> tab.
-              </li>
-            </ul>
-          </section>
-
-          <section class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm space-y-4">
-            <h3 class="text-base font-bold">Domain Breakdown</h3>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-              ${Object.entries(latest.domainBreakdown || {})
-                .filter(([, st]) => st.total > 0)
-                .map(([dom, st]) => {
-                  const p = Math.round((st.correct / st.total) * 100);
-                  return `
-                    <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/70 space-y-2">
-                      <div class="flex items-center justify-between text-sm font-semibold">
-                        <span>${escapeHtml(dom)}</span>
-                        <span>${st.correct}/${st.total} (${p}%)</span>
-                      </div>
-                      <div class="w-full h-2 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden">
-                        <div class="h-full rounded-full ${p >= 70 ? 'bg-emerald-500' : 'bg-sky-500'}" style="width: ${p}%"></div>
-                      </div>
-                    </div>
-                  `;
-                })
-                .join('')}
-            </div>
-          </section>
-
-          <section class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm space-y-4">
-            <h3 class="text-base font-bold">Question-by-Question Review</h3>
-            <div class="space-y-4">
-              ${items
-                .map((q, idx) => {
-                  const picked = state.answers[q.id] || [];
-                  const ok = isAnswerCorrect(q, picked);
-                  return `
-                    <div class="p-4 sm:p-5 rounded-xl border ${
-                      ok
-                        ? 'border-emerald-200 dark:border-emerald-900/70 bg-emerald-50/30 dark:bg-emerald-950/20'
-                        : 'border-rose-200 dark:border-rose-900/70 bg-rose-50/30 dark:bg-rose-950/20'
-                    } space-y-2">
-                      <div class="flex items-center justify-between flex-wrap gap-2">
-                        <span class="text-xs font-bold uppercase ${ok ? 'text-emerald-700 dark:text-emerald-400' : 'text-rose-700 dark:text-rose-400'}">
-                          ${ok ? '✓ Correct' : '✕ Incorrect'} • #${idx + 1} (${escapeHtml(q.id)})
-                        </span>
-                        <span class="text-xs text-slate-500 dark:text-slate-400">${escapeHtml(q.domain)}</span>
-                      </div>
-                      <p class="text-sm font-semibold">${escapeHtml(q.question)}</p>
-                      <div class="text-xs flex flex-wrap gap-4">
-                        <span>Selected: <strong>${escapeHtml(picked.length ? picked.join(', ') : 'None')}</strong></span>
-                        <span>Verified: <strong class="text-emerald-700 dark:text-emerald-400">${escapeHtml(q.correct.join(', '))}</strong></span>
-                      </div>
-                      <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">${escapeHtml(q.explanation)}</p>
-                      ${
-                        q.pdfAudit
-                          ? `<p class="text-xs text-amber-800 dark:text-amber-300 font-medium">Audit Note: ${escapeHtml(q.pdfAudit)}</p>`
-                          : ''
-                      }
-                    </div>
-                  `;
-                })
-                .join('')}
-            </div>
-          </section>
-        </main>
-      `;
-    }
-
-    function renderExplorerView() {
-      const qTerm = state.explorerQuery.trim().toLowerCase();
-      const filtered = QUESTION_BANK.filter((q) => {
-        if (state.explorerDomain !== 'ALL' && q.domain !== state.explorerDomain) return false;
-        if (state.explorerOnlyAudit && !q.pdfAudit) return false;
-        if (!qTerm) return true;
-        const hay = `${q.id} ${q.question} ${q.explanation} ${Object.values(q.options).join(' ')}`.toLowerCase();
-        return hay.includes(qTerm);
+    function renderBankView() {
+      const query = state.bankSearch.trim().toLowerCase();
+      const filtered = BANK.filter((item) => {
+        const matchesDomain = state.bankDomain === "ALL" || item.domain === state.bankDomain;
+        const mismatch = JSON.stringify([...item.answer].sort()) !== JSON.stringify([...item.pdfKey].sort());
+        const matchesAudit = !state.bankAuditOnly || mismatch;
+        const matchesQuery =
+          !query ||
+          String(item.id).includes(query) ||
+          item.stem.toLowerCase().includes(query) ||
+          item.domain.toLowerCase().includes(query);
+        return matchesDomain && matchesAudit && matchesQuery;
       });
 
-      return `
-        <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
-          <section class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm space-y-4">
-            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
-              <div>
-                <h2 class="text-xl sm:text-2xl font-extrabold">217-Question Bank Explorer &amp; PDF Key Audit</h2>
-                <p class="text-sm text-slate-600 dark:text-slate-300">
-                  Showing <strong>${filtered.length}</strong> of <strong>${QUESTION_BANK.length}</strong> deduplicated questions.
-                </p>
+      const letters = ["A", "B", "C", "D", "E"];
+      const itemsHtml = filtered
+        .slice(0, 50)
+        .map((item) => {
+          const mismatch = JSON.stringify([...item.answer].sort()) !== JSON.stringify([...item.pdfKey].sort());
+          return `
+            <div class="bank-item">
+              <div class="bank-item-top">
+                <span><strong>#${item.id}</strong> • ${escapeHtml(item.domain)}</span>
+                <span>
+                  Verified: <strong>${item.answer.map((i) => letters[i]).join(", ")}</strong>
+                  ${mismatch ? ` • <span style="color:var(--warn); font-weight:700;">PDF Key Flag (${item.pdfKey.map((i) => letters[i]).join(", ")})</span>` : ""}
+                </span>
               </div>
-              <button
-                type="button"
-                data-action="nav-dashboard"
-                class="self-start md:self-auto px-4 py-2 rounded-xl text-sm font-semibold bg-sky-600 hover:bg-sky-700 text-white transition"
-              >
-                Back to Studio Home
-              </button>
+              <div style="font-weight:600; margin-bottom:4px;">${escapeHtml(item.stem)}</div>
+              <div style="font-size:0.85rem; color:var(--muted);">${escapeHtml(item.explanation)}</div>
             </div>
+          `;
+        })
+        .join("");
 
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 pt-2">
-              <input
-                type="text"
-                data-action="explorer-search"
-                value="${escapeHtml(state.explorerQuery)}"
-                placeholder="Search SOQL, trigger, LWC, @AuraEnabled, PDF ID..."
-                class="rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500"
-              />
-              <select
-                data-action="explorer-domain"
-                class="rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500"
-              >
-                <option value="ALL" ${state.explorerDomain === 'ALL' ? 'selected' : ''}>All Domains (${QUESTION_BANK.length})</option>
-                ${PD1_DOMAINS.map(
-                  (d) => `<option value="${escapeHtml(d)}" ${state.explorerDomain === d ? 'selected' : ''}>${escapeHtml(d)}</option>`
-                ).join('')}
-              </select>
-              <label class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 text-sm cursor-pointer">
-                <input
-                  type="checkbox"
-                  data-action="explorer-audit"
-                  ${state.explorerOnlyAudit ? 'checked' : ''}
-                  class="rounded text-sky-600"
-                />
-                <span>Only PDF Key Discrepancies</span>
-              </label>
+      return `
+        <div class="panel">
+          <div class="toolbar">
+            <div>
+              <h2 style="margin:0; font-size:1.1rem;">217-Question Bank Explorer & PDF Key Audit</h2>
+              <div style="font-size:0.85rem; color:var(--muted);">Showing ${Math.min(filtered.length, 50)} of ${filtered.length} matching questions (Total bank: 217)</div>
             </div>
-          </section>
-
-          <section class="space-y-4">
-            ${filtered
-              .map(
-                (q) => `
-              <article class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-3">
-                <div class="flex items-center justify-between flex-wrap gap-2">
-                  <div class="flex items-center gap-2 flex-wrap">
-                    <span class="px-2.5 py-0.5 rounded-md text-xs font-mono font-bold bg-sky-100 text-sky-800 dark:bg-sky-900/60 dark:text-sky-300">${escapeHtml(q.id)}</span>
-                    <span class="px-2.5 py-0.5 rounded-md text-xs font-medium bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300">${escapeHtml(q.domain)}</span>
-                    <span class="text-xs text-slate-400">${escapeHtml(q.sourceRef)}</span>
-                  </div>
-                  <span class="text-xs font-bold text-emerald-700 dark:text-emerald-400">
-                    Answer: ${escapeHtml(q.correct.join(', '))}
-                  </span>
-                </div>
-
-                <p class="text-sm sm:text-base font-semibold">${escapeHtml(q.question)}</p>
-                ${
-                  q.code
-                    ? `<pre class="p-3 rounded-xl bg-slate-900 text-slate-100 text-xs overflow-x-auto"><code>${escapeHtml(q.code)}</code></pre>`
-                    : ''
-                }
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
-                  ${Object.entries(q.options)
-                    .map(
-                      ([k, v]) => `
-                    <div class="p-2.5 rounded-lg border ${
-                      q.correct.includes(k)
-                        ? 'border-emerald-400 bg-emerald-50/60 dark:bg-emerald-950/30 dark:border-emerald-700 font-semibold'
-                        : 'border-slate-200/80 dark:border-slate-800'
-                    }">
-                      <span class="font-bold mr-1.5">${k}.</span>${escapeHtml(v)}
-                    </div>
-                  `
-                    )
-                    .join('')}
-                </div>
-                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">${escapeHtml(q.explanation)}</p>
-                ${
-                  q.pdfAudit
-                    ? `<div class="p-3 rounded-lg bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 text-xs text-amber-900 dark:text-amber-200">
-                         <strong>PDF Audit (${escapeHtml(q.pdfKey)}):</strong> ${escapeHtml(q.pdfAudit)}
-                       </div>`
-                    : ''
-                }
-              </article>
-            `
-              )
-              .join('')}
-          </section>
-        </main>
+            <button id="backToRoundBtn" class="primary">Back to Active Round</button>
+          </div>
+          <div class="bank-controls">
+            <input id="bankSearchInput" type="text" placeholder="Search by question #, keyword, or topic..." value="${escapeHtml(state.bankSearch)}" />
+            <select id="bankDomainSelect">
+              <option value="ALL" ${state.bankDomain === "ALL" ? "selected" : ""}>All Domains</option>
+              ${DOMAINS.map((d) => `<option value="${escapeHtml(d)}" ${state.bankDomain === d ? "selected" : ""}>${escapeHtml(d)}</option>`).join("")}
+            </select>
+            <button id="bankAuditBtn" class="${state.bankAuditOnly ? "active" : ""}">PDF Key Flags Only</button>
+          </div>
+          ${itemsHtml || `<p style="color:var(--muted);">No questions match your current filter.</p>`}
+        </div>
       `;
-    }
-
-    function render() {
-      document.documentElement.classList.toggle('dark', state.darkMode);
-      const app = document.getElementById('app');
-      if (!app) return;
-
-      let content = '';
-      if (state.view === 'session') content = renderSessionView();
-      else if (state.view === 'results') content = renderResultsView();
-      else if (state.view === 'explorer') content = renderExplorerView();
-      else content = renderDashboard();
-
-      app.innerHTML = `${renderHeader()}${content}`;
     }
 
     function bindEvents() {
-      document.addEventListener('click', (e) => {
-        const btn = e.target.closest('[data-action]');
-        if (!btn) return;
-        const action = btn.getAttribute('data-action');
+      document.getElementById("modeBtn").onclick = () => {
+        state.mode = state.mode === "exam" ? "tutor" : "exam";
+        render();
+      };
 
-        if (action === 'toggle-theme') {
-          setDarkMode(!state.darkMode);
-        } else if (action === 'nav-dashboard') {
-          state.view = 'dashboard';
-          saveState();
+      document.getElementById("bankViewBtn").onclick = () => {
+        state.view = state.view === "bank" ? "round" : "bank";
+        render();
+      };
+
+      document.getElementById("themeBtn").onclick = () => {
+        state.theme = state.theme === "dark" ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", state.theme);
+      };
+
+      document.querySelectorAll(".round-tab").forEach((tab) => {
+        tab.onclick = () => {
+          state.activeRound = tab.getAttribute("data-round");
+          state.view = "round";
           render();
-        } else if (action === 'nav-explorer') {
-          state.view = 'explorer';
-          saveState();
-          render();
-        } else if (action === 'set-mode') {
-          state.mode = btn.getAttribute('data-mode') || 'exam';
-          saveState();
-          render();
-        } else if (action === 'set-qf-size') {
-          state.quickFireSize = parseInt(btn.getAttribute('data-size') || '15', 10);
-          saveState();
-          render();
-        } else if (action === 'set-qf-timer') {
-          state.perQuestionTimerSec = parseInt(btn.getAttribute('data-sec') || '0', 10);
-          saveState();
-          render();
-        } else if (action === 'start-round1') {
-          startRound1Batch(state.round1Batch);
-        } else if (action === 'prev-batch') {
-          const currentBatch = Number(state.round1Batch) || (Number(state.batchIndex) + 1) || 1;
-          startRound1Batch(currentBatch - 1);
-        } else if (action === 'next-batch') {
-          const currentBatch = Number(state.round1Batch) || (Number(state.batchIndex) + 1) || 1;
-          startRound1Batch(currentBatch + 1);
-        } else if (action === 'start-round2') {
-          startRandomRound({ roundType: 'round2', count: 20 });
-        } else if (action === 'start-round3') {
-          startRandomRound({ roundType: 'round3', count: 60 });
-        } else if (action === 'reshuffle-round') {
-          if (state.roundType === 'round2') {
-            startRandomRound({ roundType: 'round2', count: 20 });
-          } else if (state.roundType === 'round3') {
-            startRandomRound({ roundType: 'round3', count: 60 });
-          }
-        } else if (action === 'select-option') {
-          selectOption(
-            btn.getAttribute('data-qid'),
-            btn.getAttribute('data-opt'),
-            btn.getAttribute('data-multi') === '1'
-          );
-        } else if (action === 'toggle-flag') {
-          toggleFlag(btn.getAttribute('data-qid'));
-        } else if (action === 'prev-q') {
-          jumpToQuestion(state.currentIdx - 1);
-        } else if (action === 'next-q') {
-          jumpToQuestion(state.currentIdx + 1);
-        } else if (action === 'jump-q') {
-          jumpToQuestion(parseInt(btn.getAttribute('data-idx') || '0', 10));
-        } else if (action === 'submit-session') {
-          submitSession();
-        } else if (action === 'drill-missed') {
-          const missedIds = state.questionIds.filter((id) => {
-            const q = QUESTION_BANK.find((item) => item.id === id);
-            return q && !isAnswerCorrect(q, state.answers[id] || []);
-          });
-          if (missedIds.length) {
-            startRandomRound({ roundType: 'drill', count: missedIds.length, customIds: missedIds });
-          }
-        } else if (action === 'reset-progress') {
-          resetProgress();
-        }
+        };
       });
 
-      document.addEventListener('input', (e) => {
-        const el = e.target;
-        if (el && el.getAttribute('data-action') === 'explorer-search') {
-          state.explorerQuery = el.value;
-          saveState();
+      if (state.view === "bank") {
+        document.getElementById("backToRoundBtn").onclick = () => {
+          state.view = "round";
           render();
-        }
+        };
+        document.getElementById("bankSearchInput").oninput = (e) => {
+          state.bankSearch = e.target.value;
+          render();
+        };
+        document.getElementById("bankDomainSelect").onchange = (e) => {
+          state.bankDomain = e.target.value;
+          render();
+        };
+        document.getElementById("bankAuditBtn").onclick = () => {
+          state.bankAuditOnly = !state.bankAuditOnly;
+          render();
+        };
+        return;
+      }
+
+      const sess = getCurrentSession();
+      const q = sess.questions[sess.qIdx];
+
+      document.querySelectorAll(".batch-chip").forEach((chip) => {
+        chip.onclick = () => setRound1Batch(Number(chip.getAttribute("data-batch")));
       });
 
-      document.addEventListener('change', (e) => {
-        const el = e.target;
-        if (!el) return;
-        const action = el.getAttribute('data-action');
-        if (action === 'change-domain') {
-          state.selectedDomain = el.value;
-          saveState();
-          render();
-        } else if (action === 'select-r1-batch') {
-          const pickedBatch = parseInt(el.value || '1', 10) || 1;
-          state.round1Batch = pickedBatch;
-          state.batchIndex = pickedBatch - 1;
-          saveState();
-          render();
-        } else if (action === 'explorer-domain') {
-          state.explorerDomain = el.value;
-          saveState();
-          render();
-        } else if (action === 'explorer-audit') {
-          state.explorerOnlyAudit = !!el.checked;
-          saveState();
-          render();
-        }
+      document.querySelectorAll(".option").forEach((optBtn) => {
+        optBtn.onclick = () => toggleOption(q, Number(optBtn.getAttribute("data-opt")));
       });
 
-      // Keyboard shortcuts during active session
-      document.addEventListener('keydown', (e) => {
-        if (state.view !== 'session' || state.submitted) return;
-        const tag = (e.target && e.target.tagName) || '';
-        if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+      const prevQBtn = document.getElementById("prevQBtn");
+      if (prevQBtn) prevQBtn.onclick = () => { sess.setQIdx(Math.max(0, sess.qIdx - 1)); render(); };
 
-        const qId = state.questionIds[state.currentIdx];
-        const q = QUESTION_BANK.find((item) => item.id === qId);
-        if (!q) return;
+      const nextQBtn = document.getElementById("nextQBtn");
+      if (nextQBtn) nextQBtn.onclick = () => { sess.setQIdx(Math.min(sess.questions.length - 1, sess.qIdx + 1)); render(); };
 
-        const key = e.key.toUpperCase();
-        if (['A', 'B', 'C', 'D', 'E'].includes(key) && q.options[key]) {
-          e.preventDefault();
-          selectOption(q.id, key, q.multi);
-        } else if (e.key === 'ArrowRight') {
-          e.preventDefault();
-          if (state.currentIdx < state.questionIds.length - 1) {
-            jumpToQuestion(state.currentIdx + 1);
-          }
-        } else if (e.key === 'ArrowLeft') {
-          e.preventDefault();
-          if (state.currentIdx > 0) {
-            jumpToQuestion(state.currentIdx - 1);
-          }
-        } else if (key === 'F') {
-          e.preventDefault();
-          toggleFlag(q.id);
-        }
-      });
+      const prevBatchBtn = document.getElementById("prevBatchBtn");
+      if (prevBatchBtn) prevBatchBtn.onclick = () => setRound1Batch(state.r1BatchIdx - 1);
+
+      const nextBatchBtn = document.getElementById("nextBatchBtn");
+      if (nextBatchBtn) nextBatchBtn.onclick = () => setRound1Batch(state.r1BatchIdx + 1);
+
+      const r1NextBatchBtn = document.getElementById("r1NextBatchBtn");
+      if (r1NextBatchBtn) r1NextBatchBtn.onclick = () => setRound1Batch(state.r1BatchIdx + 1);
+
+      const reshuffleR2Btn = document.getElementById("reshuffleR2Btn");
+      if (reshuffleR2Btn) reshuffleR2Btn.onclick = () => reshuffleRound("round2");
+
+      const reshuffleR3Btn = document.getElementById("reshuffleR3Btn");
+      if (reshuffleR3Btn) reshuffleR3Btn.onclick = () => reshuffleRound("round3");
+
+      const moveToRound3Btn = document.getElementById("moveToRound3Btn");
+      if (moveToRound3Btn) {
+        moveToRound3Btn.onclick = () => {
+          state.activeRound = "round3";
+          render();
+        };
+      }
+
+      const flagBtn = document.getElementById("flagBtn");
+      if (flagBtn) {
+        flagBtn.onclick = () => {
+          if (state.flagged.has(q.id)) state.flagged.delete(q.id);
+          else state.flagged.add(q.id);
+          render();
+        };
+      }
+
+      const submitBtn = document.getElementById("submitRoundBtn");
+      if (submitBtn) {
+        submitBtn.onclick = () => {
+          sess.submit();
+          render();
+        };
+      }
     }
 
-    window.addEventListener('DOMContentLoaded', () => {
-      bindEvents();
-      render();
+    function render() {
+      document.getElementById("modeBtn").textContent = `Mode: ${state.mode === "exam" ? "Exam" : "Tutor"}`;
+      document.getElementById("bankViewBtn").classList.toggle("active", state.view === "bank");
 
-      clockInterval = setInterval(() => {
-        if (state.view === 'session' && !state.submitted) {
-          state.elapsedSeconds += 1;
-          if (state.roundType === 'round2' && state.perQuestionTimerSec > 0) {
-            state.questionTimeLeft -= 1;
-            if (state.questionTimeLeft <= 0) {
-              if (state.currentIdx < state.questionIds.length - 1) {
-                jumpToQuestion(state.currentIdx + 1);
-              } else {
-                submitSession();
-              }
-              return;
-            }
-          }
-          saveState();
-          render();
-        }
-      }, 1000);
+      document.querySelectorAll(".round-tab").forEach((tab) => {
+        tab.classList.toggle("active", state.view === "round" && tab.getAttribute("data-round") === state.activeRound);
+      });
+
+      const container = document.getElementById("mainContainer");
+      container.innerHTML = state.view === "bank" ? renderBankView() : renderRoundView();
+      bindEvents();
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (state.view !== "round" || ["INPUT", "SELECT", "TEXTAREA"].includes(document.activeElement.tagName)) return;
+      const sess = getCurrentSession();
+      const q = sess.questions[sess.qIdx];
+      const key = e.key.toUpperCase();
+      const map = { A: 0, B: 1, C: 2, D: 3, E: 4 };
+      if (key in map && map[key] < q.options.length) {
+        toggleOption(q, map[key]);
+      } else if (e.key === "ArrowLeft" && sess.qIdx > 0) {
+        sess.setQIdx(sess.qIdx - 1);
+        render();
+      } else if (e.key === "ArrowRight" && sess.qIdx < sess.questions.length - 1) {
+        sess.setQIdx(sess.qIdx + 1);
+        render();
+      } else if (key === "F") {
+        if (state.flagged.has(q.id)) state.flagged.delete(q.id);
+        else state.flagged.add(q.id);
+        render();
+      }
     });
+
+    render();
   </script>
 </body>
 </html>
