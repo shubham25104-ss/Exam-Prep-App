@@ -1329,20 +1329,21 @@
     }
 
     function getBatchQuestionIds(batchNumber, batchSize = 5) {
-      const safeBatch = Math.max(1, Number(batchNumber) || 1);
+      const safeBatch = Math.max(1, Math.min(Math.ceil(QUESTION_BANK.length / batchSize), Number(batchNumber) || 1));
       const start = (safeBatch - 1) * batchSize;
       const slice = QUESTION_BANK.slice(start, start + batchSize);
-      if (slice.length > 0) return slice.map((q) => q.id);
-      return QUESTION_BANK.slice(0, batchSize).map((q) => q.id);
+      return slice.length > 0 ? slice.map((q) => q.id) : QUESTION_BANK.slice(0, batchSize).map((q) => q.id);
     }
 
     function defaultState() {
-      const initialBatchIds = getBatchQuestionIds(1, 5);
+      const initialBatch = 1;
+      const initialBatchIds = getBatchQuestionIds(initialBatch, 5);
       return {
         darkMode: window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches,
         view: 'dashboard', // 'dashboard' | 'session' | 'results' | 'explorer'
         roundType: 'round1', // 'round1' (5-Q Batch) | 'round2' (20-Q Random) | 'round3' (60-Q Full Random) | 'drill'
-        round1Batch: 1,
+        round1Batch: initialBatch,
+        batchIndex: initialBatch - 1,
         drawCount: 0,
         drawTag: 'INIT-0000',
         perQuestionTimerSec: 0, // 0 = off, 45, 60, 90
@@ -1372,7 +1373,18 @@
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return defaultState();
         const parsed = JSON.parse(raw);
-        return { ...defaultState(), ...parsed };
+        const merged = { ...defaultState(), ...parsed };
+        const totalBatches = Math.ceil(QUESTION_BANK.length / 5);
+        const normalizedBatch = Math.min(
+          totalBatches,
+          Math.max(1, Number(merged.round1Batch) || (Number(merged.batchIndex) + 1) || 1)
+        );
+        merged.round1Batch = normalizedBatch;
+        merged.batchIndex = normalizedBatch - 1;
+        if (!Array.isArray(merged.questionIds) || merged.questionIds.length === 0) {
+          merged.questionIds = getBatchQuestionIds(normalizedBatch, 5);
+        }
+        return merged;
       } catch (err) {
         console.error('Failed to load state:', err);
         return defaultState();
@@ -1437,25 +1449,32 @@
 
     function startRound1Batch(batchNum = 1) {
       const totalBatches = Math.ceil(QUESTION_BANK.length / 5);
-      const clampedBatch = Math.min(Math.max(1, batchNum), totalBatches);
+      const requested = Number(batchNum);
+      const clampedBatch = Math.min(totalBatches, Math.max(1, Number.isFinite(requested) ? requested : 1));
+      const nextBatchIndex = clampedBatch - 1;
       const qIds = getBatchQuestionIds(clampedBatch, 5);
-      const startQ = (clampedBatch - 1) * 5 + 1;
+      const startQ = nextBatchIndex * 5 + 1;
       const endQ = Math.min(QUESTION_BANK.length, startQ + qIds.length - 1);
 
-      state.roundType = 'round1';
-      state.round1Batch = clampedBatch;
-      state.questionIds = qIds;
-      state.currentIdx = 0;
-      state.answers = {};
-      state.flagged = {};
-      state.revealed = {};
-      state.submitted = false;
-      state.elapsedSeconds = 0;
-      state.questionTimeLeft = 0;
-      state.view = 'session';
+      state = {
+        ...state,
+        view: 'session',
+        roundType: 'round1',
+        round1Batch: clampedBatch,
+        batchIndex: nextBatchIndex,
+        questionIds: qIds,
+        currentIdx: 0,
+        answers: {},
+        flagged: {},
+        revealed: {},
+        submitted: false,
+        elapsedSeconds: 0,
+        questionTimeLeft: 0
+      };
+
       saveState();
       render();
-      showToast(`Round 1 • Batch ${clampedBatch} (Q${startQ}–Q${endQ}) loaded`, 'info');
+      showToast(`Round 1 • Batch ${clampedBatch} of ${totalBatches} (Q${startQ}–Q${endQ}) loaded`, 'info');
     }
 
     function startRandomRound({ roundType, count, customIds = null }) {
@@ -2563,9 +2582,11 @@
         } else if (action === 'start-round1') {
           startRound1Batch(state.round1Batch);
         } else if (action === 'prev-batch') {
-          startRound1Batch(state.round1Batch - 1);
+          const currentBatch = Number(state.round1Batch) || (Number(state.batchIndex) + 1) || 1;
+          startRound1Batch(currentBatch - 1);
         } else if (action === 'next-batch') {
-          startRound1Batch(state.round1Batch + 1);
+          const currentBatch = Number(state.round1Batch) || (Number(state.batchIndex) + 1) || 1;
+          startRound1Batch(currentBatch + 1);
         } else if (action === 'start-round2') {
           startRandomRound({ roundType: 'round2', count: 20 });
         } else if (action === 'start-round3') {
@@ -2623,7 +2644,9 @@
           saveState();
           render();
         } else if (action === 'select-r1-batch') {
-          state.round1Batch = parseInt(el.value || '1', 10);
+          const pickedBatch = parseInt(el.value || '1', 10) || 1;
+          state.round1Batch = pickedBatch;
+          state.batchIndex = pickedBatch - 1;
           saveState();
           render();
         } else if (action === 'explorer-domain') {
